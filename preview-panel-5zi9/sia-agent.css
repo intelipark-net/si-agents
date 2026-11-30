@@ -1,4 +1,29 @@
-/* SI Agents preview additions (outside the verbatim LE agent.css): palette chooser + panel drop target. */
+/* SI Agents additions (outside the verbatim LE agent.css): palette chooser, panel drop target, mobile launcher. */
+/* Mobile: the 24×88 edge grip is unlabeled. Use a labeled floating button instead (avatar + Ix Ajaw, ≥44px). */
+@media (max-width:700px), (hover:none) and (pointer:coarse) {
+  .lea-handle{display:none!important}
+  .lea-root .lea-launch{
+    display:flex;flex-direction:row;align-items:center;gap:8px;
+    width:auto;min-width:44px;min-height:44px;height:auto;
+    padding:4px 14px 4px 4px;right:12px;top:auto;
+    bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    border:2px solid #fff;border-radius:999px;
+    box-shadow:0 6px 18px rgba(0,0,0,.35)
+  }
+  .lea-root .lea-launch svg{display:none}
+  .lea-root .lea-launch .lea-ltxt{writing-mode:horizontal-tb;transform:none;font-size:0;line-height:1}
+  .lea-root .lea-launch .lea-ltxt::after{content:"Ix Ajaw";font-size:15px;font-weight:700;letter-spacing:0}
+  .lea-root .lea-launch::before{
+    content:"";width:36px;height:36px;border-radius:50%;flex:none;
+    background:#163A5F url("img/running_mayan_woman_ix_ajaw_mobile.webp") center 12% / cover no-repeat;
+    box-shadow:0 0 0 2px #fff
+  }
+}
+/* Chat sits below the portrait so bubbles never cover Ix Ajaw's face. */
+.lea-bg-runner .lea-log{margin-top:18vh;min-height:0}
+@media (max-width:700px){
+  .lea-bg-runner .lea-log{margin-top:22vh}
+}
 .pal-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .pal{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px 6px 8px;border-radius:999px;cursor:pointer;
   background:color-mix(in srgb,var(--panel) 70%,transparent);border:1px solid var(--line);color:var(--white);font:500 13px/1.2 "Poppins",sans-serif}

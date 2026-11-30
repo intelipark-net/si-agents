@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <base href="/si-agents/">
   <title>SI Agents – Tareas</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="img/palms.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="_agent/agent.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="sia-agent.css">
 </head>
 <body>
   <!-- palms via CSS background or inline SVG in Styles; keep a hook -->
@@ -40,11 +43,20 @@
               <span class="drop-ico" aria-hidden="true">📄</span>
               <div>
                 <h2 data-i18n="filesH">Archivos de la tarea</h2>
-                <p class="hint" data-i18n="filesHint">Arrastra cualquier formato o tócalo para subir (en el teléfono, usa el selector).</p>
+                <p class="hint" data-i18n="filesHint">Arrastra el archivo, pégalo en el recuadro o toca Elegir archivo. Cualquier formato: Word, Excel, PDF, imágenes, tablas…</p>
               </div>
             </div>
-            <div class="files" id="fileList" aria-live="polite"></div>
-            <input type="file" id="fileInput" multiple>
+            <div class="files-toolbar">
+              <div class="files" id="fileList" aria-live="polite"></div>
+              <button type="button" class="linkish" id="btnClearFiles" hidden data-i18n="clearAll">Quitar todos</button>
+            </div>
+            <p class="file-note" id="fileNote" role="status" hidden></p>
+            <div class="paste-target is-empty" id="filePaste" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" tabindex="0" autocomplete="off" autocorrect="off" autocapitalize="off" data-i18n-ph="pasteHere" data-placeholder="Mantén presionado aquí y elige Pegar" aria-label="Mantén presionado aquí y elige Pegar"></div>
+            <div class="file-actions">
+              <button type="button" class="file-act" id="btnPaste" data-i18n="pasteBtn">📋 Pegar</button>
+              <button type="button" class="file-act" id="btnChooseFile" data-i18n="chooseFile">📎 Elegir archivo</button>
+            </div>
+            <input type="file" id="fileInput" class="file-input-hidden" multiple>
           </div>
           <div class="drop" data-kind="prompt">
             <div class="drop-h">
@@ -67,6 +79,16 @@
             <div class="files"><span class="filepill default" data-i18n="styleDefault" id="stylePill">SI Agents – Verde Selva (Valeria)</span></div>
             <input type="file" id="styleInput" accept=".pdf,.css,.doc,.docx,.txt">
           </div>
+          <div class="drop" data-kind="palette" id="paletteBox">
+            <div class="drop-h">
+              <span class="drop-ico" aria-hidden="true">🎨</span>
+              <div>
+                <h2 data-i18n="palH">Paleta de colores</h2>
+                <p class="hint" data-i18n="palHint">Elige la paleta por defecto o pídele al agente que cree una.</p>
+              </div>
+            </div>
+            <div class="pal-list" id="palList" aria-live="polite"></div>
+          </div>
           <div class="field">
             <label for="sia-name" data-i18n="nameL">Tu nombre (opcional)</label>
             <span class="sub" data-i18n="nameSub">Si lo dejas vacío, la tarea sale como anónima.</span>
@@ -75,6 +97,7 @@
           <div class="cta-row">
             <button type="submit" class="cta" id="btnGenerate" data-i18n="cta">Generar tarea</button>
             <p class="fine" id="formError" hidden></p>
+            <p class="fine warn" id="extractWarn" hidden></p>
           </div>
         </form>
       </section>
@@ -94,7 +117,7 @@
           </div>
           <div class="pdf-meta">
             <h2 id="resultTitle"></h2>
-            <p id="resultMeta"></p>
+            <p id="resultMeta" hidden></p>
             <p class="fine" id="resultName"></p>
           </div>
         </div>
@@ -114,8 +137,8 @@
       <section id="view-cap" hidden>
         <div class="cap-card">
           <p class="meter-big" id="capBig">10 / 10</p>
-          <h1 data-i18n="capTitle">Llegaste al límite de 10 tareas</h1>
-          <p data-i18n="capLede">Las 10 tareas incluidas se usaron en este navegador. Conecta tu propio agente para seguir con tus tokens.</p>
+          <h1 id="capTitle">Llegaste al límite de 10 tareas</h1>
+          <p id="capLede">Usaste las 10 tareas de este navegador. Pide 10 más (se aprueban al instante) o conecta tu propio agente.</p>
         </div>
         <div class="connect">
           <h2 data-i18n="connectH">Conectar tu propio agente</h2>
@@ -123,35 +146,81 @@
           <input type="password" id="userKey" data-i18n-ph="connectPh" placeholder="xai-…" autocomplete="off" spellcheck="false">
           <div class="cta-row">
             <button type="button" class="cta" id="btnSaveKey" data-i18n="connectCta">Conectar agente</button>
+            <button type="button" class="cta ghost" id="btnRequestMore" data-i18n="requestMore">Pedir más tareas</button>
           </div>
           <p class="fine" id="keyNote" hidden></p>
+          <p class="fine" id="requestNote" hidden></p>
+        </div>
+      </section>
+
+      <!-- ADMIN (gated) -->
+      <section id="view-admin" hidden>
+        <h1 class="page" data-i18n="adminTitle">Directorio (admin)</h1>
+        <p class="lede" data-i18n="adminLede">Importa la lista de estudiantes o maestros desde Excel, CSV, Word, PDF o una lista pegada.</p>
+        <div class="drop" id="adminGate">
+          <label for="adminKey" data-i18n="adminKeyL">Clave de administración</label>
+          <input id="adminKey" type="password" autocomplete="off" spellcheck="false">
+          <div class="cta-row"><button type="button" class="cta" id="btnAdminUnlock" data-i18n="adminUnlock">Entrar</button></div>
+          <p class="fine" id="adminGateNote" hidden></p>
+        </div>
+        <div id="adminBody" hidden>
+          <div class="drop" data-kind="admin-files">
+            <div class="drop-h">
+              <span class="drop-ico" aria-hidden="true">👥</span>
+              <div>
+                <h2 data-i18n="adminFilesH">Archivo o lista</h2>
+                <p class="hint" data-i18n="adminFilesHint">Sube, arrastra o pega la lista. Revisa la vista previa antes de guardar.</p>
+              </div>
+            </div>
+            <div class="files" id="adminFileList"></div>
+            <textarea id="adminPaste" rows="5" data-i18n-ph="adminPastePh" placeholder="Pega aquí una lista…"></textarea>
+            <input type="file" id="adminFileInput" multiple>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="cta" id="btnAdminParse" data-i18n="adminParse">Vista previa</button>
+            <button type="button" class="cta ghost" id="btnAdminSave" data-i18n="adminSave" hidden>Guardar</button>
+          </div>
+          <p class="fine" id="adminNote" hidden></p>
+          <div id="adminPreview" class="admin-preview" hidden></div>
+
+          <div class="drop" id="batchBox">
+            <div class="drop-h">
+              <span class="drop-ico" aria-hidden="true">📬</span>
+              <div>
+                <h2 data-i18n="batchH">Preparar lote para un maestro</h2>
+                <p class="hint" data-i18n="batchLede">Elige grupo o maestro y un rango de fechas.</p>
+              </div>
+            </div>
+            <div class="batch-grid">
+              <label>Grupo <input id="batchGrupo" type="text" maxlength="60"></label>
+              <label>Maestro <input id="batchMaestro" type="text" maxlength="80"></label>
+              <label>Desde <input id="batchFrom" type="date"></label>
+              <label>Hasta <input id="batchTo" type="date"></label>
+            </div>
+            <div class="cta-row"><button type="button" class="cta" id="btnBatchGo" data-i18n="batchGo">Preparar lote</button></div>
+            <p class="fine" id="batchNote" hidden></p>
+            <div id="batchOut" hidden>
+              <p class="fine">PDF: <a id="batchSummary" href="#" target="_blank" rel="noopener"></a></p>
+              <p class="fine">Para: <span id="batchTo2"></span></p>
+              <p class="fine">Asunto: <span id="batchSubject"></span></p>
+              <textarea id="batchBody" rows="8"></textarea>
+              <div class="cta-row"><button type="button" class="cta ghost" id="btnBatchSend" data-i18n="batchSend" hidden>Enviar este borrador</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button type="button" class="cta ghost" id="btnAdminBack" data-i18n="mainTitle">Nueva tarea</button>
         </div>
       </section>
     </main>
     <footer class="site" data-i18n="footer">SI Agents · Contaduría · UT Tulum</footer>
   </div>
 
-  <div class="lea-root lea-bg-runner" id="lea-root" data-launcher="auto">
-    <button type="button" class="lea-handle" aria-expanded="false" aria-controls="lea-panel" id="leaHandle"><span class="lea-grip" aria-hidden="true"></span></button>
-    <button type="button" class="lea-launch" id="leaLaunch" aria-expanded="false"><span class="lea-run" aria-hidden="true"></span><span class="lea-ltxt">Running Mayan Woman (Ix Ajaw)</span></button>
-    <div class="lea-back" id="leaBack"></div>
-    <aside class="lea-panel" role="dialog" aria-modal="true" id="lea-panel" aria-hidden="true" aria-labelledby="lea-title">
-      <div class="lea-head">
-        <h2 tabindex="-1" id="lea-title"><span class="lea-name">Running Mayan Woman (Ix Ajaw)</span></h2>
-        <button type="button" class="lea-ib lea-x" id="leaClose" aria-label="Cerrar">×</button>
-      </div>
-      <div class="lea-meter" role="status"><span class="lea-mv" id="leaMeter">0 / 10 tareas</span><span class="lea-capmsg" id="leaCap" hidden></span></div>
-      <div class="lea-log"><div class="lea-msg lea-a" id="leaHello">¡Hola! ¿En qué te ayudo?</div></div>
-      <div class="lea-dock">
-        <form class="lea-form" id="leaForm" autocomplete="off">
-          <input type="text" class="lea-in" id="leaInput" data-i18n-ph="inputPh" placeholder="Escribe un comando">
-          <button type="submit" class="lea-ib lea-send" aria-label="Enviar">→</button>
-        </form>
-      </div>
-    </aside>
-  </div>
-
   <div class="busy" id="busy" hidden><div class="busy-card" data-i18n="working">Generando tu tarea…</div></div>
+  <button type="button" id="siaRefresh" data-agent-refresh hidden></button>
   <script src="app.js" defer></script>
+  <script src="sia-voice.js" defer></script>
+  <script src="sia-agent.js" defer></script>
+  <script src="_agent/agent.js" defer data-app="si-agents" data-commands="agent-commands.json" data-menu="agent-menu.json"></script>
 </body>
 </html>
