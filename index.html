@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <base href="/si-agents/">
   <title>SI Agents – Tareas</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="img/palms.svg" type="image/svg+xml">
   <link rel="stylesheet" href="_agent/agent.css">
   <link rel="stylesheet" href="app.css">
@@ -18,7 +19,9 @@
   <div class="wrap" id="app">
     <header class="top">
       <div class="brand">
-        <p class="wordmark"><span class="si">SI</span> <span class="ag">Agents</span></p>
+        <div class="brand-row">
+          <p class="wordmark"><span class="si">SI</span> <span class="ag">Agents</span></p>
+        </div>
         <p class="tag" data-i18n="sub" data-i18n-html>Tareas de <span class="kw">Contaduría</span> · UT Tulum</p>
       </div>
       <div class="top-actions">
@@ -38,6 +41,11 @@
         <h1 class="page" data-i18n="mainTitle">Nueva tarea</h1>
         <p class="lede" data-i18n="lede">Sube los archivos, escribe el prompt y elige el estilo. El agente arma un PDF listo para compartir.</p>
         <form class="grid" id="formMain" action="javascript:void(0)">
+          <div class="field field-name">
+            <label for="sia-name" data-i18n="nameL">Nombre del estudiante</label>
+            <span class="sub" data-i18n="nameSub">Si lo dejas vacío, la tarea sale como anónima.</span>
+            <input id="sia-name" type="text" data-i18n-ph="namePh" placeholder="Anónimo" autocomplete="name">
+          </div>
           <div class="drop" data-kind="files">
             <div class="drop-h">
               <span class="drop-ico" aria-hidden="true">📄</span>
@@ -73,11 +81,22 @@
               <span class="drop-ico" aria-hidden="true">✦</span>
               <div>
                 <h2 data-i18n="styleH">Hoja de estilo</h2>
-                <p class="hint" data-i18n="styleHint">Por defecto se usa SI Agents – Verde Selva (Valeria). Puedes sustituirla arrastrando otra hoja.</p>
+                <p class="hint" data-i18n="styleHint">Elige un estilo de la lista o arrastra tu propia hoja. Por defecto se usa SI Agents – Verde Selva (Valeria).</p>
               </div>
             </div>
-            <div class="files"><span class="filepill default" data-i18n="styleDefault" id="stylePill">SI Agents – Verde Selva (Valeria)</span></div>
+            <div class="files"><span class="filepill default" id="stylePill">SI Agents – Verde Selva (Valeria)</span></div>
             <input type="file" id="styleInput" accept=".pdf,.css,.doc,.docx,.txt">
+            <div class="style-ui">
+              <label class="style-pick" for="styleSelect">
+                <span data-i18n="stylePick">Estilo</span>
+                <select id="styleSelect"></select>
+              </label>
+              <button type="button" class="linkish" id="styleClear" hidden data-i18n="styleClear">Quitar</button>
+              <p class="style-help">
+                <a href="estilos/guia_hoja_de_estilo.md" target="_blank" rel="noopener" data-i18n="styleGuide">Cómo hacer tu hoja de estilo</a>
+                <a href="estilos/plantilla_hoja_de_estilo.css" download>plantilla_hoja_de_estilo.css</a>
+              </p>
+            </div>
           </div>
           <div class="drop" data-kind="palette" id="paletteBox">
             <div class="drop-h">
@@ -88,11 +107,6 @@
               </div>
             </div>
             <div class="pal-list" id="palList" aria-live="polite"></div>
-          </div>
-          <div class="field">
-            <label for="sia-name" data-i18n="nameL">Tu nombre (opcional)</label>
-            <span class="sub" data-i18n="nameSub">Si lo dejas vacío, la tarea sale como anónima.</span>
-            <input id="sia-name" type="text" data-i18n-ph="namePh" placeholder="Anónimo" autocomplete="name">
           </div>
           <div class="cta-row">
             <button type="submit" class="cta" id="btnGenerate" data-i18n="cta">Generar tarea</button>
