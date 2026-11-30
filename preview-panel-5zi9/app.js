@@ -12,6 +12,10 @@
       styleH: 'Hoja de estilo',
       styleHint: 'Por defecto se usa SI Agents – Verde Selva (Valeria). Puedes sustituirla arrastrando otra hoja.',
       styleDefault: 'SI Agents – Verde Selva (Valeria)',
+      styleTooBigText: 'La hoja de estilo de texto pasa de 200 KB. Elige un archivo más pequeño.',
+      styleTooBigFile: 'El archivo de estilo pasa de 5 MB. Elige un archivo más pequeño.',
+      promptDropText: 'Suelta un archivo de texto para llenar el prompt.',
+      limitHit: 'Llegaste al límite de 10 tareas',
       nameL: 'Tu nombre (opcional)', nameSub: 'Si lo dejas vacío, la tarea sale como anónima.',
       namePh: 'Anónimo', cta: 'Generar tarea',
       footer: 'SI Agents · Contaduría · UT Tulum',
@@ -72,6 +76,10 @@
       styleH: 'Style sheet',
       styleHint: 'Defaults to SI Agents – Verde Selva (Valeria). Drop another style sheet to replace it.',
       styleDefault: 'SI Agents – Verde Selva (Valeria)',
+      styleTooBigText: 'The text style sheet is over 200 KB. Choose a smaller file.',
+      styleTooBigFile: 'The style file is over 5 MB. Choose a smaller file.',
+      promptDropText: 'Drop a text file to fill the prompt.',
+      limitHit: 'You have reached the limit of 10 homework',
       nameL: 'Your name (optional)', nameSub: 'Leave it blank and the PDF stays anonymous.',
       namePh: 'Anonymous', cta: 'Generate homework',
       footer: 'SI Agents · Accounting · UT Tulum',
@@ -133,9 +141,12 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (j) {
-      if (j && j.ok === false) {
-        var err = new Error(j.error || 'request failed');
-        throw err;
+      if (j && (j.ok === false || j.error === 'limit')) {
+        var err = new Error((j && j.error) || 'request failed');
+        err.code = j && j.error;
+        err.body = j;
+        if (j && j.error === 'limit') throw err;
+        if (j && j.ok === false) throw err;
       }
       return j;
     });
@@ -144,6 +155,7 @@
   var CAP = 10;
   var files = [];
   var styleName = null;
+  var styleBlob = null;
   var lastResult = null;
   var lastHomework = null;
   try { lastHomework = JSON.parse(sessionStorage.getItem('sia-homework') || 'null'); } catch (e0) {}
@@ -592,26 +604,40 @@
     e.preventDefault();
     try { fileInput.click(); } catch (err) {}
   });
-  var filesDrop = document.querySelector('.drop[data-kind="files"]');
-  if (filesDrop) {
+  function bindFileDrop(zone, onFiles) {
+    if (!zone) return;
     ['dragenter', 'dragover'].forEach(function (ev) {
-      filesDrop.addEventListener(ev, function (e) {
+      zone.addEventListener(ev, function (e) {
         if (!(e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0)) return;
         e.preventDefault();
         e.stopPropagation();
-        filesDrop.classList.add('over');
+        zone.classList.add('over');
       });
     });
-    filesDrop.addEventListener('dragleave', function (e) {
-      if (!filesDrop.contains(e.relatedTarget)) filesDrop.classList.remove('over');
+    zone.addEventListener('dragleave', function (e) {
+      if (!zone.contains(e.relatedTarget)) zone.classList.remove('over');
     });
-    filesDrop.addEventListener('drop', function (e) {
+    zone.addEventListener('drop', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      filesDrop.classList.remove('over');
-      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+      zone.classList.remove('over');
+      var list = e.dataTransfer && e.dataTransfer.files;
+      if (list && list.length) onFiles(list);
     });
   }
+  bindFileDrop(document.querySelector('.drop[data-kind="files"]'), function (list) { addFiles(list); });
+  bindFileDrop(document.querySelector('.drop[data-kind="prompt"]'), function (list) {
+    var f = list[0];
+    if (!f || !isTextStyle(f)) { showError(t('promptDropText')); return; }
+    readTextFile(f).then(function (text) {
+      var ta = document.getElementById('prompt');
+      ta.value = text;
+      showError('');
+    }).catch(function () { showError(t('errGeneric')); });
+  });
+  bindFileDrop(document.querySelector('.drop[data-kind="style"]'), function (list) {
+    if (list[0]) applyStyleFile(list[0]);
+  });
   document.addEventListener('paste', function (e) {
     var tEl = e.target;
     if (tEl && tEl.closest && tEl.closest('textarea, input, .lea-in, #adminPaste, #adminKey, #userKey, #sia-name, #prompt, #filePaste, .paste-target')) return;
@@ -621,13 +647,44 @@
     }
   });
 
+  function isTextStyle(file) {
+    var name = String(file && file.name || '').toLowerCase();
+    var mime = String(file && file.type || '').toLowerCase();
+    if (mime.indexOf('text/') === 0) return true;
+    return /\.(css|txt|md|json|csv|tsv)$/.test(name);
+  }
+  function styleMime(file) {
+    var mime = String(file && file.type || '').toLowerCase();
+    if (mime) return mime;
+    var name = String(file && file.name || '').toLowerCase();
+    if (/\.pdf$/.test(name)) return 'application/pdf';
+    if (/\.png$/.test(name)) return 'image/png';
+    if (/\.jpe?g$/.test(name)) return 'image/jpeg';
+    if (/\.gif$/.test(name)) return 'image/gif';
+    if (/\.webp$/.test(name)) return 'image/webp';
+    if (/\.svg$/.test(name)) return 'image/svg+xml';
+    if (/\.docx$/.test(name)) return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    if (/\.doc$/.test(name)) return 'application/msword';
+    return 'application/octet-stream';
+  }
+  function applyStyleFile(file) {
+    styleBlob = file;
+    styleName = file.name;
+    document.getElementById('stylePill').textContent = styleName;
+    showError('');
+  }
   document.getElementById('styleInput').addEventListener('change', function () {
-    if (this.files[0]) {
-      styleName = this.files[0].name;
-      document.getElementById('stylePill').textContent = styleName;
-    }
+    if (this.files[0]) applyStyleFile(this.files[0]);
   });
 
+  function readTextFile(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(String(r.result || '')); };
+      r.onerror = reject;
+      r.readAsText(file);
+    });
+  }
   function readFile(file) {
     return new Promise(function (resolve, reject) {
       var r = new FileReader();
@@ -650,6 +707,39 @@
     el.hidden = !msg;
     el.textContent = msg || '';
   }
+  function studentKey() {
+    var idEl = document.getElementById('sia-matricula') || document.getElementById('sia-id');
+    var raw = idEl && String(idEl.value || '').trim() ? idEl.value : (document.getElementById('sia-name') ? document.getElementById('sia-name').value : '');
+    return String(raw || '').trim().toLowerCase();
+  }
+  function applyServerCount(res) {
+    if (!res) return;
+    if (res.used != null && res.limit != null) {
+      meter.used = Number(res.used) || 0;
+      meter.cap = Number(res.limit) || meter.cap;
+      meter.remaining = Math.max(0, meter.cap - meter.used);
+      refreshMeterLabels();
+      return;
+    }
+    if (res.meter) {
+      meter = res.meter;
+      if (meter.remaining == null) meter.remaining = Math.max(0, (meter.cap || CAP) - (meter.used || 0));
+      refreshMeterLabels();
+    }
+  }
+  var STYLE_TEXT_MAX = 200 * 1024;
+  var STYLE_FILE_MAX = 5 * 1024 * 1024;
+  function prepareStyle() {
+    if (!styleBlob) return Promise.resolve(null);
+    if (isTextStyle(styleBlob)) {
+      if (styleBlob.size > STYLE_TEXT_MAX) return Promise.reject(new Error('STYLE_CSS_BIG'));
+      return readTextFile(styleBlob).then(function (text) { return { styleCss: text }; });
+    }
+    if (styleBlob.size > STYLE_FILE_MAX) return Promise.reject(new Error('STYLE_FILE_BIG'));
+    return readFile(styleBlob).then(function (enc) {
+      return { styleFile: { name: enc.name, mimeType: styleMime(styleBlob), base64: enc.dataBase64 } };
+    });
+  }
 
   document.getElementById('formMain').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -658,31 +748,41 @@
     var prompt = document.getElementById('prompt').value.trim();
     if (!prompt) { showError(t('promptHint')); return; }
     setBusy(true);
-    Promise.all(files.map(readFile)).then(function (encoded) {
+    Promise.all([Promise.all(files.map(readFile)), prepareStyle()]).then(function (pair) {
       var payload = {
         browserId: browserId(),
         name: document.getElementById('sia-name').value.trim(),
+        studentKey: studentKey(),
         prompt: prompt,
         lang: lang(),
         styleName: styleName || paletteLabel(),
-        files: encoded,
+        files: pair[0],
         grupo: '',
         maestro: '',
         userApiKey: ownKey(),
         palette: activePalette()
       };
+      if (pair[1] && pair[1].styleCss != null) payload.styleCss = pair[1].styleCss;
+      if (pair[1] && pair[1].styleFile) payload.styleFile = pair[1].styleFile;
       siaApi('generate', { payload: payload })
         .then(onGenerated)
         .catch(onFail);
-    }).catch(function () { setBusy(false); showError(t('errGeneric')); });
+    }).catch(function (err) {
+      setBusy(false);
+      var code = err && err.message;
+      if (code === 'STYLE_CSS_BIG') showError(t('styleTooBigText'));
+      else if (code === 'STYLE_FILE_BIG') showError(t('styleTooBigFile'));
+      else showError(t('errGeneric'));
+    });
   });
 
   function onGenerated(res) {
     setBusy(false);
+    if (res && res.error === 'limit') { applyServerCount(res); showError(t('limitHit')); return; }
     if (!res || !res.ok) { showError(t('errGeneric')); return; }
     lastResult = res;
     if (res.homework) { lastHomework = res.homework; try { sessionStorage.setItem('sia-homework', JSON.stringify(res.homework)); } catch (e) {} }
-    if (res.meter) { meter = res.meter; refreshMeterLabels(); }
+    applyServerCount(res);
     window.dispatchEvent(new CustomEvent('sia:generated', { detail: res }));
     var ew = document.getElementById('extractWarn');
     var warns = (res.extraction && res.extraction.warnings) || [];
@@ -694,7 +794,8 @@
     var name = res.name || t('namePh');
     document.getElementById('resultLede').textContent = t('resultLede', { name: name });
     document.getElementById('resultTitle').textContent = res.title || '';
-    document.getElementById('resultMeta').textContent = (res.model ? res.model + ' · ' : '') + (res.usage && res.usage.total ? res.usage.total + ' tokens' : '');
+    var metaEl = document.getElementById('resultMeta');
+    if (metaEl) { metaEl.textContent = ''; metaEl.hidden = true; }
     document.getElementById('resultName').textContent = name + ' · ' + (styleName || paletteLabel());
     var preview = (res.pdfUrl || '').replace(/\/view\?.*$/, '/preview');
     document.getElementById('pdfFrame').src = preview;
@@ -705,8 +806,11 @@
   function onFail(err) {
     setBusy(false);
     var msg = (err && (err.message || err)) ? String(err.message || err) : '';
+    if ((err && err.code === 'limit') || msg === 'limit') { applyServerCount(err && err.body); showError(t('limitHit')); return; }
     if (msg.indexOf('CAP_REACHED') !== -1) { show('cap'); return; }
     if (msg.indexOf('DAILY_CAP') !== -1) { showError(t('errDaily')); return; }
+    if (msg === 'STYLE_CSS_BIG') { showError(t('styleTooBigText')); return; }
+    if (msg === 'STYLE_FILE_BIG') { showError(t('styleTooBigFile')); return; }
     showError(t('errGeneric'));
   }
 

@@ -231,8 +231,8 @@
       case 'close_panel': setTimeout(function () { if (window.LEAgent) window.LEAgent.close(); }, 900); return tr('Cierro el panel.', 'Closing the panel.');
       case 'status': return { async: s.api('bootstrap', {}).then(function (r) {
         var b = (r && r.bootstrap) || {}, m3 = s.meter();
-        return tr('Configuración: idioma español, paleta ' + s.activePalette().name + ', nombre ' + (s.name() || 'anónimo') + ', ' + s.files().length + ' archivo(s), motor ' + (b.model || '?') + (b.engineReady ? ' listo' : ' sin configurar') + ', ' + m3.used + '/' + (b.cap || 10) + ' tareas gratis' + (m3.ownKey ? ', con tu clave' : '') + '.',
-          'Settings: language English, palette ' + s.activePalette().name + ', name ' + (s.name() || 'anonymous') + ', ' + s.files().length + ' file(s), engine ' + (b.model || '?') + (b.engineReady ? ' ready' : ' not set up') + ', ' + m3.used + '/' + (b.cap || 10) + ' free homework' + (m3.ownKey ? ', on your key' : '') + '.');
+        return tr('Configuración: idioma español, paleta ' + s.activePalette().name + ', nombre ' + (s.name() || 'anónimo') + ', ' + s.files().length + ' archivo(s), ' + m3.used + '/' + (b.cap || 10) + ' tareas gratis' + (m3.ownKey ? ', con tu clave' : '') + '.',
+          'Settings: language English, palette ' + s.activePalette().name + ', name ' + (s.name() || 'anonymous') + ', ' + s.files().length + ' file(s), ' + m3.used + '/' + (b.cap || 10) + ' free homework' + (m3.ownKey ? ', on your key' : '') + '.');
       }) };
       case 'help': return String(v || '') || helpOverview();
       case 'remove_file': {
