@@ -60,7 +60,7 @@
 #lea-root .lea-form input.lea-in{font-size:16px}
 /* Compact title on the photo. The homework pills stay in the name dropdown. */
 #lea-root .lea-meter{display:none!important}
-#lea-root .lea-titlebox{position:relative;flex:0 1 auto;margin-right:auto;min-width:0;max-width:calc(100% - 96px)}
+#lea-root .lea-titlebox{position:relative;flex:0 1 auto;margin-right:auto;min-width:0;max-width:calc(100% - 144px)}
 #lea-root .lea-head h2{flex:0 1 auto;margin:0;padding:0!important;background:none!important;border-radius:0;text-shadow:none;font-size:inherit}
 #lea-root .lea-titlebtn{
   appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:6px;
@@ -148,3 +148,22 @@
 #batchBody{margin-top:6px}
 @media (max-width:520px){.batch-grid{grid-template-columns:1fr}}
 .lea-opts .lea-ghost{background:transparent;color:inherit;border-color:rgba(255,255,255,.4)}
+
+/* Ix Ajaw name answer: paragraphs + source links */
+.lea-msg.sia-ix p{margin:0 0 .5em}
+.lea-msg.sia-ix .sia-ix-lead{font-weight:700}
+.lea-msg.sia-ix .sia-ix-src{margin-top:.7em;font-weight:600}
+.lea-msg.sia-ix .sia-ix-list{margin:0;padding-left:1.1em;font-size:13px}
+.lea-msg.sia-ix .sia-ix-list li{margin:.15em 0}
+.lea-msg.sia-ix a{color:inherit;text-decoration:underline}
+/* clear-conversation button (trash) in the top bar + its confirm sheet */
+#lea-root .lea-head .sia-clear{position:relative}
+#lea-root .lea-head .sia-clear::after{content:"";position:absolute;inset:-2px}
+#lea-root .lea-head .sia-clear:focus-visible{outline:3px solid #6EC1E4;outline-offset:2px}
+#lea-root .sia-confirm{position:absolute;inset:0;z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:72px 16px 16px;background:rgba(9,24,42,.45)}
+#lea-root .sia-confirm-box{width:min(320px,100%);padding:16px;border-radius:16px;background:#fff;color:#163A5F;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+#lea-root .sia-confirm-box p{margin:0 0 14px;font:700 17px/1.3 "Poppins",sans-serif;text-align:center}
+#lea-root .sia-confirm-btns{display:flex;gap:10px}
+#lea-root .sia-confirm-btns button{flex:1;min-height:44px;border-radius:12px;font:700 15px/1 "Poppins",sans-serif;cursor:pointer}
+#lea-root .sia-confirm-no{background:#fff;color:#163A5F;border:1px solid #c9d3dc}
+#lea-root .sia-confirm-yes{background:#c8432b;color:#fff;border:1px solid #c8432b}

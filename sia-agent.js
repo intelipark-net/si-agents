@@ -318,6 +318,83 @@
     return null;
   }
 
+  /* ---------------------------------------------------------------- "¿Qué significa Ix Ajaw?": answered in the page (0 tokens), with sources */
+  var IX_NAME = /\b(ix ?-? ?a[jh]a[uw]|ixajaw|ixahau|tu nombre|your name|te llamas|you are called|you re called|youre called|named)\b/;
+  var IX_ASK = /(signific|quiere decir|mean|etimolog|etymolog|origen|origin|de donde viene|where does|traduc|translat|pronunci|pronounc|como se dice|how do you say|how do i say|por que te llamas|why are you|(que es|what is|what s) (el nombre |the name )?(ix ?-? ?a[jh]a[uw]|ixajaw|ixahau))/;
+  function isIxNameQ(raw) {
+    // "Ix Ajaw, ¿qué significa IVA?": a leading vocative is not a question about the name
+    var f = fold(String(raw || '').replace(/^\s*(?:(?:hola|hi|hey|oye|oiga)\s*,?\s*)?ix\s*a[jh]a[uw]\s*[,:!]\s*/i, ''));
+    return f.length > 0 && f.length <= 160 && IX_NAME.test(f) && IX_ASK.test(f);
+  }
+  function ixLang(raw) {
+    var f = ' ' + fold(raw) + ' ';
+    var es = /\s(que|significa|signific\w*|quiere|nombre|origen|etimologia|pronuncia|por|llamas|tu|de|como|se)\s/.test(f);
+    var en = /\s(what|does|mean|meaning|your|name|where|origin|etymology|pronounce|why|called|how|is)\s/.test(f);
+    return en && !es ? 'en' : (es ? 'es' : L());
+  }
+  var IXA = {
+    es: {
+      lead: 'Ix Ajaw significa «Princesa Maya».',
+      paras: [
+        'Ese es el nombre que se eligió para mí: Ix Ajaw, la Princesa Maya. Se dice «ish ajáu», con la j suave, como una h aspirada (AFI [iʃ aˈhaw]).',
+        'Etimología y origen, según los diccionarios y estudios mayas:',
+        '• Ix: es el prefijo femenino maya y significa «señora» o «mujer». Los escribas lo escribían i-xi o con el glifo de una cabeza de mujer, y sigue vivo como x- en el maya yucateco de hoy (Boot 2009, p. 79; Kettunen y Helmke 2020; Wagner 2003).',
+        '• Ajaw: significa «señor, gobernante, rey». Es uno de los títulos más antiguos de la escritura maya: ya aparece en San Bartolo hacia 300–200 a. C. Su glifo nace de la banda real de papel blanco (sakhuun) que se ceñían los reyes. Ahau es la grafía colonial de la misma palabra (Boot 2009, p. 13; Kettunen y Helmke 2020; Stuart 2015).',
+        '• Ix ajaw, literalmente «Señora Señor»: los escribas del periodo Clásico (c. 250–900 d. C.) usaban este título para las mujeres de la realeza, por ejemplo en el vaso K4996 y en un panel de La Corona (Boot 2009, p. 79). Hubo reinas poderosas: la Señora Seis Cielo, llegada de Dos Pilas, gobernó Naranjo de 682 a 693 y después como regente, y la Señora K\'abel reinó en El Perú-Waka\' de 672 a 692.',
+        '• Diccionarios coloniales: los diccionarios de Motul y de San Francisco (maya yucateco, siglo XVI) traducen ix ahau como «reina» y ahau como «rey» (concordancia de Bolles, FAMSI).',
+        '• Calendario: Ajaw es también el día 20 del calendario sagrado de 260 días (tzolk\'in), el día con que cerraba cada k\'atun; a menudo se le asocia con el sol.',
+        'Para ser precisa: la traducción literal de ix ajaw es «señora noble» o «señora gobernante», y «reina» cuando gobernó; al heredero joven se le decía ch\'ok ajaw, «joven señor». «Princesa Maya» es el sentido que se eligió para mi nombre: una mujer maya de linaje real.'
+      ],
+      src: 'Fuentes:'
+    },
+    en: {
+      lead: 'Ix Ajaw means “Mayan Princess” (Princesa Maya).',
+      paras: [
+        'That is the name chosen for me: Ix Ajaw, the Mayan Princess. Say it “eesh ah-HOW”: the x sounds like sh and the j like an h (IPA [iʃ aˈhaw]).',
+        'Etymology and origin, from Maya dictionaries and studies:',
+        '• Ix: the Maya feminine prefix, meaning “lady” or “woman”. Scribes wrote it i-xi or with a woman’s-head glyph, and it lives on as x- in modern Yucatec Maya (Boot 2009, p. 79; Kettunen & Helmke 2020; Wagner 2003).',
+        '• Ajaw: means “lord, ruler, king”. It is one of the oldest titles in Maya writing, already found at San Bartolo around 300–200 BCE. Its glyph comes from the white paper royal headband (sakhuun) that kings wore. Ahau is the colonial spelling of the same word (Boot 2009, p. 13; Kettunen & Helmke 2020; Stuart 2015).',
+        '• Ix ajaw, literally “Lady Lord”: Classic-period scribes (c. 250–900 CE) used this title for royal women, for example on vase K4996 and a La Corona panel (Boot 2009, p. 79). Powerful queens bore it: Lady Six Sky, who came from Dos Pilas, ruled Naranjo from 682 to 693 and then as regent, and Lady K’abel reigned at El Perú-Waka’ from 672 to 692.',
+        '• Colonial dictionaries: the Motul and San Francisco dictionaries (16th-century Yucatec Maya) translate ix ahau as reina, “queen”, and ahau as rey, “king” (Bolles concordance, FAMSI).',
+        '• Calendar: Ajaw is also the 20th day of the 260-day sacred calendar (tzolk’in), the day that closed each k’atun; it is often associated with the sun.',
+        'To be precise: the literal translation of ix ajaw is “noble lady” or “lady ruler”, and “queen” when she governed; a young heir was called ch’ok ajaw, “young lord”. “Mayan Princess” is the meaning chosen for my name: a Maya woman of royal lineage.'
+      ],
+      src: 'Sources:'
+    }
+  };
+  var IXA_SOURCES = [
+    ['Boot 2009, Classic Maya vocabulary (pp. 13, 79, 81, 119)', 'https://www.mesoweb.com/resources/vocabulary/Vocabulary-2009.01.pdf'],
+    ['Kettunen & Helmke 2020, Introduction to Maya Hieroglyphs', 'https://wayeb.org/download/Kettunen_Helmke_2020_Introduction_to_Maya_Hieroglyphs_17th_ed.pdf'],
+    ['Wagner 2003, Wayeb Note 5 (ix / ixik)', 'https://www.wayeb.org/notes/wayeb_notes0005.pdf'],
+    ['Bolles, Motul & San Francisco: ix ahau', 'https://www.famsi.org/reports/96072/i/ix_hutul.htm'],
+    ['Bolles, Motul & San Francisco: ahau', 'https://www.famsi.org/reports/96072/a/aha_ahz.htm'],
+    ['Bíró & Mathews, Maya female names', 'https://www.famsi.org/whos_who/maya_names_female.htm'],
+    ['Stuart 2015, The royal headband (AJAW)', 'https://mayadecipherment.com/2015/01/26/the-royal-headband-a-pan-mesoamerican-hieroglyph-for-ruler/'],
+    ['Lady Six Sky (Wikipedia)', 'https://en.wikipedia.org/wiki/Lady_Six_Sky'],
+    ['Lady K’abel (Wikipedia)', 'https://en.wikipedia.org/wiki/Lady_K%27abel']
+  ];
+  function ixAjawText(lang) {
+    var c = IXA[lang === 'en' ? 'en' : 'es'];
+    return [c.lead].concat(c.paras).join('\n') + '\n' + c.src + '\n' + IXA_SOURCES.map(function (s) { return '- ' + s[0] + ': ' + s[1]; }).join('\n');
+  }
+  function sayIxAjaw(raw) {
+    var lang = ixLang(raw), c = IXA[lang], log = logEl();
+    if (log) {
+      var d = document.createElement('div'); d.className = 'lea-msg lea-a sia-ix'; d.setAttribute('data-who', 'a'); d.setAttribute('data-cmd', 'sia'); d.setAttribute('data-ix', lang);
+      var h = document.createElement('p'); h.className = 'sia-ix-lead'; h.textContent = c.lead; d.appendChild(h);
+      c.paras.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; d.appendChild(p); });
+      var sh = document.createElement('p'); sh.className = 'sia-ix-src'; sh.textContent = c.src; d.appendChild(sh);
+      var ul = document.createElement('ul'); ul.className = 'sia-ix-list';
+      IXA_SOURCES.forEach(function (s) { var li = document.createElement('li'); var a = document.createElement('a'); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = s[0]; li.appendChild(a); ul.appendChild(li); });
+      d.appendChild(ul); log.appendChild(d);
+      try { d.scrollIntoView({ block: 'start' }); } catch (e) { log.scrollTop = log.scrollHeight; }
+    }
+    var spoken = [c.lead].concat(c.paras).join(' ').replace(/•\s*/g, '').replace(/\s*\((AFI|IPA) \[[^\]]*\]\)/g, '');
+    pushHist('assistant', spoken);
+    window.dispatchEvent(new CustomEvent('sia:reply', { detail: { text: spoken, source: 'local', actions: ['ix_name'] } }));
+    return speak(spoken, { lang: lang });
+  }
+
   /* ---------------------------------------------------------------- run actions, build the agent.js reply */
   function runActions(list, prefix) {
     var parts = prefix ? [prefix] : [];
@@ -355,6 +432,7 @@
   function handle(req) {
     var text = String(req && req.text || '');
     if (!SIA()) return Promise.resolve(respond({ ok: false, error: 'app_not_ready' }));
+    if (isIxNameQ(text)) return Promise.resolve(respond({ ok: true, reply: ixAjawText(ixLang(text)), tokens_used: 0, tokens_left: BIG, cap: BIG, source: 'local' }));
     var acts = null;
     try { acts = localParse(text); } catch (e) { acts = null; }
     if (acts) {   // synchronous first step (inside the user's gesture, so the file picker / WhatsApp may open)
@@ -393,7 +471,7 @@
     }
     return nativeFetch(input, init);
   };
-  window.SIAAgent = { parse: localParse, parsePaletteSpec: parsePaletteSpec, help: helpFor, run: function (t) { return handle({ text: t }).then(function (r) { return r.json(); }); } };
+  window.SIAAgent = { ixNameQ: function (t) { return isIxNameQ(t) ? ixLang(t) : ''; }, parse: localParse, parsePaletteSpec: parsePaletteSpec, help: helpFor, run: function (t) { return handle({ text: t }).then(function (r) { return r.json(); }); } };
 
   /* ---------------------------------------------------------------- panel meter = 10 free homework per browser */
   var meterState = null;
@@ -446,6 +524,7 @@
   }
   function wirePanel() {
     var root = document.getElementById('lea-root'); if (!root) return;
+    wireClear(root);
     var titleBtn = root.querySelector('.lea-titlebtn');
     if (titleBtn && !titleBtn.getAttribute('data-wired')) {
       titleBtn.setAttribute('data-wired', '1');
@@ -472,6 +551,54 @@
     });
     var form = document.getElementById('formError');
     new MutationObserver(function () { if (agentGenerated && !form.hidden && form.textContent) { agentGenerated = false; say(form.textContent); } }).observe(form, { attributes: true, childList: true, characterData: true, subtree: true });
+  }
+  /* ---- clear the conversation: trash button in the top bar, beside the speaker and X.
+     Asks first, then empties the visible log, the panel's saved log (le-agent-log:si-agents),
+     the Grok turn history (sia-hist) and the guide state, stops any speech and greets again.
+     The pending job (sia-pending-job / ?job=) is NOT chat history and is left alone, so a job still resumes. */
+  var TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+  function clearLabel() { return tr('Borrar conversación', 'Clear conversation'); }
+  function wireClear(root) {
+    var head = root.querySelector('.lea-head'), mute = root.querySelector('.lea-head .lea-mute');
+    if (!head || head.querySelector('.sia-clear')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'lea-ib sia-clear';
+    b.innerHTML = TRASH_SVG; b.setAttribute('aria-label', clearLabel()); b.title = clearLabel();
+    head.insertBefore(b, mute || head.querySelector('.lea-x'));
+    new MutationObserver(function () { b.setAttribute('aria-label', clearLabel()); b.title = clearLabel(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); askClear(root, b); });
+  }
+  function askClear(root, opener) {
+    var panel = root.querySelector('.lea-panel') || root;
+    var old = panel.querySelector('.sia-confirm'); if (old) old.remove();
+    var wrap = document.createElement('div'); wrap.className = 'sia-confirm';
+    wrap.innerHTML = '<div class="sia-confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="sia-confirm-t">' +
+      '<p id="sia-confirm-t"></p><div class="sia-confirm-btns">' +
+      '<button type="button" class="sia-confirm-no"></button><button type="button" class="sia-confirm-yes"></button></div></div>';
+    wrap.querySelector('#sia-confirm-t').textContent = tr('¿Borrar la conversación?', 'Clear the conversation?');
+    var no = wrap.querySelector('.sia-confirm-no'), yes = wrap.querySelector('.sia-confirm-yes');
+    no.textContent = tr('Cancelar', 'Cancel'); yes.textContent = tr('Borrar', 'Clear');
+    function close() { wrap.remove(); document.removeEventListener('keydown', onKey, true); try { opener.focus({ preventScroll: true }); } catch (e) { } }
+    function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } }
+    no.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    yes.addEventListener('click', function (e) { e.stopPropagation(); close(); clearChat(); });
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) { e.stopPropagation(); close(); } });
+    document.addEventListener('keydown', onKey, true);
+    panel.appendChild(wrap);
+    setTimeout(function () { try { no.focus({ preventScroll: true }); } catch (e) { } }, 30);
+  }
+  function clearChat() {
+    if (window.SIAVoice) { try { if (SIAVoice.listening()) SIAVoice.cancelListening(); SIAVoice.stop(); } catch (e) { } }
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { }
+    var log = logEl(); if (log) { log.innerHTML = ''; log.classList.remove('sia-over'); }
+    history = [];
+    try {
+      ['sia-hist', 'sia-guide-started', 'le-agent-log:si-agents'].forEach(function (k) { sessionStorage.removeItem(k); });
+      Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('le-agent-log:') === 0) sessionStorage.removeItem(k); });
+    } catch (e) { }
+    pending = null; pendingOffer = null; suggested = {};
+    guide.step = ''; guide.mode = window.SIAVoice ? SIAVoice.mode() : '';
+    bootGuide();
+    window.dispatchEvent(new CustomEvent('sia:chat-cleared'));
   }
   // replies outside a Grok turn (drop, PDF ready, guide): bubble + cloud voice (SIAVoice respects Texto mode and mute)
   function voiceOn() { return !!(window.SIAVoice && SIAVoice.mode() === 'voice' && localStorage.getItem('le-agent-mute') !== '1'); }
@@ -537,6 +664,7 @@
     bubble('u', text, { voice: source === 'voice' });
     var s = SIA(), hist = history.slice(-10);
     pushHist('user', text);
+    if (isIxNameQ(text)) return sayIxAjaw(text);   // meaning of the name Ix Ajaw: sourced answer, 0 tokens
     var acts = null; try { acts = localParse(text); } catch (e) { acts = null; }
     if (acts) {   // synchronous first step, still inside the user's gesture (file picker / WhatsApp may open)
       return runActions(acts).then(function (out) { if (out) say(out); });
