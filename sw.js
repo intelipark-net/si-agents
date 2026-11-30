@@ -1,0 +1,68 @@
+/* SI Agents service worker (live root). Network-first for the app shell only.
+   Only handles the root app files; the preview folders and utt-parking pass through untouched.
+   Never caches the Apps Script API (script.google.com). */
+var CACHE = 'sia-live-v22-1';
+var SHELL = [
+  '/si-agents/',
+  '/si-agents/index.html',
+  '/si-agents/app.css',
+  '/si-agents/app.js',
+  '/si-agents/sia-agent.css',
+  '/si-agents/sia-agent.js',
+  '/si-agents/sia-voice.js',
+  '/si-agents/_agent/agent.css',
+  '/si-agents/_agent/agent.js',
+  '/si-agents/agent-commands.json',
+  '/si-agents/agent-menu.json',
+  '/si-agents/manifest.webmanifest',
+  '/si-agents/icons/favicon.ico',
+  '/si-agents/icons/icon-180.png',
+  '/si-agents/icons/icon-192.png',
+  '/si-agents/icons/icon-512.png',
+  '/si-agents/icons/icon-512-maskable.png'
+];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(caches.open(CACHE).then(function (cache) {
+    return cache.addAll(SHELL);
+  }));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+// Root app files only: /si-agents/, /si-agents/<file>, and its own folders.
+function isRootApp(path) {
+  var rest = path.slice('/si-agents/'.length);
+  if (rest === '' || rest.indexOf('/') === -1) return true;
+  var top = rest.split('/')[0];
+  return top === '_agent' || top === 'estilos' || top === 'img' || top === 'icons';
+}
+
+function isApi(url) {
+  return url.hostname.indexOf('script.google.com') !== -1 || url.hostname.indexOf('googleusercontent.com') !== -1;
+}
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET') return;
+  var url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (isApi(url)) return;
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf('/si-agents/') !== 0) return;
+  if (!isRootApp(url.pathname)) return;
+  event.respondWith(fetch(req).then(function (res) {
+    if (res && res.ok) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+    }
+    return res;
+  }).catch(function () {
+    return caches.match(req).then(function (hit) { return hit || caches.match('/si-agents/'); });
+  }));
+});

@@ -24,6 +24,29 @@
 @media (max-width:700px){
   .lea-bg-runner .lea-log{margin-top:22vh}
 }
+/* While the iPhone keyboard is up, drop the portrait spacer so the field and the last reply fit. */
+.lea-root.lea-kb .lea-log{margin-top:0!important;min-height:0}
+#lea-root .lea-form input.lea-in{font-size:16px}
+/* Compact title on the photo. The homework pills stay in the name dropdown. */
+#lea-root .lea-meter{display:none!important}
+#lea-root .lea-titlebox{position:relative;flex:0 1 auto;margin-right:auto;min-width:0;max-width:calc(100% - 96px)}
+#lea-root .lea-head h2{flex:0 1 auto;margin:0;padding:0!important;background:none!important;border-radius:0;text-shadow:none;font-size:inherit}
+#lea-root .lea-titlebtn{
+  appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:6px;
+  min-width:44px;min-height:44px;max-width:100%;padding:0 12px;border:0;border-radius:12px;cursor:pointer;
+  background:rgba(9,24,42,.72);color:#fff;font:700 15px/1.1 "Inria Serif",Georgia,serif;
+  -webkit-tap-highlight-color:transparent
+}
+#lea-root .lea-name{white-space:nowrap}
+#lea-root .lea-caret{font:700 12px/1 "Poppins",sans-serif}
+#lea-root .lea-titlebtn:focus-visible{outline:3px solid #6EC1E4;outline-offset:2px}
+#lea-root .lea-titledrop{
+  position:absolute;z-index:5;top:calc(100% + 6px);left:0;
+  width:max-content;max-width:min(280px,78vw);padding:10px 12px;border-radius:14px;
+  background:rgba(9,24,42,.94);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.4)
+}
+#lea-root .lea-who{margin:0 0 4px;font:700 16px/1.2 "Inria Serif",Georgia,serif}
+#lea-root .lea-dropmeter{margin:0;font:600 13px/1.35 "Poppins",sans-serif}
 .pal-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .pal{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px 6px 8px;border-radius:999px;cursor:pointer;
   background:color-mix(in srgb,var(--panel) 70%,transparent);border:1px solid var(--line);color:var(--white);font:500 13px/1.2 "Poppins",sans-serif}

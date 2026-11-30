@@ -15,6 +15,14 @@
       stylePick: 'Estilo',
       styleClear: 'Quitar',
       styleGuide: 'Cómo hacer tu hoja de estilo',
+      menuLabel: 'Menú',
+      menuClose: 'Cerrar',
+      menuTitle: 'Hojas de estilo',
+      menuGuide: 'Cómo hacer una hoja de estilo',
+      menuTemplate: 'Plantilla CSS',
+      menuAppPalettes: 'Paletas de la app',
+      menuPdfPalettes: 'Paletas del PDF',
+      menuPalettesEmpty: 'No se pudieron cargar las paletas.',
       styleFetchFail: 'No se pudo cargar ese estilo. Se usará el de por defecto.',
       styleTooBigText: 'La hoja de estilo de texto pasa de 200 KB. Elige un archivo más pequeño.',
       styleTooBigFile: 'El archivo de estilo pasa de 5 MB. Elige un archivo más pequeño.',
@@ -38,6 +46,9 @@
       hello: '¡Hola! ¿En qué te ayudo?', inputPh: 'Escribe un comando',
       working: 'Generando tu tarea…', capMsg: 'Límite alcanzado. Conecta tu propio agente para seguir.',
       errGeneric: 'No se pudo generar la tarea. Inténtalo de nuevo.',
+      errGenFail: 'No se pudo generar la tarea. No se contó en tus 10 tareas. Inténtalo de nuevo.',
+      errGenTimeout: 'La tarea tardó demasiado y no se terminó. No se contó en tus 10 tareas. Inténtalo de nuevo.',
+      workingLong: 'Los ejercicios largos pueden tardar hasta 6 minutos. No cierres esta página.',
       errCap: 'Llegaste al límite de 10 tareas en este navegador.',
       clearAll: 'Quitar todos', removeFile: 'Quitar', alreadyAttached: 'Ya adjuntado',
       pasteHere: 'Mantén presionado aquí y elige Pegar',
@@ -66,7 +77,14 @@
       adminPastePh: 'Pega aquí una lista…', adminParse: 'Vista previa', adminSave: 'Guardar',
       adminPreview: '{n} filas ({added} nuevas, {updated} que ya existían).',
       adminSaved: 'Guardado: {added} altas, {updated} actualizaciones.',
-      palH: 'Paleta de colores', palHint: 'Elige la paleta por defecto o pídele al agente que cree una (por ejemplo “fondo verde más oscuro y botones dorados”).', palActive: 'por defecto'
+      palH: 'Paleta de colores', palHint: 'Elige la paleta por defecto o pídele al agente que cree una (por ejemplo “fondo verde más oscuro y botones dorados”).', palActive: 'por defecto',
+      installTitle: 'Guarda SI Agents en tu pantalla de inicio',
+      installBtn: 'Instalar',
+      installLater: 'Ahora no',
+      installIos: 'Toca Compartir (el cuadro con la flecha) y luego “Agregar a pantalla de inicio”.',
+      installSafari: 'En Safari: Archivo > Agregar al Dock.',
+      installFirefox: 'Firefox no instala aplicaciones. Guárdala como marcador.',
+      installChrome: 'Toca Instalar para guardarla con el icono de Ix Ajaw.'
     },
     en: {
       sub: '<span class="kw">Accounting</span> homework · UT Tulum',
@@ -83,6 +101,14 @@
       stylePick: 'Style',
       styleClear: 'Remove',
       styleGuide: 'How to make your style sheet',
+      menuLabel: 'Menu',
+      menuClose: 'Close',
+      menuTitle: 'Style sheets',
+      menuGuide: 'How to make a style sheet',
+      menuTemplate: 'CSS template',
+      menuAppPalettes: 'App palettes',
+      menuPdfPalettes: 'PDF palettes',
+      menuPalettesEmpty: 'The palettes could not be loaded.',
       styleFetchFail: 'That style could not be loaded. The default style will be used.',
       styleTooBigText: 'The text style sheet is over 200 KB. Choose a smaller file.',
       styleTooBigFile: 'The style file is over 5 MB. Choose a smaller file.',
@@ -106,6 +132,9 @@
       hello: 'Hi! How can I help?', inputPh: 'Type a command',
       working: 'Generating your homework…', capMsg: 'Cap reached. Connect your own agent to continue.',
       errGeneric: 'Could not generate the homework. Please try again.',
+      errGenFail: 'Could not generate the homework. It did not count toward your 10. Please try again.',
+      errGenTimeout: 'The homework took too long and did not finish. It did not count toward your 10. Please try again.',
+      workingLong: 'Long exercises can take up to 6 minutes. Do not close this page.',
       errCap: 'You have used all 10 homework slots in this browser.',
       clearAll: 'Clear all', removeFile: 'Remove', alreadyAttached: 'Already attached',
       pasteHere: 'Press and hold here, then choose Paste',
@@ -134,7 +163,14 @@
       adminPastePh: 'Paste a list here…', adminParse: 'Preview', adminSave: 'Save',
       adminPreview: '{n} rows ({added} new, {updated} already there).',
       adminSaved: 'Saved: {added} added, {updated} updated.',
-      palH: 'Color palette', palHint: 'Pick the default palette or ask the agent to build one (for example “darker green background, gold buttons”).', palActive: 'default'
+      palH: 'Color palette', palHint: 'Pick the default palette or ask the agent to build one (for example “darker green background, gold buttons”).', palActive: 'default',
+      installTitle: 'Save SI Agents to your home screen',
+      installBtn: 'Install',
+      installLater: 'Not now',
+      installIos: 'Tap Share (the square with the arrow), then “Add to Home Screen”.',
+      installSafari: 'In Safari: File > Add to Dock.',
+      installFirefox: 'Firefox does not install apps. Save it as a bookmark.',
+      installChrome: 'Tap Install to save it with the Ix Ajaw icon.'
     }
   };
 
@@ -160,11 +196,67 @@
     });
   }
 
+  /* Long generations (e.g. COMPUTEC, 4+ minutes): Apps Script returns the 'generate' response through a one-time
+     redirect that can be lost even when the job finished and was logged. Each generation carries its own jobId;
+     after GEN_POLL_FIRST_MS, or as soon as the generate request fails in transit, the page asks 'jobStatus'
+     until the job is done or failed. A failed job writes no row, so it never counts toward the 10. */
+  var GEN_POLL_FIRST_MS = 20000, GEN_POLL_EVERY_MS = 6000, GEN_MAX_WAIT_MS = 9 * 60 * 1000, GEN_LOST_MS = 90000;
+  function newJobId() {
+    var a = new Uint8Array(16);
+    try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256); }
+    return 'j' + Date.now().toString(36) + Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function runGenerate(payload) {
+    var jobId = newJobId();
+    payload.jobId = jobId;
+    var t0 = Date.now(), settled = false, polling = false, sendFailed = false, timer = null, longTimer = null;
+    var longEl = document.getElementById('busyLong');
+    longTimer = setTimeout(function () { if (!settled && longEl) longEl.hidden = false; }, 45000);
+    return new Promise(function (resolve, reject) {
+      function finish(fn, v) {
+        if (settled) return;
+        settled = true; clearTimeout(timer); clearTimeout(longTimer);
+        if (longEl) longEl.hidden = true;
+        fn(v);
+      }
+      siaApi('generate', { jobId: jobId, payload: payload }).then(function (res) {
+        finish(resolve, res);
+      }).catch(function (err) {
+        // A real answer from the server (limit, cap, engine error) ends the job; anything else (redirect lost,
+        // network, HTML instead of JSON) may still be running or done on the server, so ask for its status.
+        if (err && err.body && err.body.error !== 'job_exists') { err.notCounted = true; finish(reject, err); return; }
+        sendFailed = true;
+        startPolling();
+      });
+      timer = setTimeout(startPolling, GEN_POLL_FIRST_MS);
+      function startPolling() { if (polling || settled) return; polling = true; tick(); }
+      function tick() {
+        if (settled) return;
+        if (Date.now() - t0 > GEN_MAX_WAIT_MS) { var te = new Error('GEN_TIMEOUT'); te.notCounted = true; finish(reject, te); return; }
+        siaApi('jobStatus', { jobId: jobId, browserId: payload.browserId }).then(function (st) {
+          if (settled) return;
+          if (st && st.status === 'done' && st.result) { finish(resolve, st.result); return; }
+          if (st && st.status === 'failed') {
+            var fe = new Error(st.error === 'timeout' ? 'GEN_TIMEOUT' : (st.error || 'failed'));
+            fe.code = st.error; fe.body = st.body; fe.notCounted = true;
+            finish(reject, fe); return;
+          }
+          // 'unknown' long after the send failed: the request never reached the server.
+          if (st && st.status === 'unknown' && sendFailed && Date.now() - t0 > GEN_LOST_MS) {
+            var le = new Error('GEN_LOST'); le.notCounted = true; finish(reject, le); return;
+          }
+          setTimeout(tick, GEN_POLL_EVERY_MS);
+        }).catch(function () { setTimeout(tick, GEN_POLL_EVERY_MS); });
+      }
+    });
+  }
+
   var CAP = 10;
   var files = [];
   var styleName = null;
   var styleBlob = null;
   var styleCatalog = [];
+  var styleCatalogFailed = false;
   var styleTextCache = {};
   var customStyle = false;
   var styleReady = Promise.resolve();
@@ -192,11 +284,16 @@
         el.setAttribute('aria-label', ph);
       }
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang() ? 'true' : 'false');
     });
     refreshMeterLabels();
     refreshStylePill();
+    if (styleCatalog.length || styleCatalogFailed) renderMenuPalettes(styleCatalog);
+    refreshInstallCopy();
   }
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -794,6 +891,52 @@
     });
     return styleReady;
   }
+  var STYLE_SHORT = {
+    'verde-selva': 'Verde Selva',
+    'rosa-melocoton': 'Rosa Melocotón',
+    'rosa-algodon': 'Rosa Algodón',
+    'rosa-lavanda': 'Rosa Lavanda',
+    'azul-noche': 'Azul Noche',
+    'azul-acero': 'Azul Acero'
+  };
+  function renderMenuPalettes(list) {
+    var box = document.getElementById('menuPalList');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!list || !list.length) {
+      var empty = document.createElement('p');
+      empty.className = 'fine';
+      empty.textContent = t('menuPalettesEmpty');
+      box.appendChild(empty);
+      return;
+    }
+    list.forEach(function (entry) {
+      if (!entry || !entry.file) return;
+      var a = document.createElement('a');
+      a.className = 'menu-pal';
+      a.href = 'estilos/' + entry.file;
+      a.setAttribute('download', entry.file);
+      var label = STYLE_SHORT[entry.id] || entry.name || entry.id;
+      var sw = document.createElement('span');
+      sw.className = 'sw';
+      sw.setAttribute('aria-hidden', 'true');
+      var pal = entry.palette || {};
+      var colors = ['top', 'bottom', 'panel', 'button', 'accent2'].map(function (k) { return pal[k]; }).filter(Boolean);
+      if (!colors.length && entry.source_colors) colors = entry.source_colors.slice(0, 5);
+      colors.forEach(function (c) {
+        var i = document.createElement('i');
+        i.style.background = c;
+        sw.appendChild(i);
+      });
+      var pn = document.createElement('span');
+      pn.className = 'pn';
+      pn.textContent = label;
+      a.appendChild(sw);
+      a.appendChild(pn);
+      if (entry.name && entry.name !== label) a.title = entry.name;
+      box.appendChild(a);
+    });
+  }
   function loadStyleCatalog() {
     var sel = document.getElementById('styleSelect');
     return fetch('estilos/styles.json', { cache: 'no-cache' }).then(function (r) {
@@ -801,9 +944,13 @@
       return r.json();
     }).then(function (list) {
       if (!Array.isArray(list) || !list.length) throw new Error('bad catalog');
+      styleCatalogFailed = false;
       styleCatalog = list;
       buildStyleSelect(list);
+      renderMenuPalettes(list);
     }).catch(function () {
+      styleCatalogFailed = true;
+      renderMenuPalettes(null);
       if (sel && !sel.options.length) {
         var opt = document.createElement('option');
         opt.value = 'verde-selva';
@@ -832,6 +979,104 @@
     applySelectedStyle();
   });
   loadStyleCatalog();
+
+  var revealAppPalettes = function () {};
+  (function setupStyleMenu() {
+    var btn = document.getElementById('btnStyleMenu');
+    var panel = document.getElementById('styleMenu');
+    var back = document.getElementById('styleMenuBack');
+    var closeBtn = document.getElementById('styleMenuClose');
+    if (!btn || !panel || !back || !closeBtn) return;
+    var open = false;
+    var hideTimer = null;
+    function place() {
+      var header = document.querySelector('.top');
+      var h = header ? Math.ceil(header.getBoundingClientRect().height) : 64;
+      document.documentElement.style.setProperty('--menu-top', (h + 8) + 'px');
+    }
+    function focusables() {
+      return Array.prototype.filter.call(panel.querySelectorAll('a[href], button:not([disabled])'), function (el) {
+        return el.getClientRects().length > 0;
+      });
+    }
+    function focusInMenu(el) {
+      if (el && panel.contains(el)) {
+        try { el.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+        if (el.focus) el.focus({ preventScroll: true });
+        return;
+      }
+      closeBtn.focus();
+    }
+    function openMenu(focusEl) {
+      place();
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      back.hidden = false;
+      panel.hidden = false;
+      open = true;
+      btn.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('style-menu-open');
+      requestAnimationFrame(function () {
+        back.classList.add('is-open');
+        panel.classList.add('is-open');
+        requestAnimationFrame(function () { focusInMenu(focusEl); });
+      });
+    }
+    revealAppPalettes = function () {
+      var box = document.getElementById('paletteBox');
+      if (!box) return;
+      if (open) focusInMenu(box);
+      else openMenu(box);
+    };
+    function closeMenu() {
+      if (!open) return;
+      open = false;
+      btn.setAttribute('aria-expanded', 'false');
+      back.classList.remove('is-open');
+      panel.classList.remove('is-open');
+      document.body.classList.remove('style-menu-open');
+      hideTimer = setTimeout(function () {
+        if (open) return;
+        back.hidden = true;
+        panel.hidden = true;
+      }, 240);
+      btn.focus();
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (open) closeMenu(); else openMenu();
+    });
+    closeBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeMenu();
+    });
+    back.addEventListener('click', function () { closeMenu(); });
+    document.addEventListener('click', function (e) {
+      if (!open) return;
+      if (panel.contains(e.target) || btn.contains(e.target)) return;
+      closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!open) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      var items = focusables();
+      if (!items.length) { e.preventDefault(); return; }
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+    window.addEventListener('resize', function () { if (open) place(); });
+  })();
 
   function readTextFile(file) {
     return new Promise(function (resolve, reject) {
@@ -918,11 +1163,13 @@
         grupo: '',
         maestro: '',
         userApiKey: ownKey(),
-        palette: activePalette()
+        palette: activePalette(),
+        // 'upload' = the student's own style file; 'preset' = a style from the list (logged by its name)
+        styleSource: customStyle ? 'upload' : (styleBlob ? 'preset' : 'default')
       };
       if (pair[1] && pair[1].styleCss != null) payload.styleCss = pair[1].styleCss;
       if (pair[1] && pair[1].styleFile) payload.styleFile = pair[1].styleFile;
-      siaApi('generate', { payload: payload })
+      runGenerate(payload)
         .then(onGenerated)
         .catch(onFail);
     }).catch(function (err) {
@@ -969,7 +1216,15 @@
     if (msg.indexOf('DAILY_CAP') !== -1) { showError(t('errDaily')); return; }
     if (msg === 'STYLE_CSS_BIG') { showError(t('styleTooBigText')); return; }
     if (msg === 'STYLE_FILE_BIG') { showError(t('styleTooBigFile')); return; }
-    showError(t('errGeneric'));
+    if (msg === 'GEN_TIMEOUT') { showError(t('errGenTimeout')); refreshMeterAfterFail(); return; }
+    showError(t('errGenFail'));
+    refreshMeterAfterFail();
+  }
+  // The server only counts a homework when its row is written, so after a failure re-read the real count.
+  function refreshMeterAfterFail() {
+    try {
+      siaApi('meter', { browserId: browserId(), studentKey: studentKey() }).then(function (r) { if (r && r.meter) applyServerCount(r); }).catch(function () {});
+    } catch (e) {}
   }
 
   function renderList(items) {
@@ -1143,6 +1398,7 @@
     openAdmin: function () { show('admin'); },
     adminKey: function () { try { return sessionStorage.getItem('sia-admin-key') || ''; } catch (e) { return ''; } },
     palettes: allPalettes, activePalette: activePalette, setDefaultPalette: setDefaultPalette,
+    openAppPalettes: function () { revealAppPalettes(); },
     savePalette: savePalette, deletePalette: deletePalette, cleanPalette: cleanPalette, previewPalette: applyPalette,
     resetStyle: function () {
       customStyle = false;
@@ -1214,5 +1470,79 @@
     }
   } catch (e3) {
     loadMeter();
+  }
+
+  /* Home-screen prompt: one count per page load, from the 5th open. */
+  var deferredInstall = null;
+  var installRuns = 0;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredInstall = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    try { localStorage.setItem('sia_installed', '1'); } catch (err) {}
+    var card = document.getElementById('installCard');
+    if (card) card.hidden = true;
+  });
+  function installKind() {
+    var ua = navigator.userAgent || '';
+    var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (iOS && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)) return 'ios';
+    if (/Firefox|FxiOS/.test(ua)) return 'firefox';
+    if (/Safari/.test(ua) && !/Chrome|CriOS|Chromium|Edg|Android/.test(ua)) return 'safari';
+    return 'chrome';
+  }
+  function isStandalone() {
+    try {
+      if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) return true;
+      if (navigator.standalone) return true;
+      if (localStorage.getItem('sia_installed') === '1') return true;
+    } catch (e) {}
+    return false;
+  }
+  function refreshInstallCopy() {
+    var hint = document.getElementById('installHint');
+    if (!hint) return;
+    var kind = installKind();
+    var key = kind === 'ios' ? 'installIos' : kind === 'safari' ? 'installSafari' : kind === 'firefox' ? 'installFirefox' : 'installChrome';
+    hint.textContent = t(key);
+  }
+  function bootInstall() {
+    try {
+      installRuns = (parseInt(localStorage.getItem('sia_runs') || '0', 10) || 0) + 1;
+      localStorage.setItem('sia_runs', String(installRuns));
+    } catch (e) { installRuns = 1; }
+    var card = document.getElementById('installCard');
+    if (!card) return;
+    if (isStandalone()) { card.hidden = true; return; }
+    var until = 0;
+    try { until = parseInt(localStorage.getItem('sia_install_until') || '0', 10) || 0; } catch (e2) {}
+    if (installRuns < 5 || installRuns <= until) { card.hidden = true; return; }
+    refreshInstallCopy();
+    card.hidden = false;
+  }
+  var installGo = document.getElementById('installGo');
+  var installLater = document.getElementById('installLater');
+  if (installGo) installGo.addEventListener('click', function () {
+    if (!deferredInstall) { refreshInstallCopy(); return; }
+    var prompt = deferredInstall;
+    deferredInstall = null;
+    prompt.prompt();
+    prompt.userChoice.then(function (choice) {
+      if (choice && choice.outcome === 'accepted') {
+        try { localStorage.setItem('sia_installed', '1'); } catch (e) {}
+        var card = document.getElementById('installCard');
+        if (card) card.hidden = true;
+      }
+    });
+  });
+  if (installLater) installLater.addEventListener('click', function () {
+    try { localStorage.setItem('sia_install_until', String(installRuns + 3)); } catch (e) {}
+    var card = document.getElementById('installCard');
+    if (card) card.hidden = true;
+  });
+  bootInstall();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js', { scope: '/si-agents/' }).catch(function () {});
   }
 })();
