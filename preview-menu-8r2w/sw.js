@@ -1,6 +1,6 @@
 /* Preview service worker. Network-first for the app shell only.
    Never caches the Apps Script API (script.google.com). */
-var CACHE = 'sia-preview-menu-8r2w-v1';
+var CACHE = 'sia-preview-menu-8r2w-v2';
 var SHELL = [
   '/si-agents/preview-menu-8r2w/',
   '/si-agents/preview-menu-8r2w/index.html',
