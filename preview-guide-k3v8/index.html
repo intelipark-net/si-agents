@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="robots" content="noindex,nofollow">
+  <base href="/si-agents/preview-guide-k3v8/">
+  <title>SI Agents – Tareas (vista previa)</title>
+  <meta name="theme-color" content="#00112D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SI Agents">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <link rel="stylesheet" href="_agent/agent.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="sia-agent.css">
+</head>
+<body>
+  <!-- palms via CSS background or inline SVG in Styles; keep a hook -->
+  <div class="edge-palms" aria-hidden="true"></div>
+  <div class="edge-waves" aria-hidden="true"></div>
+
+  <div class="wrap" id="app">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-row">
+          <p class="wordmark"><span class="si">SI</span> <span class="ag">Agents</span></p>
+        </div>
+        <p class="tag" data-i18n="sub" data-i18n-html>Tareas de <span class="kw">Contaduría</span> · UT Tulum</p>
+      </div>
+      <div class="top-actions">
+        <span class="chip ok" id="meterChip"><span class="n" id="meterLabel">0 / 10 tareas</span></span>
+        <div class="lang" role="group" aria-label="Idioma">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="navlink" id="btnTareas" data-i18n="tareas">Mis tareas</button>
+      </div>
+      <button type="button" class="menu-btn" id="btnStyleMenu" aria-label="Menú" data-i18n-aria="menuLabel" aria-expanded="false" aria-controls="styleMenu" aria-haspopup="dialog">
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </header>
+    <div class="style-menu-back" id="styleMenuBack" hidden></div>
+    <div class="style-menu" id="styleMenu" role="dialog" aria-modal="true" aria-labelledby="styleMenuTitle" hidden>
+      <div class="style-menu-head">
+        <h2 id="styleMenuTitle" data-i18n="menuTitle">Hojas de estilo</h2>
+        <button type="button" class="style-menu-x" id="styleMenuClose" aria-label="Cerrar" data-i18n-aria="menuClose"><span aria-hidden="true">×</span></button>
+      </div>
+      <div class="style-menu-body">
+        <a class="style-menu-link" href="estilos/guia_hoja_de_estilo.html" target="_blank" rel="noopener" data-i18n="menuGuide">Cómo hacer una hoja de estilo</a>
+        <a class="style-menu-link" href="estilos/plantilla_hoja_de_estilo.css" download="plantilla_hoja_de_estilo.css" data-i18n="menuTemplate">Plantilla CSS</a>
+        <h3 class="style-menu-h" id="appPalettesTitle" data-i18n="menuAppPalettes">Paletas de la app</h3>
+        <div class="app-palettes" id="paletteBox" tabindex="-1" aria-labelledby="appPalettesTitle">
+          <p class="hint" data-i18n="palHint">Elige la paleta por defecto o pídele al agente que cree una.</p>
+          <div class="pal-list" id="palList" aria-live="polite"></div>
+        </div>
+        <h3 class="style-menu-h" id="pdfPalettesTitle" data-i18n="menuPdfPalettes">Paletas del PDF</h3>
+        <div class="menu-pal-list" id="menuPalList" aria-labelledby="pdfPalettesTitle"></div>
+      </div>
+    </div>
+    <div class="divider" aria-hidden="true"><i></i></div>
+
+    <main>
+      <!-- MAIN -->
+      <section id="view-main">
+        <div class="install-card" id="installCard" hidden role="region" aria-labelledby="installTitle">
+          <img class="install-ico" src="icons/icon-180.png" alt="" width="44" height="44">
+          <div class="install-copy">
+            <p class="install-title" id="installTitle" data-i18n="installTitle">Guarda SI Agents en tu pantalla de inicio</p>
+            <p class="install-hint" id="installHint"></p>
+          </div>
+          <div class="install-actions">
+            <button type="button" class="cta" id="installGo" data-i18n="installBtn">Instalar</button>
+            <button type="button" class="cta ghost" id="installLater" data-i18n="installLater">Ahora no</button>
+          </div>
+        </div>
+        <h1 class="page" data-i18n="mainTitle">Nueva tarea</h1>
+        <p class="lede" data-i18n="lede">Sube los archivos, escribe el prompt y elige el estilo. El agente arma un PDF listo para compartir.</p>
+        <form class="grid" id="formMain" action="javascript:void(0)">
+          <div class="field field-name">
+            <label for="sia-name" data-i18n="nameL">Nombre del estudiante</label>
+            <span class="sub" data-i18n="nameSub">Si lo dejas vacío, la tarea sale como anónima.</span>
+            <input id="sia-name" type="text" data-i18n-ph="namePh" placeholder="Anónimo" autocomplete="name">
+          </div>
+          <div class="drop" data-kind="files">
+            <div class="drop-h">
+              <span class="drop-ico" aria-hidden="true">📄</span>
+              <div>
+                <h2 data-i18n="filesH">Archivos de la tarea</h2>
+                <p class="hint" data-i18n="filesHint">Arrastra el archivo, pégalo en el recuadro o toca Elegir archivo. Cualquier formato: Word, Excel, PDF, imágenes, tablas…</p>
+              </div>
+            </div>
+            <div class="files-toolbar">
+              <div class="files" id="fileList" aria-live="polite"></div>
+              <button type="button" class="linkish" id="btnClearFiles" hidden data-i18n="clearAll">Quitar todos</button>
+            </div>
+            <p class="file-note" id="fileNote" role="status" hidden></p>
+            <div class="paste-target is-empty" id="filePaste" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" tabindex="0" autocomplete="off" autocorrect="off" autocapitalize="off" data-i18n-ph="pasteHere" data-placeholder="Mantén presionado aquí y elige Pegar" aria-label="Mantén presionado aquí y elige Pegar"></div>
+            <div class="file-actions">
+              <button type="button" class="file-act" id="btnPaste" data-i18n="pasteBtn">📋 Pegar</button>
+              <button type="button" class="file-act" id="btnChooseFile" data-i18n="chooseFile">📎 Elegir archivo</button>
+            </div>
+            <input type="file" id="fileInput" class="file-input-hidden" multiple>
+          </div>
+          <div class="drop" data-kind="prompt">
+            <div class="drop-h">
+              <span class="drop-ico" aria-hidden="true">💬</span>
+              <div>
+                <h2 data-i18n="promptH">Prompt</h2>
+                <p class="hint" data-i18n="promptHint">Describe lo que debe hacer el agente con esos archivos.</p>
+              </div>
+            </div>
+            <textarea id="prompt" data-i18n-ph="promptPh" placeholder="Ejemplo: elabora una balanza de comprobación a partir de los asientos y explícala en un párrafo."></textarea>
+          </div>
+          <div class="drop" data-kind="style">
+            <div class="drop-h">
+              <span class="drop-ico" aria-hidden="true">✦</span>
+              <div>
+                <h2 data-i18n="styleH">Hoja de estilo</h2>
+                <p class="hint" data-i18n="styleHint">Elige un estilo de la lista o arrastra tu propia hoja. Por defecto se usa SI Agents – Verde Selva (Valeria).</p>
+              </div>
+            </div>
+            <div class="files"><span class="filepill default" id="stylePill">SI Agents – Verde Selva (Valeria)</span></div>
+            <input type="file" id="styleInput" accept=".pdf,.css,.doc,.docx,.txt">
+            <div class="style-ui">
+              <label class="style-pick" for="styleSelect">
+                <span data-i18n="stylePick">Estilo</span>
+                <select id="styleSelect"></select>
+              </label>
+              <button type="button" class="linkish" id="styleClear" hidden data-i18n="styleClear">Quitar</button>
+            </div>
+          </div>
+          <div class="cta-row">
+            <button type="submit" class="cta" id="btnGenerate" data-i18n="cta">Generar tarea</button>
+            <p class="fine" id="formError" hidden></p>
+            <p class="fine warn" id="extractWarn" hidden></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- RESULT -->
+      <section id="view-result" hidden>
+        <h1 class="page" data-i18n="resultTitle">Tu PDF está listo</h1>
+        <p class="lede" id="resultLede"></p>
+        <div class="pdf-actions pdf-actions-top">
+          <a class="cta" id="btnDownload" href="#" target="_blank" rel="noopener" data-i18n="download">Descargar PDF</a>
+          <a class="cta wa" id="btnWa" href="#" target="_blank" rel="noopener" data-i18n="share">Compartir por WhatsApp</a>
+          <button type="button" class="cta ghost" id="btnNewFromResult" data-i18n="mainTitle">Nueva tarea</button>
+        </div>
+        <div class="pdf-card">
+          <div class="pdf-preview">
+            <iframe id="pdfFrame" title="Vista previa del PDF"></iframe>
+          </div>
+          <div class="pdf-meta">
+            <h2 id="resultTitle"></h2>
+            <p id="resultMeta" hidden></p>
+            <p class="fine" id="resultName"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIST -->
+      <section id="view-list" hidden>
+        <h1 class="page" data-i18n="listTitle">Mis tareas</h1>
+        <p class="lede" data-i18n="listLede">PDFs hechos en este navegador.</p>
+        <ul class="list" id="hwList"></ul>
+        <div class="cta-row">
+          <button type="button" class="cta ghost" id="btnNewFromList" data-i18n="mainTitle">Nueva tarea</button>
+        </div>
+      </section>
+
+      <!-- CAP -->
+      <section id="view-cap" hidden>
+        <div class="cap-card">
+          <p class="meter-big" id="capBig">10 / 10</p>
+          <h1 id="capTitle">Llegaste al límite de 10 tareas</h1>
+          <p id="capLede">Usaste las 10 tareas de este navegador. Pide 10 más (se aprueban al instante) o conecta tu propio agente.</p>
+        </div>
+        <div class="connect">
+          <h2 data-i18n="connectH">Conectar tu propio agente</h2>
+          <p data-i18n="connectLede">Pega tu clave de xAI. Se guarda solo en este navegador, no en la base de datos.</p>
+          <input type="password" id="userKey" data-i18n-ph="connectPh" placeholder="xai-…" autocomplete="off" spellcheck="false">
+          <div class="cta-row">
+            <button type="button" class="cta" id="btnSaveKey" data-i18n="connectCta">Conectar agente</button>
+            <button type="button" class="cta ghost" id="btnRequestMore" data-i18n="requestMore">Pedir más tareas</button>
+          </div>
+          <p class="fine" id="keyNote" hidden></p>
+          <p class="fine" id="requestNote" hidden></p>
+        </div>
+      </section>
+
+      <!-- ADMIN (gated) -->
+      <section id="view-admin" hidden>
+        <h1 class="page" data-i18n="adminTitle">Directorio (admin)</h1>
+        <p class="lede" data-i18n="adminLede">Importa la lista de estudiantes o maestros desde Excel, CSV, Word, PDF o una lista pegada.</p>
+        <div class="drop" id="adminGate">
+          <label for="adminKey" data-i18n="adminKeyL">Clave de administración</label>
+          <input id="adminKey" type="password" autocomplete="off" spellcheck="false">
+          <div class="cta-row"><button type="button" class="cta" id="btnAdminUnlock" data-i18n="adminUnlock">Entrar</button></div>
+          <p class="fine" id="adminGateNote" hidden></p>
+        </div>
+        <div id="adminBody" hidden>
+          <div class="drop" data-kind="admin-files">
+            <div class="drop-h">
+              <span class="drop-ico" aria-hidden="true">👥</span>
+              <div>
+                <h2 data-i18n="adminFilesH">Archivo o lista</h2>
+                <p class="hint" data-i18n="adminFilesHint">Sube, arrastra o pega la lista. Revisa la vista previa antes de guardar.</p>
+              </div>
+            </div>
+            <div class="files" id="adminFileList"></div>
+            <textarea id="adminPaste" rows="5" data-i18n-ph="adminPastePh" placeholder="Pega aquí una lista…"></textarea>
+            <input type="file" id="adminFileInput" multiple>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="cta" id="btnAdminParse" data-i18n="adminParse">Vista previa</button>
+            <button type="button" class="cta ghost" id="btnAdminSave" data-i18n="adminSave" hidden>Guardar</button>
+          </div>
+          <p class="fine" id="adminNote" hidden></p>
+          <div id="adminPreview" class="admin-preview" hidden></div>
+
+          <div class="drop" id="batchBox">
+            <div class="drop-h">
+              <span class="drop-ico" aria-hidden="true">📬</span>
+              <div>
+                <h2 data-i18n="batchH">Preparar lote para un maestro</h2>
+                <p class="hint" data-i18n="batchLede">Elige grupo o maestro y un rango de fechas.</p>
+              </div>
+            </div>
+            <div class="batch-grid">
+              <label>Grupo <input id="batchGrupo" type="text" maxlength="60"></label>
+              <label>Maestro <input id="batchMaestro" type="text" maxlength="80"></label>
+              <label>Desde <input id="batchFrom" type="date"></label>
+              <label>Hasta <input id="batchTo" type="date"></label>
+            </div>
+            <div class="cta-row"><button type="button" class="cta" id="btnBatchGo" data-i18n="batchGo">Preparar lote</button></div>
+            <p class="fine" id="batchNote" hidden></p>
+            <div id="batchOut" hidden>
+              <p class="fine">PDF: <a id="batchSummary" href="#" target="_blank" rel="noopener"></a></p>
+              <p class="fine">Para: <span id="batchTo2"></span></p>
+              <p class="fine">Asunto: <span id="batchSubject"></span></p>
+              <textarea id="batchBody" rows="8"></textarea>
+              <div class="cta-row"><button type="button" class="cta ghost" id="btnBatchSend" data-i18n="batchSend" hidden>Enviar este borrador</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button type="button" class="cta ghost" id="btnAdminBack" data-i18n="mainTitle">Nueva tarea</button>
+        </div>
+      </section>
+    </main>
+    <footer class="site" data-i18n="footer">SI Agents · Contaduría · UT Tulum</footer>
+  </div>
+
+  <div class="busy" id="busy" hidden><div class="busy-card" role="status"><span class="busy-title" data-i18n="working">Generando tu tarea…</span><span class="busy-time" id="busyTime" aria-hidden="true">0:00</span><span class="busy-long" id="busyLong" data-i18n="workingLong">Puede tardar unos minutos. Puedes salir de la app; te avisamos cuando esté lista.</span></div></div>
+  <button type="button" id="siaRefresh" data-agent-refresh hidden></button>
+  <script src="app.js" defer></script>
+  <script src="sia-voice.js" defer></script>
+  <script src="sia-agent.js" defer></script>
+  <script src="_agent/agent.js" defer data-app="si-agents" data-commands="agent-commands.json" data-menu="agent-menu.json"></script>
+</body>
+</html>
