@@ -1,0 +1,50 @@
+/* ==========================================================================
+   SI Agents · Hoja de estilo: Azul Acero  (Chicos)
+   id: azul-acero
+   Paleta de origen: https://colorhunt.co/palette/f9f7f7dbe2ef3f72af112d4e (47,206 likes en Color Hunt)
+   Colores de origen: #F9F7F7 #DBE2EF #3F72AF #112D4E
+   Fuentes (Google Fonts): títulos Oswald · texto Open Sans
+   https://fonts.google.com/specimen/Oswald  ·  https://fonts.google.com/specimen/Open+Sans
+   Contraste revisado: todo el texto cumple WCAG 2.1 AA (4.5:1 o más) sobre fondo, paneles y filas.
+
+   Cómo la lee la app: el generador del PDF toma SOLO los colores de las 7 variables
+   --pdf-*. Las demás variables y reglas son para quien la edite y para la vista web.
+   ========================================================================== */
+
+:root {
+  /* 7 colores que usa el PDF (formato #RRGGBB) */
+  --pdf-top:     #F9F7F7;   /* fondo de página, parte de arriba */
+  --pdf-bottom:  #DBE2EF;   /* fondo de página, parte de abajo (degradado) */
+  --pdf-panel:   #FFFFFF;   /* tarjetas, tablas, recuadros */
+  --pdf-button:  #112D4E;   /* botón, cifras destacadas, totales, subtítulos de tabla */
+  --pdf-accent:  #112D4E;   /* títulos, encabezados de tabla, marcos */
+  --pdf-accent2: #2F5F96;   /* acento secundario: secciones, íconos, líneas */
+  --pdf-text:    #1B2533;   /* texto principal */
+
+  /* Nombres genéricos (mismos colores) */
+  --primary:   var(--pdf-accent);
+  --secondary: var(--pdf-accent2);
+  --accent:    var(--pdf-button);
+  --bg:        var(--pdf-top);
+  --bg-2:      var(--pdf-bottom);
+  --surface:   var(--pdf-panel);
+  --text:      var(--pdf-text);
+
+  /* Fuentes (Google Fonts) */
+  --font-heading: "Oswald", Georgia, serif;
+  --font-body:    "Open Sans", Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, var(--pdf-top) 0%, var(--pdf-bottom) 100%);
+  color: var(--pdf-text);
+  font-family: var(--font-body);
+}
+h1, h2, .title { color: var(--pdf-accent); font-family: var(--font-heading); }
+h3, h4, .subtitle { color: var(--pdf-accent2); font-family: var(--font-heading); }
+p, li { color: var(--pdf-text); }
+table { background: var(--pdf-panel); border-collapse: collapse; }
+th { background: var(--pdf-panel); color: var(--pdf-accent); border-bottom: 2px solid var(--pdf-accent); }
+td { color: var(--pdf-text); border-bottom: 1px solid var(--pdf-accent2); }
+.total { color: var(--pdf-button); font-weight: 700; }
+button, .btn { background: var(--pdf-button); color: var(--pdf-top); border-radius: 999px; }
