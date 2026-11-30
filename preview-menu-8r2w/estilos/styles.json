@@ -1,0 +1,178 @@
+[
+  {
+    "id": "verde-selva",
+    "name": "SI Agents – Verde Selva (Valeria)",
+    "group": "Por defecto",
+    "file": "si-agents_verde-selva.css",
+    "source": "Guía de estilo v2 de Valeria (22 nov 2026)",
+    "source_likes": null,
+    "source_colors": [
+      "#00112D",
+      "#1A2613",
+      "#0B334F",
+      "#FECE61",
+      "#CB9A47",
+      "#0CB3C7"
+    ],
+    "fonts": {
+      "heading": "DM Serif Display",
+      "body": "Poppins",
+      "google_fonts_css2": "https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;600;700&display=swap"
+    },
+    "palette": {
+      "top": "#00112D",
+      "bottom": "#1A2613",
+      "panel": "#0B334F",
+      "button": "#FECE61",
+      "accent": "#CB9A47",
+      "accent2": "#0CB3C7",
+      "text": "#FFFFFF"
+    },
+    "default": true
+  },
+  {
+    "id": "rosa-melocoton",
+    "name": "Rosa Melocotón",
+    "group": "Chicas",
+    "file": "si-agents_rosa-melocoton.css",
+    "source": "https://colorhunt.co/palette/fff5e4ffe3e1ffd1d1ff9494",
+    "source_likes": "42,627",
+    "source_colors": [
+      "#FFF5E4",
+      "#FFE3E1",
+      "#FFD1D1",
+      "#FF9494"
+    ],
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "Nunito",
+      "google_fonts_css2": "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600;700&display=swap"
+    },
+    "palette": {
+      "top": "#FFF5E4",
+      "bottom": "#FFD1D1",
+      "panel": "#FFE3E1",
+      "button": "#A8283F",
+      "accent": "#A3243C",
+      "accent2": "#9A3650",
+      "text": "#3D2328"
+    },
+    "default": false
+  },
+  {
+    "id": "rosa-algodon",
+    "name": "Rosa Algodón",
+    "group": "Chicas",
+    "file": "si-agents_rosa-algodon.css",
+    "source": "https://colorhunt.co/palette/f9f5f6f8e8eefdcedff2bed1",
+    "source_likes": "42,530",
+    "source_colors": [
+      "#F9F5F6",
+      "#F8E8EE",
+      "#FDCEDF",
+      "#F2BED1"
+    ],
+    "fonts": {
+      "heading": "Pacifico",
+      "body": "Quicksand",
+      "google_fonts_css2": "https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap"
+    },
+    "palette": {
+      "top": "#F9F5F6",
+      "bottom": "#FDCEDF",
+      "panel": "#F8E8EE",
+      "button": "#9C2760",
+      "accent": "#8E2453",
+      "accent2": "#913660",
+      "text": "#3A2430"
+    },
+    "default": false
+  },
+  {
+    "id": "rosa-lavanda",
+    "name": "Rosa Lavanda",
+    "group": "Chicas",
+    "file": "si-agents_rosa-lavanda.css",
+    "source": "https://colorhunt.co/palette/ffc7c7ffe2e2f6f6f68785a2",
+    "source_likes": "38,883",
+    "source_colors": [
+      "#FFC7C7",
+      "#FFE2E2",
+      "#F6F6F6",
+      "#8785A2"
+    ],
+    "fonts": {
+      "heading": "Lora",
+      "body": "Poppins",
+      "google_fonts_css2": "https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Poppins:wght@400;600;700&display=swap"
+    },
+    "palette": {
+      "top": "#F6F6F6",
+      "bottom": "#FFE2E2",
+      "panel": "#FFFFFF",
+      "button": "#9E3A5A",
+      "accent": "#5B5878",
+      "accent2": "#A8324F",
+      "text": "#2E2C40"
+    },
+    "default": false
+  },
+  {
+    "id": "azul-noche",
+    "name": "Azul Noche",
+    "group": "Chicos",
+    "file": "si-agents_azul-noche.css",
+    "source": "https://colorhunt.co/palette/1b262c0f4c753282b8bbe1fa",
+    "source_likes": "36,630",
+    "source_colors": [
+      "#1B262C",
+      "#0F4C75",
+      "#3282B8",
+      "#BBE1FA"
+    ],
+    "fonts": {
+      "heading": "Montserrat",
+      "body": "Roboto",
+      "google_fonts_css2": "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap"
+    },
+    "palette": {
+      "top": "#1B262C",
+      "bottom": "#0F4C75",
+      "panel": "#13364F",
+      "button": "#BBE1FA",
+      "accent": "#7CC4F2",
+      "accent2": "#9AD0F5",
+      "text": "#FFFFFF"
+    },
+    "default": false
+  },
+  {
+    "id": "azul-acero",
+    "name": "Azul Acero",
+    "group": "Chicos",
+    "file": "si-agents_azul-acero.css",
+    "source": "https://colorhunt.co/palette/f9f7f7dbe2ef3f72af112d4e",
+    "source_likes": "47,206",
+    "source_colors": [
+      "#F9F7F7",
+      "#DBE2EF",
+      "#3F72AF",
+      "#112D4E"
+    ],
+    "fonts": {
+      "heading": "Oswald",
+      "body": "Open Sans",
+      "google_fonts_css2": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap"
+    },
+    "palette": {
+      "top": "#F9F7F7",
+      "bottom": "#DBE2EF",
+      "panel": "#FFFFFF",
+      "button": "#112D4E",
+      "accent": "#112D4E",
+      "accent2": "#2F5F96",
+      "text": "#1B2533"
+    },
+    "default": false
+  }
+]
