@@ -1,7 +1,7 @@
 /* SI Agents service worker (live root). Network-first for the app shell only.
    Only handles the root app files; the preview folders and utt-parking pass through untouched.
    Never caches the Apps Script API (script.google.com). */
-var CACHE = 'sia-live-v24-1';
+var CACHE = 'sia-live-v24-2';
 var SHELL = [
   '/si-agents/',
   '/si-agents/index.html',
@@ -21,10 +21,16 @@ var SHELL = [
   '/si-agents/icons/icon-512.png',
   '/si-agents/icons/icon-512-maskable.png'
 ];
+// v24-2: Ix Ajaw's photo (launcher avatar + panel background) is kept in the cache too, so a failed or
+// interrupted fetch on the phone never leaves the avatar and the panel without the photo.
+var IMAGES = [
+  '/si-agents/img/running_mayan_woman_ix_ajaw_mobile.webp',
+  '/si-agents/img/running_mayan_woman_ix_ajaw_desktop_fade.webp'
+];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (cache) {
-    return cache.addAll(SHELL);
+    return cache.addAll(SHELL).then(function () { return cache.addAll(IMAGES).catch(function () {}); });
   }));
   self.skipWaiting();
 });
@@ -56,6 +62,19 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('/si-agents/') !== 0) return;
   if (!isRootApp(url.pathname)) return;
+  var page = req.mode === 'navigate' || req.destination === 'document';
+  // images: cache first (they rarely change), network when missing; never answered with the HTML page
+  if (url.pathname.indexOf('/si-agents/img/') === 0 || req.destination === 'image') {
+    event.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
+      var net = fetch(req).then(function (res) {
+        if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (cache) { cache.put(req, copy); }); }
+        return res;
+      });
+      if (hit) { net.catch(function () {}); return hit; }
+      return net;
+    }));
+    return;
+  }
   event.respondWith(fetch(req).then(function (res) {
     if (res && res.ok) {
       var copy = res.clone();
@@ -63,7 +82,8 @@ self.addEventListener('fetch', function (event) {
     }
     return res;
   }).catch(function () {
-    return caches.match(req).then(function (hit) { return hit || caches.match('/si-agents/'); });
+    // only a page load may fall back to the cached app page; a CSS/JS/image request must not get HTML
+    return caches.match(req).then(function (hit) { return hit || (page ? caches.match('/si-agents/') : Response.error()); });
   }));
 });
 
