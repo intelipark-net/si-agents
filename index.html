@@ -254,7 +254,7 @@
     <footer class="site" data-i18n="footer">SI Agents · Contaduría · UT Tulum</footer>
   </div>
 
-  <div class="busy" id="busy" hidden><div class="busy-card"><span data-i18n="working">Generando tu tarea…</span><span class="busy-long" id="busyLong" hidden data-i18n="workingLong">Los ejercicios largos pueden tardar hasta 6 minutos. No cierres esta página.</span></div></div>
+  <div class="busy" id="busy" hidden><div class="busy-card" role="status"><span class="busy-title" data-i18n="working">Generando tu tarea…</span><span class="busy-time" id="busyTime" aria-hidden="true">0:00</span><span class="busy-long" id="busyLong" data-i18n="workingLong">Puede tardar unos minutos. Puedes salir de la app; te avisamos cuando esté lista.</span></div></div>
   <button type="button" id="siaRefresh" data-agent-refresh hidden></button>
   <script src="app.js" defer></script>
   <script src="sia-voice.js" defer></script>

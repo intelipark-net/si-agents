@@ -370,8 +370,14 @@ footer.site{
 
 .busy{position:fixed;inset:0;z-index:2147483600;background:rgba(0,17,45,.72);display:flex;align-items:center;justify-content:center}
 .busy[hidden]{display:none!important}
-.busy-card{background:#002E55;border:1px solid #CB9A47;color:#FECE61;padding:18px 22px;border-radius:16px;font-weight:700}
+.busy-card{background:#002E55;border:1px solid #CB9A47;color:#FECE61;padding:18px 22px;border-radius:16px;font-weight:700;text-align:center;max-width:min(320px,calc(100vw - 40px))}
+.busy-title{display:block}
+.busy-time{display:block;margin-top:6px;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#FFFFFF}
 .busy-long{display:block;max-width:300px;margin-top:8px;color:#FFFFFF;font-size:13px;font-weight:400;line-height:1.4}
+.sia-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:2147483646;transform:translate(-50%,10px);max-width:calc(100vw - 32px);
+  padding:12px 18px;border-radius:14px;background:#002E55;border:1px solid #CB9A47;color:#FECE61;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transition:opacity .25s,transform .25s}
+.sia-toast.show{opacity:1;transform:translate(-50%,0)}
+.sia-toast[hidden]{display:none!important}
 .busy-long[hidden]{display:none!important}
 
 .navlink,button.navlink{
@@ -511,3 +517,7 @@ body.style-menu-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .style-menu,.style-menu-back{transition:none}
 }
+
+/* v23: the form grid never grows past the screen on 320px phones (iPhone SE) */
+#formMain.grid{grid-template-columns:minmax(0,1fr)}
+#formMain.grid>*{min-width:0}

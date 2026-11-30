@@ -48,7 +48,12 @@
       errGeneric: 'No se pudo generar la tarea. Inténtalo de nuevo.',
       errGenFail: 'No se pudo generar la tarea. No se contó en tus 10 tareas. Inténtalo de nuevo.',
       errGenTimeout: 'La tarea tardó demasiado y no se terminó. No se contó en tus 10 tareas. Inténtalo de nuevo.',
-      workingLong: 'Los ejercicios largos pueden tardar hasta 6 minutos. No cierres esta página.',
+      workingLong: 'Puede tardar unos minutos. Puedes salir de la app; te avisamos cuando esté lista.',
+      jobReadyTitle: 'Tu tarea está lista',
+      jobReadyToast: 'Tu tarea está lista ✓',
+      jobFailTitle: 'No se pudo generar tu tarea',
+      jobFailBody: 'No se contó en tus 10 tareas. Ábrela para intentarlo otra vez.',
+      jobResuming: 'Retomando tu tarea…',
       errCap: 'Llegaste al límite de 10 tareas en este navegador.',
       clearAll: 'Quitar todos', removeFile: 'Quitar', alreadyAttached: 'Ya adjuntado',
       pasteHere: 'Mantén presionado aquí y elige Pegar',
@@ -134,7 +139,12 @@
       errGeneric: 'Could not generate the homework. Please try again.',
       errGenFail: 'Could not generate the homework. It did not count toward your 10. Please try again.',
       errGenTimeout: 'The homework took too long and did not finish. It did not count toward your 10. Please try again.',
-      workingLong: 'Long exercises can take up to 6 minutes. Do not close this page.',
+      workingLong: 'It can take a few minutes. You can leave the app; we will let you know when it is ready.',
+      jobReadyTitle: 'Your homework is ready',
+      jobReadyToast: 'Your homework is ready ✓',
+      jobFailTitle: 'Your homework could not be generated',
+      jobFailBody: 'It did not count toward your 10. Open the app to try again.',
+      jobResuming: 'Resuming your homework…',
       errCap: 'You have used all 10 homework slots in this browser.',
       clearAll: 'Clear all', removeFile: 'Remove', alreadyAttached: 'Already attached',
       pasteHere: 'Press and hold here, then choose Paste',
@@ -206,34 +216,67 @@
     try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256); }
     return 'j' + Date.now().toString(36) + Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
   }
+  /* v23: the job survives the page. Its id is kept in localStorage; when the tab comes back (visibilitychange,
+     pageshow, focus), is reopened after being killed, or a "Tu tarea está lista" notification is tapped (?job=),
+     polling resumes from the server record and the result opens. */
+  var PENDING_KEY = 'sia-pending-job', PENDING_MAX_AGE_MS = 60 * 60 * 1000;
+  var activeJob = null;
+  function pendingGet() { try { var p = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); return p && p.jobId ? p : null; } catch (e) { return null; } }
+  function pendingSet(p) { try { if (p) localStorage.setItem(PENDING_KEY, JSON.stringify(p)); else localStorage.removeItem(PENDING_KEY); } catch (e) {} }
+  var busyClock = null;
+  function fmtElapsed(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function busyClockStart(t0) {
+    var el = document.getElementById('busyTime');
+    clearInterval(busyClock);
+    function draw() { if (el) el.textContent = fmtElapsed(Date.now() - t0); }
+    draw(); busyClock = setInterval(draw, 1000);
+  }
+  function busyClockStop() { clearInterval(busyClock); busyClock = null; }
   function runGenerate(payload) {
     var jobId = newJobId();
     payload.jobId = jobId;
-    var t0 = Date.now(), settled = false, polling = false, sendFailed = false, timer = null, longTimer = null;
-    var longEl = document.getElementById('busyLong');
-    longTimer = setTimeout(function () { if (!settled && longEl) longEl.hidden = false; }, 45000);
+    var job = { jobId: jobId, browserId: payload.browserId, t0: Date.now(), lang: payload.lang };
+    pendingSet(job);
+    return watchJob(job, siaApi('generate', { jobId: jobId, payload: payload }));
+  }
+  // send = the 'generate' request (fresh job) or null (resume: status polling only)
+  function watchJob(job, send) {
+    var settled = false, polling = false, sendFailed = !send, pollTimer = null, firstTimer = null, inFlight = false, lateChecked = false;
+    job.left = job.left || false;
+    busyClockStart(job.t0);
     return new Promise(function (resolve, reject) {
       function finish(fn, v) {
         if (settled) return;
-        settled = true; clearTimeout(timer); clearTimeout(longTimer);
-        if (longEl) longEl.hidden = true;
+        settled = true; clearTimeout(pollTimer); clearTimeout(firstTimer);
+        if (activeJob && activeJob.jobId === job.jobId) activeJob = null;
+        pendingSet(null); busyClockStop();
+        if (v && typeof v === 'object') v.jobId = job.jobId;
+        jobNotify(job, fn === resolve && v && v.ok, v);
         fn(v);
       }
-      siaApi('generate', { jobId: jobId, payload: payload }).then(function (res) {
-        finish(resolve, res);
-      }).catch(function (err) {
-        // A real answer from the server (limit, cap, engine error) ends the job; anything else (redirect lost,
-        // network, HTML instead of JSON) may still be running or done on the server, so ask for its status.
-        if (err && err.body && err.body.error !== 'job_exists') { err.notCounted = true; finish(reject, err); return; }
-        sendFailed = true;
-        startPolling();
-      });
-      timer = setTimeout(startPolling, GEN_POLL_FIRST_MS);
+      activeJob = { jobId: job.jobId, job: job, kick: function () { if (settled) return; polling = true; clearTimeout(pollTimer); tick(); } };
+      if (send) {
+        send.then(function (res) { finish(resolve, res); }).catch(function (err) {
+          // A real answer from the server (limit, cap, engine error) ends the job; anything else (redirect lost,
+          // network, HTML instead of JSON, page frozen in the background) may still be running or done, so ask.
+          if (err && err.body && err.body.error !== 'job_exists') { err.notCounted = true; finish(reject, err); return; }
+          sendFailed = true;
+          startPolling();
+        });
+        firstTimer = setTimeout(startPolling, GEN_POLL_FIRST_MS);
+      } else startPolling();
       function startPolling() { if (polling || settled) return; polling = true; tick(); }
+      function again() { clearTimeout(pollTimer); pollTimer = setTimeout(tick, GEN_POLL_EVERY_MS); }
       function tick() {
-        if (settled) return;
-        if (Date.now() - t0 > GEN_MAX_WAIT_MS) { var te = new Error('GEN_TIMEOUT'); te.notCounted = true; finish(reject, te); return; }
-        siaApi('jobStatus', { jobId: jobId, browserId: payload.browserId }).then(function (st) {
+        if (settled || inFlight) return;
+        if (Date.now() - job.t0 > GEN_MAX_WAIT_MS) {
+          // back from a long absence: one last status check before giving up
+          if (lateChecked) { var te = new Error('GEN_TIMEOUT'); te.notCounted = true; finish(reject, te); return; }
+          lateChecked = true;
+        }
+        inFlight = true;
+        siaApi('jobStatus', { jobId: job.jobId, browserId: job.browserId }).then(function (st) {
+          inFlight = false;
           if (settled) return;
           if (st && st.status === 'done' && st.result) { finish(resolve, st.result); return; }
           if (st && st.status === 'failed') {
@@ -242,14 +285,84 @@
             finish(reject, fe); return;
           }
           // 'unknown' long after the send failed: the request never reached the server.
-          if (st && st.status === 'unknown' && sendFailed && Date.now() - t0 > GEN_LOST_MS) {
+          if (st && st.status === 'unknown' && sendFailed && Date.now() - job.t0 > GEN_LOST_MS) {
             var le = new Error('GEN_LOST'); le.notCounted = true; finish(reject, le); return;
           }
-          setTimeout(tick, GEN_POLL_EVERY_MS);
-        }).catch(function () { setTimeout(tick, GEN_POLL_EVERY_MS); });
+          again();
+        }).catch(function () { inFlight = false; again(); });
       }
     });
   }
+  // The student left while the job ran: tell them it finished (system notification when the page is hidden
+  // and permission was given; otherwise an in-app toast when they come back).
+  var NOTIFY_ICON = 'icons/icon-192.png';
+  function askNotifyPermission() {
+    try {
+      if (!('Notification' in window) || Notification.permission !== 'default') return;
+      if (sessionStorage.getItem('sia-notify-asked')) return;
+      sessionStorage.setItem('sia-notify-asked', '1');
+      var p = Notification.requestPermission(function () {});
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  function systemNotify(title, body, jobId) {
+    try {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return Promise.resolve(false);
+      var url = new URL('./?job=' + encodeURIComponent(jobId), document.baseURI).href;
+      var opts = { body: body || '', tag: 'sia-job-' + jobId, icon: NOTIFY_ICON, badge: NOTIFY_ICON, data: { url: url, jobId: jobId } };
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        return navigator.serviceWorker.ready.then(function (reg) { return reg.showNotification(title, opts).then(function () { return true; }); }).catch(function () { return false; });
+      }
+      var n = new Notification(title, opts);
+      n.onclick = function () { try { window.focus(); } catch (e) {} n.close(); };
+      return Promise.resolve(true);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  function appToast(msg) {
+    var el = document.getElementById('siaToast');
+    if (!el) { el = document.createElement('div'); el.id = 'siaToast'; el.className = 'sia-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.textContent = msg; el.hidden = false; el.classList.add('show');
+    clearTimeout(appToast.t); appToast.t = setTimeout(function () { el.classList.remove('show'); setTimeout(function () { el.hidden = true; }, 300); }, 5000);
+  }
+  function jobNotify(job, ok, res) {
+    var title = ok ? t('jobReadyTitle') : t('jobFailTitle');
+    var body = ok ? String((res && res.title) || '') : t('jobFailBody');
+    window.__siaLastNotify = { jobId: job.jobId, ok: !!ok, hidden: document.hidden, left: !!job.left, at: Date.now() };
+    if (document.hidden) { systemNotify(title, body, job.jobId); job.toastOnReturn = ok ? t('jobReadyToast') : title; pendingToast = job.toastOnReturn; return; }
+    if (job.left && ok) appToast(t('jobReadyToast'));
+  }
+  var pendingToast = '';
+  function resumePending(jobIdHint) {
+    var p = pendingGet();
+    if (jobIdHint && (!p || p.jobId !== jobIdHint)) p = { jobId: jobIdHint, browserId: browserId(), t0: Date.now() - GEN_MAX_WAIT_MS + 60000 };
+    if (!p) return false;
+    if (activeJob && activeJob.jobId === p.jobId) { activeJob.kick(); return true; }
+    if (lastResult && lastResult.jobId === p.jobId) { pendingSet(null); show('result'); return true; }
+    if (Date.now() - p.t0 > PENDING_MAX_AGE_MS) { pendingSet(null); return false; }
+    p.left = true;
+    setBusy(true);
+    watchJob(p, null).then(onGenerated).catch(onFail);
+    return true;
+  }
+  function onReturn() {
+    if (document.hidden) return;
+    if (pendingToast) { appToast(pendingToast); pendingToast = ''; }
+    if (activeJob) { activeJob.kick(); return; }
+    if (pendingGet()) resumePending();
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (activeJob) activeJob.job.left = true; return; }
+    onReturn();
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) onReturn(); });
+  window.addEventListener('focus', onReturn);
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'sia-open-job' && d.jobId) {
+      if (lastResult && lastResult.jobId === d.jobId) show('result');
+      else resumePending(d.jobId);
+    }
+  });
 
   var CAP = 10;
   var files = [];
@@ -808,6 +921,7 @@
       pill.textContent = t('styleDefault');
       pill.classList.add('default');
     }
+    window.dispatchEvent(new CustomEvent('sia:style', { detail: { name: styleName || '', custom: !!customStyle } }));
   }
   function setStyleClearVisible(on) {
     var btn = document.getElementById('styleClear');
@@ -1101,6 +1215,8 @@
 
   function setBusy(on) {
     document.getElementById('busy').hidden = !on;
+    if (!on) busyClockStop();
+    else { var bt = document.getElementById('busyTime'); if (bt && !busyClock) bt.textContent = '0:00'; }
     document.getElementById('btnGenerate').disabled = !!on;
   }
   function showError(msg) {
@@ -1148,6 +1264,7 @@
     if (meter.remaining <= 0 && !ownKey()) { if (studentKey()) showError(t('limitHit')); else show('cap'); return; }
     var prompt = document.getElementById('prompt').value.trim();
     if (!prompt) { showError(t('promptHint')); return; }
+    askNotifyPermission();
     setBusy(true);
     styleReady.then(function () {
       return Promise.all([Promise.all(files.map(readFile)), prepareStyle()]);
@@ -1364,6 +1481,10 @@
     listItems: function () { return siaApi('list', { browserId: browserId() }).then(function (r) { return (r && r.items) || []; }); },
     openFilePicker: function () { show('main'); fileInput.click(); },
     openStylePicker: function () { show('main'); document.getElementById('styleInput').click(); },
+    setStyleFile: function (f) { if (f) { show('main'); applyStyleFile(f); } },
+    customStyleFile: function () { return customStyle && styleBlob ? styleBlob.name : ''; },
+    pendingJob: function () { return pendingGet(); },
+    resumeJob: function (id) { return resumePending(id); },
     addFiles: function (list) { show('main'); return addFiles(list); },
     clearFiles: function () { files = []; fileInput.value = ''; renderFiles(); },
     removeFile: function (name) { return removeFileNamed(name); },
@@ -1542,6 +1663,11 @@
     if (card) card.hidden = true;
   });
   bootInstall();
+  (function bootResume() {
+    var m = /[?&]job=([A-Za-z0-9_-]{8,80})/.exec(location.search);
+    if (m) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+    resumePending(m ? m[1] : '');
+  })();
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js', { scope: '/si-agents/' }).catch(function () {});
   }
