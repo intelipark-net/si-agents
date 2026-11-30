@@ -1,0 +1,50 @@
+/* ==========================================================================
+   SI Agents · Hoja de estilo: Rosa Lavanda  (Chicas)
+   id: rosa-lavanda
+   Paleta de origen: https://colorhunt.co/palette/ffc7c7ffe2e2f6f6f68785a2 (38,883 likes en Color Hunt)
+   Colores de origen: #FFC7C7 #FFE2E2 #F6F6F6 #8785A2
+   Fuentes (Google Fonts): títulos Lora · texto Poppins
+   https://fonts.google.com/specimen/Lora  ·  https://fonts.google.com/specimen/Poppins
+   Contraste revisado: todo el texto cumple WCAG 2.1 AA (4.5:1 o más) sobre fondo, paneles y filas.
+
+   Cómo la lee la app: el generador del PDF toma SOLO los colores de las 7 variables
+   --pdf-*. Las demás variables y reglas son para quien la edite y para la vista web.
+   ========================================================================== */
+
+:root {
+  /* 7 colores que usa el PDF (formato #RRGGBB) */
+  --pdf-top:     #F6F6F6;   /* fondo de página, parte de arriba */
+  --pdf-bottom:  #FFE2E2;   /* fondo de página, parte de abajo (degradado) */
+  --pdf-panel:   #FFFFFF;   /* tarjetas, tablas, recuadros */
+  --pdf-button:  #9E3A5A;   /* botón, cifras destacadas, totales, subtítulos de tabla */
+  --pdf-accent:  #5B5878;   /* títulos, encabezados de tabla, marcos */
+  --pdf-accent2: #A8324F;   /* acento secundario: secciones, íconos, líneas */
+  --pdf-text:    #2E2C40;   /* texto principal */
+
+  /* Nombres genéricos (mismos colores) */
+  --primary:   var(--pdf-accent);
+  --secondary: var(--pdf-accent2);
+  --accent:    var(--pdf-button);
+  --bg:        var(--pdf-top);
+  --bg-2:      var(--pdf-bottom);
+  --surface:   var(--pdf-panel);
+  --text:      var(--pdf-text);
+
+  /* Fuentes (Google Fonts) */
+  --font-heading: "Lora", Georgia, serif;
+  --font-body:    "Poppins", Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, var(--pdf-top) 0%, var(--pdf-bottom) 100%);
+  color: var(--pdf-text);
+  font-family: var(--font-body);
+}
+h1, h2, .title { color: var(--pdf-accent); font-family: var(--font-heading); }
+h3, h4, .subtitle { color: var(--pdf-accent2); font-family: var(--font-heading); }
+p, li { color: var(--pdf-text); }
+table { background: var(--pdf-panel); border-collapse: collapse; }
+th { background: var(--pdf-panel); color: var(--pdf-accent); border-bottom: 2px solid var(--pdf-accent); }
+td { color: var(--pdf-text); border-bottom: 1px solid var(--pdf-accent2); }
+.total { color: var(--pdf-button); font-weight: 700; }
+button, .btn { background: var(--pdf-button); color: var(--pdf-top); border-radius: 999px; }

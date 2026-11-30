@@ -10,13 +10,17 @@
       promptH: 'Prompt', promptHint: 'Describe lo que debe hacer el agente con esos archivos.',
       promptPh: 'Ejemplo: elabora una balanza de comprobación a partir de los asientos y explícala en un párrafo.',
       styleH: 'Hoja de estilo',
-      styleHint: 'Por defecto se usa SI Agents – Verde Selva (Valeria). Puedes sustituirla arrastrando otra hoja.',
+      styleHint: 'Elige un estilo de la lista o arrastra tu propia hoja. Por defecto se usa SI Agents – Verde Selva (Valeria).',
       styleDefault: 'SI Agents – Verde Selva (Valeria)',
+      stylePick: 'Estilo',
+      styleClear: 'Quitar',
+      styleGuide: 'Cómo hacer tu hoja de estilo',
+      styleFetchFail: 'No se pudo cargar ese estilo. Se usará el de por defecto.',
       styleTooBigText: 'La hoja de estilo de texto pasa de 200 KB. Elige un archivo más pequeño.',
       styleTooBigFile: 'El archivo de estilo pasa de 5 MB. Elige un archivo más pequeño.',
       promptDropText: 'Suelta un archivo de texto para llenar el prompt.',
       limitHit: 'Llegaste al límite de 10 tareas',
-      nameL: 'Tu nombre (opcional)', nameSub: 'Si lo dejas vacío, la tarea sale como anónima.',
+      nameL: 'Nombre del estudiante', nameSub: 'Opcional. Si lo dejas vacío, la tarea sale como anónima.',
       namePh: 'Anónimo', cta: 'Generar tarea',
       footer: 'SI Agents · Contaduría · UT Tulum',
       resultTitle: 'Tu PDF está listo',
@@ -74,13 +78,17 @@
       promptH: 'Prompt', promptHint: 'Tell the agent what to do with those files.',
       promptPh: 'Example: prepare a trial balance from the journal entries and explain it in one paragraph.',
       styleH: 'Style sheet',
-      styleHint: 'Defaults to SI Agents – Verde Selva (Valeria). Drop another style sheet to replace it.',
+      styleHint: 'Pick a style from the list or drop your own sheet. The default is SI Agents – Verde Selva (Valeria).',
       styleDefault: 'SI Agents – Verde Selva (Valeria)',
+      stylePick: 'Style',
+      styleClear: 'Remove',
+      styleGuide: 'How to make your style sheet',
+      styleFetchFail: 'That style could not be loaded. The default style will be used.',
       styleTooBigText: 'The text style sheet is over 200 KB. Choose a smaller file.',
       styleTooBigFile: 'The style file is over 5 MB. Choose a smaller file.',
       promptDropText: 'Drop a text file to fill the prompt.',
       limitHit: 'You have reached the limit of 10 homework',
-      nameL: 'Your name (optional)', nameSub: 'Leave it blank and the PDF stays anonymous.',
+      nameL: 'Student name', nameSub: 'Optional. Leave it blank and the PDF stays anonymous.',
       namePh: 'Anonymous', cta: 'Generate homework',
       footer: 'SI Agents · Accounting · UT Tulum',
       resultTitle: 'Your PDF is ready',
@@ -156,6 +164,10 @@
   var files = [];
   var styleName = null;
   var styleBlob = null;
+  var styleCatalog = [];
+  var styleTextCache = {};
+  var customStyle = false;
+  var styleReady = Promise.resolve();
   var lastResult = null;
   var lastHomework = null;
   try { lastHomework = JSON.parse(sessionStorage.getItem('sia-homework') || 'null'); } catch (e0) {}
@@ -184,6 +196,7 @@
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang() ? 'true' : 'false');
     });
     refreshMeterLabels();
+    refreshStylePill();
   }
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -312,11 +325,24 @@
     if (ct) ct.textContent = atMax ? t('capLimitTitle', { max: meter.max || 200 }) : t('capTitle', { cap: meter.cap });
     if (cl) cl.textContent = atMax ? t('capLimitLede', { max: meter.max || 200 }) : t('capLede', { cap: meter.cap });
   }
+  // The counter is the server's per-student count (studentKey = matrícula, else the trimmed lowercased name).
+  // Without a name it falls back to the per-browser count. Stale replies (name changed meanwhile) are ignored.
+  var meterSeq = 0;
   function loadMeter() {
-    siaApi('meter', { browserId: browserId() })
-      .then(function (res) { meter = (res && res.meter) || meter; refreshMeterLabels(); })
+    var seq = ++meterSeq;
+    siaApi('meter', { browserId: browserId(), studentKey: studentKey() })
+      .then(function (res) {
+        if (seq !== meterSeq) return;
+        if (res && res.meter) { meter = res.meter; if (meter.remaining == null) meter.remaining = Math.max(0, (meter.cap || CAP) - (meter.used || 0)); }
+        refreshMeterLabels();
+      })
       .catch(function () {});
   }
+  var meterTimer = null;
+  ['sia-name', 'sia-matricula', 'sia-id'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function () { clearTimeout(meterTimer); meterTimer = setTimeout(loadMeter, 600); });
+  });
 
   function show(view) {
     ['main', 'result', 'list', 'cap', 'admin'].forEach(function (v) {
@@ -667,15 +693,145 @@
     if (/\.doc$/.test(name)) return 'application/msword';
     return 'application/octet-stream';
   }
+  function styleById(id) {
+    for (var i = 0; i < styleCatalog.length; i++) if (styleCatalog[i].id === id) return styleCatalog[i];
+    return null;
+  }
+  function defaultStyleEntry() {
+    for (var i = 0; i < styleCatalog.length; i++) if (styleCatalog[i].default) return styleCatalog[i];
+    return null;
+  }
+  function refreshStylePill() {
+    var pill = document.getElementById('stylePill');
+    if (!pill) return;
+    if (styleName) {
+      pill.textContent = styleName;
+      pill.classList.remove('default');
+    } else {
+      pill.textContent = t('styleDefault');
+      pill.classList.add('default');
+    }
+  }
+  function setStyleClearVisible(on) {
+    var btn = document.getElementById('styleClear');
+    if (btn) btn.hidden = !on;
+  }
+  function styleFileFromText(name, text) {
+    try { return new File([text], name, { type: 'text/css' }); }
+    catch (e) {
+      var blob = new Blob([text], { type: 'text/css' });
+      blob.name = name;
+      return blob;
+    }
+  }
+  function buildStyleSelect(list) {
+    var sel = document.getElementById('styleSelect');
+    if (!sel) return;
+    var previous = sel.value;
+    var groups = [];
+    var by = {};
+    list.forEach(function (entry) {
+      if (!entry || !entry.id) return;
+      var g = entry.group || '';
+      if (!by[g]) { by[g] = []; groups.push(g); }
+      by[g].push(entry);
+    });
+    sel.innerHTML = '';
+    groups.forEach(function (g) {
+      var og = document.createElement('optgroup');
+      og.label = g;
+      by[g].forEach(function (entry) {
+        var opt = document.createElement('option');
+        opt.value = entry.id;
+        opt.textContent = entry.name || entry.id;
+        og.appendChild(opt);
+      });
+      sel.appendChild(og);
+    });
+    var keep = styleById(previous);
+    var def = defaultStyleEntry();
+    sel.value = keep ? keep.id : (def ? def.id : (list[0] ? list[0].id : ''));
+  }
+  function applySelectedStyle() {
+    customStyle = false;
+    setStyleClearVisible(false);
+    var input = document.getElementById('styleInput');
+    if (input) input.value = '';
+    var sel = document.getElementById('styleSelect');
+    var entry = styleById(sel && sel.value);
+    if (!entry || entry.default) {
+      styleBlob = null;
+      styleName = null;
+      refreshStylePill();
+      styleReady = Promise.resolve();
+      return styleReady;
+    }
+    var requested = entry.id;
+    styleName = entry.name || entry.id;
+    refreshStylePill();
+    var pending = styleTextCache[entry.id]
+      ? Promise.resolve(styleTextCache[entry.id])
+      : fetch('estilos/' + entry.file, { cache: 'no-cache' }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        }).then(function (text) { styleTextCache[entry.id] = text; return text; });
+    styleReady = pending.then(function (text) {
+      var now = document.getElementById('styleSelect');
+      if (customStyle || !now || now.value !== requested) return;
+      styleBlob = styleFileFromText(entry.file, text);
+      styleName = entry.name || entry.id;
+      refreshStylePill();
+    }).catch(function () {
+      if (customStyle) return;
+      var now = document.getElementById('styleSelect');
+      if (now && now.value !== requested) return;
+      styleBlob = null;
+      styleName = null;
+      var def = defaultStyleEntry();
+      if (now && def) now.value = def.id;
+      refreshStylePill();
+      showError(t('styleFetchFail'));
+    });
+    return styleReady;
+  }
+  function loadStyleCatalog() {
+    var sel = document.getElementById('styleSelect');
+    return fetch('estilos/styles.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (list) {
+      if (!Array.isArray(list) || !list.length) throw new Error('bad catalog');
+      styleCatalog = list;
+      buildStyleSelect(list);
+    }).catch(function () {
+      if (sel && !sel.options.length) {
+        var opt = document.createElement('option');
+        opt.value = 'verde-selva';
+        opt.textContent = t('styleDefault');
+        sel.appendChild(opt);
+      }
+    });
+  }
   function applyStyleFile(file) {
+    customStyle = true;
     styleBlob = file;
     styleName = file.name;
-    document.getElementById('stylePill').textContent = styleName;
+    refreshStylePill();
+    setStyleClearVisible(true);
     showError('');
   }
   document.getElementById('styleInput').addEventListener('change', function () {
     if (this.files[0]) applyStyleFile(this.files[0]);
   });
+  var styleSel = document.getElementById('styleSelect');
+  if (styleSel) styleSel.addEventListener('change', function () { applySelectedStyle(); });
+  var styleClear = document.getElementById('styleClear');
+  if (styleClear) styleClear.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    applySelectedStyle();
+  });
+  loadStyleCatalog();
 
   function readTextFile(file) {
     return new Promise(function (resolve, reject) {
@@ -744,11 +900,13 @@
   document.getElementById('formMain').addEventListener('submit', function (e) {
     e.preventDefault();
     showError('');
-    if (meter.remaining <= 0 && !ownKey()) { show('cap'); return; }
+    if (meter.remaining <= 0 && !ownKey()) { if (studentKey()) showError(t('limitHit')); else show('cap'); return; }
     var prompt = document.getElementById('prompt').value.trim();
     if (!prompt) { showError(t('promptHint')); return; }
     setBusy(true);
-    Promise.all([Promise.all(files.map(readFile)), prepareStyle()]).then(function (pair) {
+    styleReady.then(function () {
+      return Promise.all([Promise.all(files.map(readFile)), prepareStyle()]);
+    }).then(function (pair) {
       var payload = {
         browserId: browserId(),
         name: document.getElementById('sia-name').value.trim(),
@@ -959,12 +1117,13 @@
     files: function () { return files.map(function (f) { return f.name; }); },
     setPrompt: function (v, append) { show('main'); var el = document.getElementById('prompt'); el.value = append && el.value ? el.value.replace(/\s*$/, ' ') + v : v; el.dispatchEvent(new Event('input')); return el.value; },
     prompt: function () { return document.getElementById('prompt').value; },
-    setName: function (v) { show('main'); document.getElementById('sia-name').value = v || ''; return v; },
+    setName: function (v) { show('main'); document.getElementById('sia-name').value = v || ''; loadMeter(); return v; },
     name: function () { return document.getElementById('sia-name').value; },
     generate: function () { show('main'); var f = document.getElementById('formMain'); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable: true })); },
     lastResult: function () { return lastResult; },
     shareUrl: function () { return lastResult && lastResult.waUrl || ''; },
     meter: function () { return { used: meter.used, cap: meter.cap, remaining: meter.remaining, max: meter.max || 200, ownKey: !!ownKey() }; },
+    studentKey: function () { return studentKey(); },
     reloadMeter: loadMeter,
     setOwnKey: function (v) { setOwnKey(v); refreshMeterLabels(); },
     hasOwnKey: function () { return !!ownKey(); },
@@ -985,7 +1144,18 @@
     adminKey: function () { try { return sessionStorage.getItem('sia-admin-key') || ''; } catch (e) { return ''; } },
     palettes: allPalettes, activePalette: activePalette, setDefaultPalette: setDefaultPalette,
     savePalette: savePalette, deletePalette: deletePalette, cleanPalette: cleanPalette, previewPalette: applyPalette,
-    resetStyle: function () { styleName = null; document.getElementById('stylePill').textContent = t('styleDefault'); }
+    resetStyle: function () {
+      customStyle = false;
+      styleBlob = null;
+      styleName = null;
+      var sel = document.getElementById('styleSelect');
+      var def = defaultStyleEntry();
+      if (sel) sel.value = def ? def.id : 'verde-selva';
+      setStyleClearVisible(false);
+      var input = document.getElementById('styleInput');
+      if (input) input.value = '';
+      refreshStylePill();
+    }
   };
   window.dispatchEvent(new CustomEvent('sia:ready'));
 
