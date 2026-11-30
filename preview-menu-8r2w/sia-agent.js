@@ -184,12 +184,12 @@
       case 'start_prompt_dictation': pending = 'prompt'; return tr('Te escucho: toca el micrófono y dicta el prompt (o escríbelo aquí).', 'Listening for the prompt: tap the mic and dictate it (or type it here).');
       case 'set_name': { s.setName(v ? String(v) : ''); return v ? tr('Tu nombre quedó como ' + v + '.', 'Your name is set to ' + v + '.') : tr('Sin nombre: la tarea saldrá como anónima.', 'No name: the homework will be anonymous.'); }
       case 'set_language': { var l = /^en/i.test(v) ? 'en' : 'es'; s.setLang(l); return l === 'en' ? 'Switched to English.' : 'Cambiado a español.'; }
-      case 'set_palette': { var p = s.setDefaultPalette(String(v || '')); return p ? tr('Paleta por defecto: ' + p.name + '.', 'Default palette: ' + p.name + '.') : tr('No encontré esa paleta. Hay: ', 'I did not find that palette. There are: ') + s.palettes().map(function (x) { return x.name; }).join(', ') + '.'; }
-      case 'list_palettes': { var act = s.activePalette().id; s.show('main'); var palBox = document.getElementById('paletteBox'); if (palBox) palBox.scrollIntoView({ block: 'center' }); return tr('Paletas: ', 'Palettes: ') + s.palettes().map(function (x) { return x.name + (x.id === act ? tr(' (por defecto)', ' (default)') : ''); }).join(', ') + '.'; }
+      case 'set_palette': { var p = s.setDefaultPalette(String(v || '')); if (p && s.openAppPalettes) { s.show('main'); s.openAppPalettes(); } return p ? tr('Paleta por defecto: ' + p.name + '.', 'Default palette: ' + p.name + '.') : tr('No encontré esa paleta. Hay: ', 'I did not find that palette. There are: ') + s.palettes().map(function (x) { return x.name; }).join(', ') + '.'; }
+      case 'list_palettes': { var act = s.activePalette().id; s.show('main'); if (s.openAppPalettes) s.openAppPalettes(); return tr('Paletas: ', 'Palettes: ') + s.palettes().map(function (x) { return x.name + (x.id === act ? tr(' (por defecto)', ' (default)') : ''); }).join(', ') + '.'; }
       case 'create_palette': {
         var spec = a.palette || {}; if (!spec.name) spec.name = nextPaletteName();
         var c = s.savePalette(s.cleanPalette(spec), a.make_default !== false);
-        s.show('main'); var palBox = document.getElementById('paletteBox'); if (palBox) palBox.scrollIntoView({ block: 'center' });
+        s.show('main'); if (s.openAppPalettes) s.openAppPalettes();
         return tr('Creé y guardé la paleta “' + c.name + '”' + (a.make_default !== false ? ' como paleta por defecto' : '') + ': ', 'I created and saved “' + c.name + '”' + (a.make_default !== false ? ' as the default palette' : '') + ': ') + describePalette(c) + '.';
       }
       case 'delete_palette': { var d = s.deletePalette(String(v || '')); return d ? tr('Borré la paleta ' + d.name + '.', 'Deleted the palette ' + d.name + '.') : tr('Solo puedo borrar paletas propias.', 'I can only delete your own palettes.'); }
@@ -406,6 +406,13 @@
     var m = document.querySelector('#lea-root .lea-meter'); if (!m || !meterState) return;
     var mv = m.querySelector('.lea-mv'), ml = m.querySelector('.lea-mleft'), cm = m.querySelector('.lea-capmsg');
     var txt = meterText(); if (mv.textContent !== txt) mv.textContent = txt;
+    var dropMeter = document.querySelector('#lea-titledrop .lea-dropmeter');
+    if (dropMeter) {
+      var leftNow = Math.max(0, meterState.cap - meterState.used);
+      var leftBit = meterState.ownKey ? '' : tr('quedan ' + leftNow, leftNow + ' left');
+      var line = leftBit ? txt + ' · ' + leftBit : txt;
+      if (dropMeter.textContent !== line) dropMeter.textContent = line;
+    }
     var tl = tr('Tareas gratis de este navegador; después, tu propia clave', 'Free homework for this browser; then your own key'); if (mv.title !== tl) mv.title = tl;
     var left = Math.max(0, meterState.cap - meterState.used);
     var lt = meterState.ownKey ? '' : tr('quedan ' + left, left + ' left');
@@ -430,8 +437,24 @@
   }
 
   /* ---------------------------------------------------------------- drop files on the panel; announce a finished PDF */
+  function setTitleDrop(on) {
+    var drop = document.getElementById('lea-titledrop');
+    var btn = document.querySelector('#lea-root .lea-titlebtn');
+    if (!drop || !btn) return;
+    drop.hidden = !on;
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
   function wirePanel() {
     var root = document.getElementById('lea-root'); if (!root) return;
+    var titleBtn = root.querySelector('.lea-titlebtn');
+    if (titleBtn && !titleBtn.getAttribute('data-wired')) {
+      titleBtn.setAttribute('data-wired', '1');
+      titleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var drop = document.getElementById('lea-titledrop');
+        setTitleDrop(!drop || drop.hidden);
+      });
+    }
     ['dragenter', 'dragover'].forEach(function (ev) { root.addEventListener(ev, function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0) { e.preventDefault(); root.classList.add('sia-dropping'); } }); });
     ['dragleave', 'drop'].forEach(function (ev) { root.addEventListener(ev, function () { root.classList.remove('sia-dropping'); }); });
     root.addEventListener('paste', function (e) {
@@ -573,6 +596,21 @@
     var root = document.getElementById('lea-root'); if (!root) return;
     var mic = root.querySelector('.lea-mic'); if (mic) mic.hidden = e.detail.mode === 'text';
   });
+  document.addEventListener('pointerdown', function (e) {
+    var drop = document.getElementById('lea-titledrop');
+    var btn = document.querySelector('#lea-root .lea-titlebtn');
+    if (!drop || drop.hidden) return;
+    if (drop.contains(e.target) || (btn && btn.contains(e.target))) return;
+    setTitleDrop(false);
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var drop = document.getElementById('lea-titledrop');
+    if (!drop || drop.hidden) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setTitleDrop(false);
+  }, true);
   window.addEventListener('le-agent:ready', function () { if (!watchMeter()) setTimeout(watchMeter, 300); wirePanel(); dropLeHello(); setTimeout(bootGuide, 400); });
   // agent.js greets "¡Hola! ¿En qué te ayudo?" on an empty log; our guide greets instead
   function dropLeHello() {

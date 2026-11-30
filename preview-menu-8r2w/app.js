@@ -20,7 +20,8 @@
       menuTitle: 'Hojas de estilo',
       menuGuide: 'Cómo hacer una hoja de estilo',
       menuTemplate: 'Plantilla CSS',
-      menuPalettes: 'Paletas de colores',
+      menuAppPalettes: 'Paletas de la app',
+      menuPdfPalettes: 'Paletas del PDF',
       menuPalettesEmpty: 'No se pudieron cargar las paletas.',
       styleFetchFail: 'No se pudo cargar ese estilo. Se usará el de por defecto.',
       styleTooBigText: 'La hoja de estilo de texto pasa de 200 KB. Elige un archivo más pequeño.',
@@ -73,7 +74,14 @@
       adminPastePh: 'Pega aquí una lista…', adminParse: 'Vista previa', adminSave: 'Guardar',
       adminPreview: '{n} filas ({added} nuevas, {updated} que ya existían).',
       adminSaved: 'Guardado: {added} altas, {updated} actualizaciones.',
-      palH: 'Paleta de colores', palHint: 'Elige la paleta por defecto o pídele al agente que cree una (por ejemplo “fondo verde más oscuro y botones dorados”).', palActive: 'por defecto'
+      palH: 'Paleta de colores', palHint: 'Elige la paleta por defecto o pídele al agente que cree una (por ejemplo “fondo verde más oscuro y botones dorados”).', palActive: 'por defecto',
+      installTitle: 'Guarda SI Agents en tu pantalla de inicio',
+      installBtn: 'Instalar',
+      installLater: 'Ahora no',
+      installIos: 'Toca Compartir (el cuadro con la flecha) y luego “Agregar a pantalla de inicio”.',
+      installSafari: 'En Safari: Archivo > Agregar al Dock.',
+      installFirefox: 'Firefox no instala aplicaciones. Guárdala como marcador.',
+      installChrome: 'Toca Instalar para guardarla con el icono de Ix Ajaw.'
     },
     en: {
       sub: '<span class="kw">Accounting</span> homework · UT Tulum',
@@ -95,7 +103,8 @@
       menuTitle: 'Style sheets',
       menuGuide: 'How to make a style sheet',
       menuTemplate: 'CSS template',
-      menuPalettes: 'Color palettes',
+      menuAppPalettes: 'App palettes',
+      menuPdfPalettes: 'PDF palettes',
       menuPalettesEmpty: 'The palettes could not be loaded.',
       styleFetchFail: 'That style could not be loaded. The default style will be used.',
       styleTooBigText: 'The text style sheet is over 200 KB. Choose a smaller file.',
@@ -148,7 +157,14 @@
       adminPastePh: 'Paste a list here…', adminParse: 'Preview', adminSave: 'Save',
       adminPreview: '{n} rows ({added} new, {updated} already there).',
       adminSaved: 'Saved: {added} added, {updated} updated.',
-      palH: 'Color palette', palHint: 'Pick the default palette or ask the agent to build one (for example “darker green background, gold buttons”).', palActive: 'default'
+      palH: 'Color palette', palHint: 'Pick the default palette or ask the agent to build one (for example “darker green background, gold buttons”).', palActive: 'default',
+      installTitle: 'Save SI Agents to your home screen',
+      installBtn: 'Install',
+      installLater: 'Not now',
+      installIos: 'Tap Share (the square with the arrow), then “Add to Home Screen”.',
+      installSafari: 'In Safari: File > Add to Dock.',
+      installFirefox: 'Firefox does not install apps. Save it as a bookmark.',
+      installChrome: 'Tap Install to save it with the Ix Ajaw icon.'
     }
   };
 
@@ -216,6 +232,7 @@
     refreshMeterLabels();
     refreshStylePill();
     if (styleCatalog.length || styleCatalogFailed) renderMenuPalettes(styleCatalog);
+    refreshInstallCopy();
   }
   document.querySelectorAll('.lang button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -902,6 +919,7 @@
   });
   loadStyleCatalog();
 
+  var revealAppPalettes = function () {};
   (function setupStyleMenu() {
     var btn = document.getElementById('btnStyleMenu');
     var panel = document.getElementById('styleMenu');
@@ -920,7 +938,15 @@
         return el.getClientRects().length > 0;
       });
     }
-    function openMenu() {
+    function focusInMenu(el) {
+      if (el && panel.contains(el)) {
+        try { el.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+        if (el.focus) el.focus({ preventScroll: true });
+        return;
+      }
+      closeBtn.focus();
+    }
+    function openMenu(focusEl) {
       place();
       if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
       back.hidden = false;
@@ -931,9 +957,15 @@
       requestAnimationFrame(function () {
         back.classList.add('is-open');
         panel.classList.add('is-open');
-        closeBtn.focus();
+        requestAnimationFrame(function () { focusInMenu(focusEl); });
       });
     }
+    revealAppPalettes = function () {
+      var box = document.getElementById('paletteBox');
+      if (!box) return;
+      if (open) focusInMenu(box);
+      else openMenu(box);
+    };
     function closeMenu() {
       if (!open) return;
       open = false;
@@ -1295,6 +1327,7 @@
     openAdmin: function () { show('admin'); },
     adminKey: function () { try { return sessionStorage.getItem('sia-admin-key') || ''; } catch (e) { return ''; } },
     palettes: allPalettes, activePalette: activePalette, setDefaultPalette: setDefaultPalette,
+    openAppPalettes: function () { revealAppPalettes(); },
     savePalette: savePalette, deletePalette: deletePalette, cleanPalette: cleanPalette, previewPalette: applyPalette,
     resetStyle: function () {
       customStyle = false;
@@ -1366,5 +1399,79 @@
     }
   } catch (e3) {
     loadMeter();
+  }
+
+  /* Home-screen prompt: one count per page load, from the 5th open. */
+  var deferredInstall = null;
+  var installRuns = 0;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredInstall = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    try { localStorage.setItem('sia_installed', '1'); } catch (err) {}
+    var card = document.getElementById('installCard');
+    if (card) card.hidden = true;
+  });
+  function installKind() {
+    var ua = navigator.userAgent || '';
+    var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (iOS && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)) return 'ios';
+    if (/Firefox|FxiOS/.test(ua)) return 'firefox';
+    if (/Safari/.test(ua) && !/Chrome|CriOS|Chromium|Edg|Android/.test(ua)) return 'safari';
+    return 'chrome';
+  }
+  function isStandalone() {
+    try {
+      if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) return true;
+      if (navigator.standalone) return true;
+      if (localStorage.getItem('sia_installed') === '1') return true;
+    } catch (e) {}
+    return false;
+  }
+  function refreshInstallCopy() {
+    var hint = document.getElementById('installHint');
+    if (!hint) return;
+    var kind = installKind();
+    var key = kind === 'ios' ? 'installIos' : kind === 'safari' ? 'installSafari' : kind === 'firefox' ? 'installFirefox' : 'installChrome';
+    hint.textContent = t(key);
+  }
+  function bootInstall() {
+    try {
+      installRuns = (parseInt(localStorage.getItem('sia_runs') || '0', 10) || 0) + 1;
+      localStorage.setItem('sia_runs', String(installRuns));
+    } catch (e) { installRuns = 1; }
+    var card = document.getElementById('installCard');
+    if (!card) return;
+    if (isStandalone()) { card.hidden = true; return; }
+    var until = 0;
+    try { until = parseInt(localStorage.getItem('sia_install_until') || '0', 10) || 0; } catch (e2) {}
+    if (installRuns < 5 || installRuns <= until) { card.hidden = true; return; }
+    refreshInstallCopy();
+    card.hidden = false;
+  }
+  var installGo = document.getElementById('installGo');
+  var installLater = document.getElementById('installLater');
+  if (installGo) installGo.addEventListener('click', function () {
+    if (!deferredInstall) { refreshInstallCopy(); return; }
+    var prompt = deferredInstall;
+    deferredInstall = null;
+    prompt.prompt();
+    prompt.userChoice.then(function (choice) {
+      if (choice && choice.outcome === 'accepted') {
+        try { localStorage.setItem('sia_installed', '1'); } catch (e) {}
+        var card = document.getElementById('installCard');
+        if (card) card.hidden = true;
+      }
+    });
+  });
+  if (installLater) installLater.addEventListener('click', function () {
+    try { localStorage.setItem('sia_install_until', String(installRuns + 3)); } catch (e) {}
+    var card = document.getElementById('installCard');
+    if (card) card.hidden = true;
+  });
+  bootInstall();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js', { scope: '/si-agents/preview-menu-8r2w/' }).catch(function () {});
   }
 })();

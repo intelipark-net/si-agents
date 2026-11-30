@@ -293,7 +293,8 @@
     back = el('div', 'lea-back');
     panel = el('aside', 'lea-panel'); panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.id = 'lea-panel'; panel.setAttribute('aria-hidden', 'true');
     panel.innerHTML =
-      '<div class="lea-head"><h2 tabindex="-1" id="lea-title"><span class="lea-name"></span></h2>' +
+      '<div class="lea-head"><div class="lea-titlebox"><h2 tabindex="-1" id="lea-title"><button type="button" class="lea-titlebtn" aria-expanded="false" aria-controls="lea-titledrop"><span class="lea-name"></span><span class="lea-caret" aria-hidden="true">▾</span></button></h2>' +
+      '<div class="lea-titledrop" id="lea-titledrop" hidden><p class="lea-who">Ix Ajaw</p><p class="lea-dropmeter"></p></div></div>' +
       '<button type="button" class="lea-ib lea-mute">' + ICON.spk + '</button>' +
       '<button type="button" class="lea-ib lea-x">' + ICON.x + '</button></div>' +
       '<div class="lea-meter" role="status" aria-live="polite"><span class="lea-mv"></span><span class="lea-mleft" hidden></span><span class="lea-capmsg" hidden></span></div>' +
@@ -325,6 +326,48 @@
     // tapping or typing in the box switches from listening to typing
     input.addEventListener('pointerdown', function () { if (listening) stopListen(true); });
     input.addEventListener('input', function () { if (listening) stopListen(true, true); });
+    // iPhone: the fixed sheet stays under the visual viewport, so the keyboard covers .lea-in.
+    // Lift the sheet while that field is focused. Desktop reports a 0 gap and is left alone.
+    var kbTimer = null;
+    function kbGap() {
+      var vv = window.visualViewport;
+      if (!vv) return 0;
+      var gap = window.innerHeight - (vv.height + vv.offsetTop);
+      if (!isFinite(gap) || gap < 1) return 0;
+      return Math.round(gap);
+    }
+    function applyKb() {
+      var gap = kbGap();
+      if (gap) {
+        document.documentElement.style.setProperty('--kb-offset', gap + 'px');
+        root.classList.add('lea-kb');
+        if (logEl) logEl.scrollTop = logEl.scrollHeight;
+      } else {
+        document.documentElement.style.removeProperty('--kb-offset');
+        root.classList.remove('lea-kb');
+      }
+    }
+    function onKbViewport() { if (document.activeElement === input) applyKb(); }
+    input.addEventListener('focus', function () {
+      applyKb();
+      if (window.visualViewport) {
+        visualViewport.addEventListener('resize', onKbViewport);
+        visualViewport.addEventListener('scroll', onKbViewport);
+      }
+      clearTimeout(kbTimer);
+      kbTimer = setTimeout(function () {
+        try { input.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      }, 300);
+    });
+    input.addEventListener('blur', function () {
+      clearTimeout(kbTimer);
+      if (window.visualViewport) {
+        visualViewport.removeEventListener('resize', onKbViewport);
+        visualViewport.removeEventListener('scroll', onKbViewport);
+      }
+      document.documentElement.style.removeProperty('--kb-offset');
+      root.classList.remove('lea-kb');
+    });
     upBtn.addEventListener('click', function () { popShow(pop.hidden); });
     pop.addEventListener('click', function (e) { var b = e.target.closest('button[data-cmd]'); if (!b) return; popShow(false); if (listening) stopListen(true); run(b.getAttribute('data-cmd'), { source: 'prompt' }); });
     pop.addEventListener('keydown', function (e) {
@@ -411,7 +454,7 @@
     handle.setAttribute('aria-controls', 'lea-panel'); handle.setAttribute('aria-expanded', String(isOpen)); handle.setAttribute('aria-keyshortcuts', IS_MAC ? 'Meta+K' : 'Control+K');
     launch.setAttribute('aria-label', t('open') + ' (' + kb + ')'); launch.title = t('open') + ' (' + kb + ')'; launch.querySelector('.lea-ltxt').textContent = NAME();
     launch.setAttribute('aria-controls', 'lea-panel'); launch.setAttribute('aria-expanded', String(isOpen)); launch.setAttribute('aria-keyshortcuts', IS_MAC ? 'Meta+K' : 'Control+K');
-    h2.querySelector('.lea-name').textContent = NAME();
+    h2.querySelector('.lea-name').textContent = 'Running Woman';
     panel.querySelector('.lea-x').setAttribute('aria-label', t('close'));
     input.placeholder = listening ? t('listening') : '';
     input.setAttribute('aria-label', t('input'));
@@ -473,7 +516,7 @@
   function edgeW(isTouch) { return isTouch ? window.innerWidth : html.clientWidth || window.innerWidth; }
   function gStart(x, y, isTouch, target) {
     if (!isOpen && ((CONF.edgeSwipe !== false && x >= edgeW(isTouch) - EDGE) || (target && target.closest && target.closest('.lea-handle')))) sw = { m: 'open', x: x, y: y };
-    else if (isOpen && (panel.contains(target) || back.contains(target)) && !(target.closest && target.closest('input,textarea,.lea-pop'))) sw = { m: 'close', x: x, y: y };
+    else if (isOpen && (panel.contains(target) || back.contains(target)) && !(target.closest && target.closest('input,textarea,.lea-pop,.lea-titlebtn,.lea-titledrop'))) sw = { m: 'close', x: x, y: y };
     else sw = null;
   }
   function gMove(x, y) {
@@ -501,7 +544,11 @@
     document.addEventListener('pointerup', function (e) { if (e.pointerType !== 'touch') { sw = null; released(); } }, true);
     document.addEventListener('keydown', function (e) {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); if (isOpen) closeP(); else openP('key'); return; }
-      if (e.key === 'Escape' && isOpen) { e.preventDefault(); if (!pop.hidden) { popShow(false); return; } closeP(); return; }
+      if (e.key === 'Escape' && isOpen) {
+        var titleDrop = document.getElementById('lea-titledrop');
+        if (titleDrop && !titleDrop.hidden) return;
+        e.preventDefault(); if (!pop.hidden) { popShow(false); return; } closeP(); return;
+      }
       if (e.key === 'Tab' && isOpen) {   // keep focus inside the dialog
         var f = [].filter.call(panel.querySelectorAll('button:not([disabled]),input,[tabindex="-1"]'), function (x) { return x.offsetParent !== null && !x.hidden; });
         if (!f.length) return; var a = f[0], z = f[f.length - 1];

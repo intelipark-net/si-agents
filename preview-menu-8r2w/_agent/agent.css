@@ -38,7 +38,7 @@
 .lea-back{position:fixed;inset:0;z-index:2147483003;background:rgba(22,58,95,.30);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;touch-action:pan-y}
 .lea-open .lea-back{opacity:1;visibility:visible;transition:opacity .2s}
 
-.lea-panel{position:fixed;top:0;right:0;bottom:0;z-index:2147483004;width:min(400px,92vw);background:#fff;border-left:4px solid var(--lea-blue);
+.lea-panel{position:fixed;top:0;right:0;bottom:var(--kb-offset,0px);z-index:2147483004;width:min(400px,92vw);background:#fff;border-left:4px solid var(--lea-blue);
   border-radius:18px 0 0 18px;box-shadow:-8px 0 30px rgba(22,58,95,.22);display:flex;flex-direction:column;
   transform:translateX(102%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);touch-action:pan-y}

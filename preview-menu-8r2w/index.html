@@ -2,12 +2,18 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="robots" content="noindex,nofollow">
   <base href="/si-agents/preview-menu-8r2w/">
   <title>SI Agents – Tareas (vista previa)</title>
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="img/palms.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#00112D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SI Agents">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
   <link rel="stylesheet" href="_agent/agent.css">
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="sia-agent.css">
@@ -47,8 +53,13 @@
       <div class="style-menu-body">
         <a class="style-menu-link" href="estilos/guia_hoja_de_estilo.md" target="_blank" rel="noopener" data-i18n="menuGuide">Cómo hacer una hoja de estilo</a>
         <a class="style-menu-link" href="estilos/plantilla_hoja_de_estilo.css" download="plantilla_hoja_de_estilo.css" data-i18n="menuTemplate">Plantilla CSS</a>
-        <h3 class="style-menu-h" data-i18n="menuPalettes">Paletas de colores</h3>
-        <div class="menu-pal-list" id="menuPalList"></div>
+        <h3 class="style-menu-h" id="appPalettesTitle" data-i18n="menuAppPalettes">Paletas de la app</h3>
+        <div class="app-palettes" id="paletteBox" tabindex="-1" aria-labelledby="appPalettesTitle">
+          <p class="hint" data-i18n="palHint">Elige la paleta por defecto o pídele al agente que cree una.</p>
+          <div class="pal-list" id="palList" aria-live="polite"></div>
+        </div>
+        <h3 class="style-menu-h" id="pdfPalettesTitle" data-i18n="menuPdfPalettes">Paletas del PDF</h3>
+        <div class="menu-pal-list" id="menuPalList" aria-labelledby="pdfPalettesTitle"></div>
       </div>
     </div>
     <div class="divider" aria-hidden="true"><i></i></div>
@@ -56,6 +67,17 @@
     <main>
       <!-- MAIN -->
       <section id="view-main">
+        <div class="install-card" id="installCard" hidden role="region" aria-labelledby="installTitle">
+          <img class="install-ico" src="icons/icon-180.png" alt="" width="44" height="44">
+          <div class="install-copy">
+            <p class="install-title" id="installTitle" data-i18n="installTitle">Guarda SI Agents en tu pantalla de inicio</p>
+            <p class="install-hint" id="installHint"></p>
+          </div>
+          <div class="install-actions">
+            <button type="button" class="cta" id="installGo" data-i18n="installBtn">Instalar</button>
+            <button type="button" class="cta ghost" id="installLater" data-i18n="installLater">Ahora no</button>
+          </div>
+        </div>
         <h1 class="page" data-i18n="mainTitle">Nueva tarea</h1>
         <p class="lede" data-i18n="lede">Sube los archivos, escribe el prompt y elige el estilo. El agente arma un PDF listo para compartir.</p>
         <form class="grid" id="formMain" action="javascript:void(0)">
