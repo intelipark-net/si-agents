@@ -219,9 +219,10 @@
         if (lr && lr.waUrl) { var ww = window.open(lr.waUrl, '_blank'); if (ww) try { ww.opener = null; } catch (e) { } if (!ww) { s.show('result'); return tr('Toca “Compartir por WhatsApp” en pantalla.', 'Tap “Share to WhatsApp” on screen.'); } return tr('Abrí WhatsApp con el enlace del PDF.', 'Opened WhatsApp with the PDF link.'); }
         return { async: s.listItems().then(function (items) { s.renderList(items); return items.length ? tr('Abrí Mis tareas: toca “Compartir por WhatsApp” en la tarea que quieras.', 'Opened My homework: tap “Share to WhatsApp” on the one you want.') : tr('Aún no hay tareas para compartir. Genera una primero.', 'No homework to share yet. Generate one first.'); }) };
       }
-      case 'show_meter': return { async: s.api('meter', { browserId: s.browserId() }).then(function (res) {
+      case 'show_meter': return { async: s.api('meter', { browserId: s.browserId(), studentKey: s.studentKey ? s.studentKey() : '' }).then(function (res) {
         s.reloadMeter(); var m2 = (res && res.meter) || s.meter();
         if (s.hasOwnKey()) return tr('Usas tu propia clave: sin límite de la app. Llevas ' + m2.used + ' de las 10 gratis.', 'You are on your own key: no app limit. ' + m2.used + ' of the 10 free used.');
+        if (m2.perStudent) return tr('Te quedan ' + m2.remaining + ' de 10 tareas gratis con este nombre o matrícula, en cualquier navegador.', 'You have ' + m2.remaining + ' of 10 free homework left for this name or student ID, on any browser.');
         return tr('Te quedan ' + m2.remaining + ' de 10 tareas gratis en este navegador.', 'You have ' + m2.remaining + ' of 10 free homework left in this browser.');
       }) };
       case 'connect_key': s.show('cap'); setTimeout(function () { var k = document.getElementById('userKey'); if (k) k.focus(); }, 300);
