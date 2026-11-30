@@ -1,7 +1,7 @@
 /* SI Agents service worker (live root). Network-first for the app shell only.
    Only handles the root app files; the preview folders and utt-parking pass through untouched.
    Never caches the Apps Script API (script.google.com). */
-var CACHE = 'sia-live-v22-1';
+var CACHE = 'sia-live-v23-1';
 var SHELL = [
   '/si-agents/',
   '/si-agents/index.html',
@@ -64,5 +64,24 @@ self.addEventListener('fetch', function (event) {
     return res;
   }).catch(function () {
     return caches.match(req).then(function (hit) { return hit || caches.match('/si-agents/'); });
+  }));
+});
+
+// v23: "Tu tarea está lista" notification. Tap: focus an open root-app window and hand it the job id,
+// or open the app with ?job=<id> so it resumes the job and shows the result.
+self.addEventListener('notificationclick', function (event) {
+  var data = (event.notification && event.notification.data) || {};
+  event.notification.close();
+  var url = data.url || '/si-agents/';
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i], path = '';
+      try { path = new URL(c.url).pathname; } catch (e) { continue; }
+      if (path.indexOf('/si-agents/') === 0 && isRootApp(path) && 'focus' in c) {
+        c.postMessage({ type: 'sia-open-job', jobId: data.jobId || '' });
+        return c.focus();
+      }
+    }
+    return self.clients.openWindow ? self.clients.openWindow(url) : null;
   }));
 });

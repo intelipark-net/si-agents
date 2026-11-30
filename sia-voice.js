@@ -2,7 +2,7 @@
  * - Mode per browser: localStorage 'sia-guide-mode' = 'voice' | 'text'. Text mode never speaks and never opens the mic by itself.
  * - TTS: backend action 'tts' (xAI voice 'ara' es-MX / 'eve' en), mp3 played on one Audio element unlocked on the first tap (iOS).
  *   Long replies are split into short chunks; the next chunk is fetched while the current one plays.
- *   Fallback only: speechSynthesis with the best local voice (enhanced/premium Paulina, Mónica…, never compact).
+ *   Fallback only: speechSynthesis with the best local FEMALE voice (es-MX first: enhanced/premium Paulina, Mónica…, never compact or male).
  * - STT: MediaRecorder (audio/mp4 on iOS, webm/opus elsewhere), ends on silence or on a second tap; backend action 'stt'.
  * agent.js stays byte-identical: its speechSynthesis calls are routed here, its mic button is taken over in capture phase. No keys here. */
 (function () {
@@ -57,6 +57,8 @@
   function clean(t) {
     return String(t || '').replace(/\d+\s*tokens?$/i, '').replace(/https?:\/\/\S+/g, tr('el enlace', 'the link')).replace(/[“”"«»*_#]/g, '').trim();
   }
+  var FEMALE_RE = /female|mujer|femenin|paulina|m[oó]nica|marisol|ang[eé]lica|dalia|sabina|francisca|camila|helena|laura|elvira|paloma|esperanza|valeria|hilda|ximena|renata|larissa|beatriz|luc[ií]a|elena|isabela|soledad|lupe|google espa[nñ]ol|samantha|\bava\b|allison|zoe|jenny|aria|susan|karen|moira|tessa|victoria|zira|serena|fiona|kate|nicky|joanna|salli|kendra|kimberly|ivy|mia|pen[eé]lope|conchita|lupita/i;
+  var MALE_RE = /\bmale\b|hombre|masculin|jorge|juan|diego|carlos|enrique|pablo|ra[uú]l|andr[eé]s|alvaro|gonzalo|miguel|antonio|jos[eé]|alonso|federico|\balex\b|daniel|\btom\b|david|\bmark\b|\bguy\b|aaron|arthur|gordon|rishi|oliver|james|matthew|joey|justin|brian|eddy|reed|rocko|grandpa|fred|ralph|junior|albert/i;
   function bestLocalVoice(lang) {
     var vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
     var want = lang === 'en' ? 'en' : 'es';
@@ -65,8 +67,11 @@
       var l = String(v.lang || '').toLowerCase(), n = String(v.name || '') + ' ' + String(v.voiceURI || '');
       if (l.indexOf(want) !== 0) return;
       var sc = 0;
-      if (want === 'es') { if (/es-mx/.test(l)) sc += 30; else if (/es-us|es-419/.test(l)) sc += 20; else sc += 5; if (/paulina|m[oó]nica|marisol|ang[eé]lica|dalia|sabina|francisca|camila/i.test(n)) sc += 15; }
-      else { if (/en-us/.test(l)) sc += 20; if (/samantha|ava|allison|zoe|jenny|aria/i.test(n)) sc += 15; }
+      // v23: Ix Ajaw always speaks with a FEMALE voice (es-MX first). Known female names win; known male voices only if nothing else exists.
+      if (want === 'es') { if (/es-mx/.test(l)) sc += 30; else if (/es-us|es-419/.test(l)) sc += 20; else sc += 5; }
+      else { if (/en-us/.test(l)) sc += 20; }
+      if (FEMALE_RE.test(n)) sc += 60;
+      if (MALE_RE.test(n)) sc -= 200;
       if (/enhanced|premium|mejorad|neural|natural|siri/i.test(n)) sc += 40;
       if (/compact|eloquence|espeak|robot|novelty|grandma|grandpa|bad news|bells|bubbles|jester|organ|trinoids|whisper|zarvox|albert|bahh|boing|cellos|wobble|superstar|fred|junior|ralph|kathy|rocko|shelley|flo|eddy|reed|sandy/i.test(n)) sc -= 60;
       if (v.localService === false) sc += 3;

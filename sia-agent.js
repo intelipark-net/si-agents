@@ -567,6 +567,7 @@
   }
   // voice turn: record -> cloud STT -> transcript bubble -> chatTurn
   function micTurn() {
+    if (dict) return;   // v23: the dictation mic is in use
     if (!window.SIAVoice || !SIAVoice.canRecord()) { say(tr('Tu navegador no permite grabar audio. Escribe tu mensaje.', 'Your browser cannot record audio. Please type.')); return; }
     if (SIAVoice.listening()) { SIAVoice.stopListening(); return; }
     SIAVoice.listen().then(function (r) {
@@ -588,13 +589,13 @@
     var run = t.closest('#lea-root button[data-run]');
     if (run) { e.preventDefault(); e.stopImmediatePropagation(); chatTurn(run.getAttribute('data-run'), 'button'); return; }
     var mic = t.closest('#lea-root .lea-mic');
-    if (mic) { e.preventDefault(); e.stopImmediatePropagation(); micTurn(); return; }
+    if (mic) { e.preventDefault(); e.stopImmediatePropagation(); dictToggle(); return; }   // v23: dictation fills the field; the student sends
     var typ = t.closest('#lea-root .lea-type, #lea-root .lea-lstop');
     if (typ && window.SIAVoice && SIAVoice.listening()) { e.preventDefault(); e.stopImmediatePropagation(); SIAVoice.cancelListening(); var i = document.querySelector('#lea-root .lea-in'); if (i) i.focus(); }
   }, true);
   window.addEventListener('sia:mode', function (e) {
     var root = document.getElementById('lea-root'); if (!root) return;
-    var mic = root.querySelector('.lea-mic'); if (mic) mic.hidden = e.detail.mode === 'text';
+    syncMic();
   });
   document.addEventListener('pointerdown', function (e) {
     var drop = document.getElementById('lea-titledrop');
@@ -616,7 +617,7 @@
   function dropLeHello() {
     var log = logEl(); if (!log) return;
     log.querySelectorAll('.lea-msg.lea-a').forEach(function (m) { if (/^(¡Hola! ¿En qué te ayudo\?|Hi! How can I help\?)$/.test(m.textContent.trim())) m.remove(); });
-    var mic = document.querySelector('#lea-root .lea-mic'); if (mic && window.SIAVoice) mic.hidden = SIAVoice.mode() === 'text';
+    syncMic();
   }
   // voice mode: opening the panel (a tap) starts listening once the guide has greeted
   document.addEventListener('click', function (e) {
@@ -776,5 +777,231 @@
     if (pr) pr.addEventListener('input', function () { clearTimeout(tPrompt); tPrompt = setTimeout(vagueSuggest, 2600); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wirePrompt); else wirePrompt();
+
+  /* ================================================================ v23 panel: chat at the bottom, never over the face,
+     + sheet for photos / files / style sheet, attachment chips, and a dictation mic that fills the field. */
+  // Ix Ajaw's chin sits at 35% of both portraits (720x1173 mobile, 1400x2281 desktop); keep the chat below 37% + 10px.
+  var FACE_BOTTOM = 0.37, FACE_PAD = 10, LOG_MIN = 64;
+  var IMG_RATIO = { m: 1173 / 720, d: 2281 / 1400 };
+  function panelEl() { return document.querySelector('#lea-root .lea-panel'); }
+  function faceBottomPx(panel) {
+    var r = panel.getBoundingClientRect();
+    var pw = panel.clientWidth || r.width, ph = panel.clientHeight || r.height;
+    var root = document.getElementById('lea-root');
+    if ((window.matchMedia && matchMedia('(min-width:900px)').matches) || (root && root.classList.contains('lea-kb'))) {
+      // keyboard up on a phone: sia-agent.css fits the portrait to the short panel's height (face stays small and high)
+      // desktop: background-size auto 100%, position 78% top -> image height = panel height
+      return ph * FACE_BOTTOM + FACE_PAD;
+    }
+    // mobile: cover, position 62% 14%
+    var iw = 720, ih = 720 * IMG_RATIO.m;
+    var s = Math.max(pw / iw, ph / ih), rh = ih * s, oy = (ph - rh) * 0.14;
+    return oy + rh * FACE_BOTTOM + FACE_PAD;
+  }
+  var layoutQueued = false;
+  function layoutLog() {
+    layoutQueued = false;
+    var root = document.getElementById('lea-root'), panel = panelEl(), log = logEl();
+    if (!root || !panel || !log || !root.classList.contains('lea-bg-runner')) return;
+    var pr = panel.getBoundingClientRect(), lr = log.getBoundingClientRect();
+    if (!pr.height) return;
+    var bottom = lr.bottom - pr.top;
+    var max = Math.max(LOG_MIN, Math.floor(bottom - faceBottomPx(panel)));
+    var cur = parseInt(log.style.maxHeight, 10) || 0;
+    if (Math.abs(cur - max) > 1) {
+      var atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 24;
+      log.style.maxHeight = max + 'px';
+      if (atEnd) log.scrollTop = log.scrollHeight;
+    }
+    var over = log.scrollHeight > log.clientHeight + 2;
+    if (log.classList.contains('sia-over') !== over) log.classList.toggle('sia-over', over);
+    root.setAttribute('data-face-bottom', String(Math.round(faceBottomPx(panel))));
+  }
+  function queueLayout() { if (layoutQueued) return; layoutQueued = true; requestAnimationFrame(layoutLog); }
+
+  var PLUS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  var GALLERY_ACCEPT = 'image/*,.pdf,.txt,.csv,.xlsx,.xls,.docx,.doc';
+  function hiddenInput(accept, multiple, capture) {
+    var i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = !!multiple;
+    if (capture) i.setAttribute('capture', capture);
+    i.hidden = true; i.className = 'sia-attach-input'; i.tabIndex = -1; i.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(i);
+    return i;
+  }
+  var pick = null;
+  function plusShow(on) {
+    var root = document.getElementById('lea-root'); if (!root) return;
+    var sheet = root.querySelector('.sia-attach'), btn = root.querySelector('.sia-plus');
+    if (!sheet || !btn) return;
+    sheet.hidden = !on; btn.setAttribute('aria-expanded', String(!!on));
+    root.classList.toggle('sia-attachopen', !!on);
+    if (on) { var f = sheet.querySelector('button'); if (f) f.focus({ preventScroll: true }); }
+  }
+  function ackFiles(list, kind) {
+    var s = SIA(); if (!s || !list || !list.length) return;
+    var names = Array.prototype.map.call(list, function (f) { return f.name; });
+    var r = s.addFiles(list) || {};
+    if (!r.added) { say(tr('Ese archivo ya estaba agregado.', 'That file was already attached.')); return; }
+    var shown = names.slice(0, 3).map(function (n) { return '«' + n + '»'; }).join(', ') + (names.length > 3 ? '…' : '');
+    if (kind === 'photo') say(tr('Listo, agregué tu foto ' + shown + ' a los archivos de la tarea.', 'Done, I added your photo ' + shown + ' to the homework files.'));
+    else say(tr('Listo, agregué ' + (r.added === 1 ? 'el archivo ' : r.added + ' archivos: ') + shown + ' a la tarea.', 'Done, I added ' + (r.added === 1 ? 'the file ' : r.added + ' files: ') + shown + ' to the homework.'));
+  }
+  function ackStyle(f) {
+    var s = SIA(); if (!s || !f) return;
+    if (!/\.(css|txt|pdf|docx?)$/i.test(f.name)) { say(tr('La hoja de estilo debe ser un archivo .css (también acepto .pdf, .doc o .txt).', 'The style sheet must be a .css file (.pdf, .doc or .txt also work).'), { err: true }); return; }
+    s.setStyleFile(f);
+    say(tr('Listo, usaré tu hoja de estilo «' + f.name + '» para el PDF.', 'Done, I will use your style sheet «' + f.name + '» for the PDF.'));
+  }
+  function renderChips() {
+    var root = document.getElementById('lea-root'), s = SIA(); if (!root || !s) return;
+    var box = root.querySelector('.sia-chips'); if (!box) return;
+    var items = s.fileInfo().map(function (f) { return { kind: /^image\//.test(f.type || '') || /\.(jpe?g|png|heic|webp|gif)$/i.test(f.name) ? 'img' : 'doc', name: f.name }; });
+    var st = s.customStyleFile ? s.customStyleFile() : '';
+    if (st) items.push({ kind: 'css', name: st });
+    box.innerHTML = '';
+    items.forEach(function (it) {
+      var c = document.createElement('span'); c.className = 'sia-chip sia-chip-' + it.kind; c.setAttribute('data-name', it.name);
+      var ic = document.createElement('span'); ic.className = 'sia-chip-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = it.kind === 'img' ? '📷' : it.kind === 'css' ? '🎨' : '📄';
+      var nm = document.createElement('span'); nm.className = 'sia-chip-name'; nm.textContent = it.name; nm.title = it.name;
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'sia-chip-x'; x.textContent = '×';
+      x.setAttribute('aria-label', tr('Quitar ', 'Remove ') + it.name);
+      x.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (it.kind === 'css') s.resetStyle(); else s.removeFile(it.name);
+        renderChips();
+      });
+      c.appendChild(ic); c.appendChild(nm); c.appendChild(x); box.appendChild(c);
+    });
+    box.hidden = !items.length;
+    queueLayout();
+  }
+  /* dictation: Web Speech (live words in the field) -> cloud STT fallback (fills the field when done). Never sends. */
+  var SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var srBroken = false, dict = null;
+  function canDictate() { return !!(SRC && !srBroken) || !!(window.SIAVoice && SIAVoice.canRecord && SIAVoice.canRecord()); }
+  function inEl() { return document.querySelector('#lea-root .lea-in'); }
+  function micEl() { return document.querySelector('#lea-root .lea-mic'); }
+  var phSaved = null;
+  function dictUi(on, label) {
+    var root = document.getElementById('lea-root'), mic = micEl(), inp = inEl(); if (!root) return;
+    root.classList.toggle('sia-dictating', !!on);
+    if (mic) { mic.setAttribute('aria-pressed', String(!!on)); mic.setAttribute('aria-label', on ? tr('Terminar dictado', 'Stop dictation') : tr('Dictar', 'Dictate')); }
+    if (inp) {
+      if (phSaved === null) phSaved = inp.placeholder || '';
+      inp.placeholder = on ? (label || tr('Te escucho… toca el micrófono para terminar', 'Listening… tap the mic to finish')) : phSaved;
+    }
+  }
+  function syncMic() { var m = micEl(); if (m) { m.hidden = !canDictate(); if (!dict) m.setAttribute('aria-label', tr('Dictar', 'Dictate')); } }
+  function dictStop() {
+    if (!dict) return;
+    if (dict.kind === 'web') { try { dict.rec.stop(); } catch (e) { } }
+    else if (window.SIAVoice) SIAVoice.stopListening();
+  }
+  function dictToggle() {
+    if (dict) { dictStop(); return; }
+    if (window.SIAVoice && SIAVoice.listening && SIAVoice.listening()) { SIAVoice.cancelListening(); }
+    if (window.SIAVoice) SIAVoice.stop();
+    if (SRC && !srBroken) dictWeb(); else dictCloud();
+  }
+  function joinText(base, add) { add = String(add || '').replace(/\s+/g, ' ').trim(); return (base ? base.replace(/\s*$/, ' ') : '') + add; }
+  function dictWeb() {
+    var inp = inEl(); if (!inp) return;
+    var r; try { r = new SRC(); } catch (e) { srBroken = true; dictCloud(); return; }
+    var base = inp.value.trim(), fin = '', shown = base, fallback = false, denied = false;
+    r.lang = L() === 'en' ? 'en-US' : 'es-MX'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
+    r.onresult = function (e) {
+      var interim = '';
+      for (var i = e.resultIndex; i < e.results.length; i++) { var tx = e.results[i][0].transcript; if (e.results[i].isFinal) fin += tx + ' '; else interim += tx; }
+      shown = joinText(base, fin + interim); inp.value = shown;
+      try { inp.scrollLeft = inp.scrollWidth; } catch (e2) { }
+    };
+    r.onerror = function (e) {
+      var er = e && e.error;
+      if (er === 'service-not-allowed' || er === 'language-not-supported' || er === 'network') { srBroken = true; fallback = true; }
+      else if (er === 'not-allowed') denied = true;
+    };
+    r.onend = function () {
+      dict = null; dictUi(false);
+      inp.value = shown;   // keep what the student saw (Safari does not always finalize the last words)
+      if (fallback && window.SIAVoice && SIAVoice.canRecord()) { dictCloud(); return; }
+      if (denied) say(tr('No tengo permiso para el micrófono. Actívalo en el navegador o escribe tu mensaje.', 'No microphone permission. Allow it in the browser or type your message.'), { err: true });
+      syncMic();
+    };
+    dict = { kind: 'web', rec: r };
+    dictUi(true);
+    try { r.start(); } catch (e) { dict = null; dictUi(false); srBroken = true; dictCloud(); }
+  }
+  function dictCloud() {
+    var inp = inEl();
+    if (!inp || !window.SIAVoice || !SIAVoice.canRecord()) { syncMic(); say(tr('Tu navegador no permite dictar. Escribe tu mensaje.', 'Your browser cannot dictate. Please type.')); return; }
+    var base = inp.value.trim();
+    dict = { kind: 'cloud' };
+    dictUi(true);
+    SIAVoice.listen({ silenceMs: 2200, noSpeechMs: 8000, maxMs: 45000 }).then(function (r) {
+      dict = null; dictUi(false);
+      if (r && r.text) { inp.value = joinText(base, r.text); return; }
+      if (r && r.error && !/cancelled|already|no_speech|mic_denied/.test(r.error)) bubble('a', tr('No pude transcribir el audio. Inténtalo otra vez o escribe.', 'I could not transcribe the audio. Try again or type.'), { err: true });
+    });
+    // while the cloud STT runs after stop, say so in the field
+    var stopWatch = setInterval(function () {
+      if (!dict || dict.kind !== 'cloud') { clearInterval(stopWatch); return; }
+      if (window.SIAVoice && !SIAVoice.listening()) dictUi(true, tr('Transcribiendo…', 'Transcribing…'));
+    }, 250);
+  }
+  function setupV23() {
+    var root = document.getElementById('lea-root'); if (!root || root.getAttribute('data-v23')) return;
+    root.setAttribute('data-v23', '1');
+    var form = root.querySelector('.lea-form'), up = root.querySelector('.lea-up'), dock = root.querySelector('.lea-dock'), inp = inEl();
+    if (!form || !up || !dock || !inp) return;
+    // [^ prompts] [+] [field] [mic] [send]
+    var plus = document.createElement('button'); plus.type = 'button'; plus.className = 'lea-ib sia-plus';
+    plus.setAttribute('aria-haspopup', 'menu'); plus.setAttribute('aria-controls', 'sia-attach'); plus.setAttribute('aria-expanded', 'false');
+    plus.setAttribute('aria-label', tr('Adjuntar foto o archivo', 'Attach a photo or file')); plus.innerHTML = PLUS_SVG;
+    up.insertAdjacentElement('afterend', plus);
+    var sheet = document.createElement('div'); sheet.className = 'lea-pop sia-attach'; sheet.id = 'sia-attach'; sheet.setAttribute('role', 'menu'); sheet.hidden = true;
+    var opts = [
+      { k: 'photo', ic: '📷', es: 'Foto', en: 'Photo', sub: ['Toma una foto del ejercicio', 'Take a photo of the exercise'] },
+      { k: 'file', ic: '🖼️', es: 'Galería o archivo', en: 'Gallery or file', sub: ['Imagen, PDF, TXT, CSV, Excel o Word', 'Image, PDF, TXT, CSV, Excel or Word'] },
+      { k: 'style', ic: '🎨', es: 'Hoja de estilo', en: 'Style sheet', sub: ['Archivo .css para el PDF', '.css file for the PDF'] }
+    ];
+    opts.forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.setAttribute('data-attach', o.k);
+      b.innerHTML = '<span class="sia-att-ic" aria-hidden="true"></span><span class="sia-att-tx"><b></b><small></small></span>';
+      b.querySelector('.sia-att-ic').textContent = o.ic; b.querySelector('b').textContent = tr(o.es, o.en); b.querySelector('small').textContent = tr(o.sub[0], o.sub[1]);
+      sheet.appendChild(b);
+    });
+    dock.insertBefore(sheet, dock.firstChild);
+    var chips = document.createElement('div'); chips.className = 'sia-chips'; chips.hidden = true; chips.setAttribute('aria-label', tr('Adjuntos', 'Attachments'));
+    dock.insertBefore(chips, form);
+    pick = { photo: hiddenInput('image/*', false, 'environment'), file: hiddenInput(GALLERY_ACCEPT, true), style: hiddenInput('.css,text/css', false) };
+    pick.photo.addEventListener('change', function () { if (this.files && this.files.length) ackFiles(Array.from(this.files), 'photo'); this.value = ''; });
+    pick.file.addEventListener('change', function () { if (this.files && this.files.length) ackFiles(Array.from(this.files), 'file'); this.value = ''; });
+    pick.style.addEventListener('change', function () { if (this.files && this.files[0]) ackStyle(this.files[0]); this.value = ''; });
+    plus.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var pop = root.querySelector('#lea-pop'); if (pop && !pop.hidden) up.click(); plusShow(sheet.hidden); });
+    sheet.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-attach]'); if (!b) return;
+      plusShow(false);
+      var k = b.getAttribute('data-attach'); if (pick[k]) pick[k].click();   // inside the tap: the picker / camera may open
+    });
+    document.addEventListener('pointerdown', function (e) { if (!sheet.hidden && !sheet.contains(e.target) && !plus.contains(e.target)) plusShow(false); }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { plusShow(false); plus.focus({ preventScroll: true }); } }, true);
+    up.addEventListener('click', function () { if (!sheet.hidden) plusShow(false); });
+    syncMic();
+    window.addEventListener('sia:files', renderChips);
+    window.addEventListener('sia:style', renderChips);
+    renderChips();
+    // keep the chat under the face: on resize, keyboard, open, new messages, chips / listening bar showing
+    window.addEventListener('resize', queueLayout);
+    if (window.visualViewport) visualViewport.addEventListener('resize', queueLayout);
+    var log = logEl();
+    if (log) log.addEventListener('scroll', function () { log.classList.toggle('sia-scrolled', log.scrollTop > 4); }, { passive: true });
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) { if (muts[i].target !== log || muts[i].type === 'childList') { queueLayout(); return; } }
+    }).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+    if (log) new MutationObserver(function () { log.scrollTop = log.scrollHeight; }).observe(log, { childList: true });
+    queueLayout();
+  }
+  window.addEventListener('le-agent:ready', function () { setupV23(); setTimeout(queueLayout, 350); });
+  window.SIAPanel = { layout: layoutLog, faceBottom: function () { var p = panelEl(); return p ? faceBottomPx(p) : 0; }, chips: renderChips, plus: plusShow, dictate: dictToggle, canDictate: canDictate };
 
 })();

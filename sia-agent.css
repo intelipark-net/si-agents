@@ -19,13 +19,44 @@
     box-shadow:0 0 0 2px #fff
   }
 }
-/* Chat sits below the portrait so bubbles never cover Ix Ajaw's face. */
-.lea-bg-runner .lea-log{margin-top:18vh;min-height:0}
-@media (max-width:700px){
-  .lea-bg-runner .lea-log{margin-top:22vh}
+/* v23: the chat is anchored to the bottom, right above the input bar. New messages push older ones up;
+   sia-agent.js caps the list height so its top stays under Ix Ajaw's chin on every screen (and with the
+   keyboard up), and older messages scroll away under a soft fade. */
+.lea-bg-runner .lea-log{flex:0 1 auto;margin-top:auto;min-height:0;max-height:52%;padding-top:14px}
+.lea-bg-runner .lea-log.sia-over{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 22px,#000 64px);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 22px,#000 64px)}
+/* keyboard up on a phone: fit the portrait to the shorter panel's height so her face stays above the last reply */
+@media (max-width:899px){.lea-bg-runner.lea-kb .lea-panel{background-size:cover,auto 100%;background-position:center,62% top}}
+/* + sheet, attachment chips, dictation */
+#lea-root .sia-plus[aria-expanded="true"]{background:#f2f8fb;border-color:var(--lea-blue,#6EC1E4)}
+#lea-root .sia-plus svg{transition:transform .15s}
+#lea-root .sia-plus[aria-expanded="true"] svg{transform:rotate(45deg)}
+#lea-root .sia-attach button{display:flex;align-items:center;gap:12px}
+#lea-root .sia-att-ic{font-size:22px;line-height:1;width:28px;text-align:center;flex:none}
+#lea-root .sia-att-tx{display:flex;flex-direction:column;min-width:0}
+#lea-root .sia-att-tx b{font-weight:700;font-size:15px}
+#lea-root .sia-att-tx small{font-size:12.5px;color:#54595F;font-weight:400}
+#lea-root .sia-chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#lea-root .sia-chips::-webkit-scrollbar{display:none}
+#lea-root .sia-chips[hidden]{display:none!important}
+#lea-root .sia-chip{display:inline-flex;align-items:center;gap:4px;flex:none;max-width:200px;height:32px;padding:0 2px 0 9px;border-radius:999px;background:#fff;border:1px solid #CB9A47;color:#163A5F;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(9,24,42,.25)}
+#lea-root .sia-chip-ic{font-size:14px}
+#lea-root .sia-chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#lea-root .sia-chip-x{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:none;color:#163A5F;font-size:18px;line-height:1;padding:0}
+#lea-root .sia-chip-x:hover,#lea-root .sia-chip-x:focus-visible{background:#f2f8fb}
+#lea-root.sia-dictating .lea-mic{background:#c8432b!important;color:#fff!important;border-color:#c8432b!important;animation:sia-mic 1.2s infinite}
+#lea-root.sia-dictating .lea-in{border-color:#c8432b;outline:2px solid rgba(200,67,43,.55)}
+@keyframes sia-mic{0%{box-shadow:0 0 0 0 rgba(200,67,43,.6)}70%{box-shadow:0 0 0 9px rgba(200,67,43,0)}100%{box-shadow:0 0 0 0 rgba(200,67,43,0)}}
+@media (prefers-reduced-motion:reduce){#lea-root.sia-dictating .lea-mic{animation:none}}
+.sia-attach-input{display:none!important}
+/* five controls on one row down to iPhone SE (320px) */
+#lea-root .lea-form{gap:5px;padding:8px 10px}
+@media (max-width:400px){
+  #lea-root .lea-panel{width:calc(100vw - 10px)}
+  #lea-root .lea-form{gap:4px;padding:8px 8px}
+  #lea-root .lea-form .lea-ib{width:39px;height:42px;border-radius:11px}
+  #lea-root .lea-form .lea-ib svg{width:19px;height:19px}
+  #lea-root .lea-form input.lea-in{height:42px;padding:0 10px}
 }
-/* While the iPhone keyboard is up, drop the portrait spacer so the field and the last reply fit. */
-.lea-root.lea-kb .lea-log{margin-top:0!important;min-height:0}
 #lea-root .lea-form input.lea-in{font-size:16px}
 /* Compact title on the photo. The homework pills stay in the name dropdown. */
 #lea-root .lea-meter{display:none!important}
