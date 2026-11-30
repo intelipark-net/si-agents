@@ -139,7 +139,8 @@
   };
 
 
-  var SIA_API = 'https://script.google.com/macros/s/AKfycbyxG6n4aLkt8X_Rj1t2jX1AwndUf23u24YuJI9licEHo8g0ZeiU_45eb44Y8NQPfyfWhg/exec';
+  // Hidden preview only: TEST backend deployment (the live root keeps AKfycbyxG6n4…@18).
+  var SIA_API = 'https://script.google.com/macros/s/AKfycbx9qZ8UjUTzEovMp7sgck8WVznjbG2UtDCJdLoaN-Gb4J18h7qe8fJ2pJI_OxHpaIBb/exec';
   function siaApi(action, data) {
     return fetch(SIA_API, {
       method: 'POST',
@@ -325,11 +326,24 @@
     if (ct) ct.textContent = atMax ? t('capLimitTitle', { max: meter.max || 200 }) : t('capTitle', { cap: meter.cap });
     if (cl) cl.textContent = atMax ? t('capLimitLede', { max: meter.max || 200 }) : t('capLede', { cap: meter.cap });
   }
+  // The counter is the server's per-student count (studentKey = matrícula, else the trimmed lowercased name).
+  // Without a name it falls back to the per-browser count. Stale replies (name changed meanwhile) are ignored.
+  var meterSeq = 0;
   function loadMeter() {
-    siaApi('meter', { browserId: browserId() })
-      .then(function (res) { meter = (res && res.meter) || meter; refreshMeterLabels(); })
+    var seq = ++meterSeq;
+    siaApi('meter', { browserId: browserId(), studentKey: studentKey() })
+      .then(function (res) {
+        if (seq !== meterSeq) return;
+        if (res && res.meter) { meter = res.meter; if (meter.remaining == null) meter.remaining = Math.max(0, (meter.cap || CAP) - (meter.used || 0)); }
+        refreshMeterLabels();
+      })
       .catch(function () {});
   }
+  var meterTimer = null;
+  ['sia-name', 'sia-matricula', 'sia-id'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function () { clearTimeout(meterTimer); meterTimer = setTimeout(loadMeter, 600); });
+  });
 
   function show(view) {
     ['main', 'result', 'list', 'cap', 'admin'].forEach(function (v) {
@@ -887,7 +901,7 @@
   document.getElementById('formMain').addEventListener('submit', function (e) {
     e.preventDefault();
     showError('');
-    if (meter.remaining <= 0 && !ownKey()) { show('cap'); return; }
+    if (meter.remaining <= 0 && !ownKey()) { if (studentKey()) showError(t('limitHit')); else show('cap'); return; }
     var prompt = document.getElementById('prompt').value.trim();
     if (!prompt) { showError(t('promptHint')); return; }
     setBusy(true);
@@ -1104,12 +1118,13 @@
     files: function () { return files.map(function (f) { return f.name; }); },
     setPrompt: function (v, append) { show('main'); var el = document.getElementById('prompt'); el.value = append && el.value ? el.value.replace(/\s*$/, ' ') + v : v; el.dispatchEvent(new Event('input')); return el.value; },
     prompt: function () { return document.getElementById('prompt').value; },
-    setName: function (v) { show('main'); document.getElementById('sia-name').value = v || ''; return v; },
+    setName: function (v) { show('main'); document.getElementById('sia-name').value = v || ''; loadMeter(); return v; },
     name: function () { return document.getElementById('sia-name').value; },
     generate: function () { show('main'); var f = document.getElementById('formMain'); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable: true })); },
     lastResult: function () { return lastResult; },
     shareUrl: function () { return lastResult && lastResult.waUrl || ''; },
     meter: function () { return { used: meter.used, cap: meter.cap, remaining: meter.remaining, max: meter.max || 200, ownKey: !!ownKey() }; },
+    studentKey: function () { return studentKey(); },
     reloadMeter: loadMeter,
     setOwnKey: function (v) { setOwnKey(v); refreshMeterLabels(); },
     hasOwnKey: function () { return !!ownKey(); },
