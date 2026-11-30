@@ -1,0 +1,18 @@
+/* ==========================================================
+   SI Agents · PLANTILLA de hoja de estilo
+   1) Cambia SOLO los 7 colores de abajo (formato #RRGGBB).
+   2) Cambia el nombre del archivo, por ejemplo: mi-estilo-ana.css
+   3) Arrástralo al recuadro "Hoja de estilo" de la app.
+   Lo que escribas entre barras y asteriscos es un comentario:
+   la app lo ignora.
+   ========================================================== */
+
+:root {
+  --pdf-top:     #FFF5E4;  /* Fondo de la página (arriba) */
+  --pdf-bottom:  #FFD1D1;  /* Fondo de la página (abajo). Se hace un degradado */
+  --pdf-panel:   #FFE3E1;  /* Tarjetas, tablas y recuadros */
+  --pdf-accent:  #A3243C;  /* Títulos, encabezados de tabla y marcos */
+  --pdf-accent2: #9A3650;  /* Subtítulos de sección, líneas y la ola del pie */
+  --pdf-button:  #A8283F;  /* Cifras destacadas, totales y botón */
+  --pdf-text:    #3D2328;  /* Texto normal */
+}
