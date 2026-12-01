@@ -4,6 +4,8 @@
  *   Long replies are split into short chunks; the next chunk is fetched while the current one plays.
  *   Fallback only: speechSynthesis with the best local FEMALE voice (es-MX first: enhanced/premium Paulina, Mónica…, never compact or male).
  * - STT: MediaRecorder (audio/mp4 on iOS, webm/opus elsewhere), ends on silence or on a second tap; backend action 'stt'.
+ * v25-2 (iPhone fix): one AudioContext primed inside a tap for the silence meter; a blind meter never discards the recording;
+ *   onstop / STT watchdogs so the bar can never stay on "listening" forever.
  * agent.js stays byte-identical: its speechSynthesis calls are routed here, its mic button is taken over in capture phase. No keys here. */
 (function () {
   'use strict';
@@ -42,6 +44,16 @@
     try { audio.src = SILENT; var p = audio.play(); if (p && p.catch) p.catch(function () { unlocked = false; }); } catch (e) { unlocked = false; }
   }
   ['pointerdown', 'touchend', 'keydown', 'click'].forEach(function (ev) { document.addEventListener(ev, unlock, true); });
+  // v25-2: ONE AudioContext for the silence meter, created / resumed inside a tap. iOS keeps a context made outside a tap
+  // "suspended", so the meter read pure silence and the recording was thrown away as "no speech".
+  var actx = null;
+  function prime() {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    try { if (!actx || actx.state === 'closed') actx = new AC(); } catch (e) { actx = null; return null; }
+    try { if (actx.state !== 'running' && actx.resume) { var q = actx.resume(); if (q && q.catch) q.catch(function () { }); } } catch (e2) { }
+    return actx;
+  }
+  ['pointerdown', 'touchend', 'click'].forEach(function (ev) { document.addEventListener(ev, function () { if (actx && actx.state !== 'running') prime(); }, true); });
 
   /* ---------------- speech queue */
   var origSpeak = window.speechSynthesis && window.speechSynthesis.speak ? window.speechSynthesis.speak.bind(window.speechSynthesis) : null;
@@ -170,13 +182,17 @@
     return '';
   }
   function canRecord() { return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+  var uiOff = false, uiT = 0;
   function ui(on, msg) {
     var root = document.getElementById('lea-root'); if (!root) return;
+    clearTimeout(uiT);
+    if (uiOff) { root.classList.remove('lea-listening'); var b0 = root.querySelector('.lea-listen'); if (b0) b0.hidden = true; return; }
     var mic = root.querySelector('.lea-mic'), bar = root.querySelector('.lea-listen'), ll = root.querySelector('.lea-ll');
     root.classList.toggle('lea-listening', !!on);
     if (mic) mic.setAttribute('aria-pressed', String(!!on));
     if (bar) bar.hidden = !on && !msg;
     if (ll) ll.textContent = msg || (on ? tr('Te escucho… toca el micrófono cuando termines.', 'Listening… tap the mic when you finish.') : '');
+    if (!on && msg) uiT = setTimeout(function () { if (!rec && bar) bar.hidden = true; }, 5000);   // v25-2: a message never stays up looking like "listening"
   }
   function blobToB64(b) {
     return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).replace(/^data:[^,]*,/, '')); }; r.onerror = rej; r.readAsDataURL(b); });
@@ -187,6 +203,8 @@
     if (rec) { stopRec(false); return Promise.resolve({ error: 'already' }); }
     if (!canRecord()) return Promise.resolve({ error: 'no_recorder' });
     stopAll();
+    uiOff = opts.ui === false;
+    prime();   // inside the tap when called from one
     return new Promise(function (resolve) {
       var r = rec = { chunks: [], resolve: resolve, heard: false, t0: Date.now(), mime: pickMime() };
       navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (stream) {
@@ -200,22 +218,28 @@
         mr.start(250);
         ui(true);
         // silence detection
+        // silence detection. v25-2: if the meter is "blind" (context suspended / track muted: every sample exactly 0) the
+        // recording is NOT thrown away as "no speech": it stops after blindMs and still goes to the cloud transcriber.
+        var BLIND_MS = opts.blindMs || 8000;
         try {
-          var AC = window.AudioContext || window.webkitAudioContext;
-          var ctx = r.ctx = new AC(); var src = ctx.createMediaStreamSource(stream); var an = ctx.createAnalyser(); an.fftSize = 1024; src.connect(an);
+          var ctx = prime(); if (!ctx) throw new Error('no_audiocontext');
+          var src = r.src = ctx.createMediaStreamSource(stream); var an = ctx.createAnalyser(); an.fftSize = 1024; src.connect(an);
           var buf = new Float32Array(an.fftSize), lastLoud = Date.now(), loudMs = 0, prev = Date.now();
           (function tick() {
             if (rec !== r) return;
             an.getFloatTimeDomainData(buf);
-            var sum = 0; for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+            var sum = 0, peak = 0; for (var i = 0; i < buf.length; i++) { sum += buf[i] * buf[i]; var a = buf[i] < 0 ? -buf[i] : buf[i]; if (a > peak) peak = a; }
             var rms = Math.sqrt(sum / buf.length), now = Date.now(), dt = now - prev; prev = now;
-            if (rms > (opts.threshold || 0.018)) { loudMs += dt; lastLoud = now; if (loudMs > 180) r.heard = true; }
+            if (peak > 1e-6) r.live = true;
+            if (!r.live && now - r.t0 > 1500) r.blind = true;
+            if (r.blind && !r.live) { if (now - r.t0 > BLIND_MS) { r.heard = true; return stopRec(false); } r.raf = setTimeout(tick, 120); return; }
+            if (rms > (opts.threshold || 0.012)) { loudMs += dt; lastLoud = now; if (loudMs > 180) r.heard = true; }
             if (r.heard && now - lastLoud > (opts.silenceMs || 1300)) return stopRec(false);
             if (!r.heard && now - r.t0 > (opts.noSpeechMs || 7000)) { r.noSpeech = true; return stopRec(false); }
             if (now - r.t0 > (opts.maxMs || 20000)) return stopRec(false);
             r.raf = setTimeout(tick, 60);
           })();
-        } catch (e) { r.heard = true; r.raf = setTimeout(function () { stopRec(false); }, opts.maxMs || 12000); }
+        } catch (e) { r.heard = true; r.blind = true; r.raf = setTimeout(function () { stopRec(false); }, BLIND_MS); }
       }).catch(function (e) {
         if (rec === r) rec = null;
         ui(false, tr('No tengo permiso para el micrófono. Actívalo en el navegador o escribe tu mensaje.', 'No microphone permission. Allow it in the browser or type your message.'));
@@ -227,15 +251,16 @@
     var r = rec; if (!r) return;
     r.cancel = !!cancel;
     clearTimeout(r.raf);
-    try { if (r.mr && r.mr.state !== 'inactive') r.mr.stop(); else finish(r); } catch (e) { finish(r); }
+    try { if (r.mr && r.mr.state !== 'inactive') { r.mr.stop(); setTimeout(function () { finish(r); }, 2000); } else finish(r); } catch (e) { finish(r); }   // v25-2: onstop may never fire
   }
   function finish(r) {
     if (r.done) return; r.done = true;
     if (rec === r) rec = null;
     try { r.stream && r.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { }
-    try { r.ctx && r.ctx.close(); } catch (e2) { }
+    try { r.src && r.src.disconnect(); } catch (e2) { }   // v25-2: the shared, primed context stays open
     if (r.cancel) { ui(false); return r.resolve({ error: 'cancelled' }); }
-    if (r.noSpeech && !r.heard) { ui(false, tr('No te escuché. Toca el micrófono y habla, o escribe.', 'I did not hear you. Tap the mic and speak, or type.')); return r.resolve({ error: 'no_speech' }); }
+    if (r.noSpeech && !r.heard && r.live) { ui(false, tr('No te escuché. Toca el micrófono y habla, o escribe.', 'I did not hear you. Tap the mic and speak, or type.')); return r.resolve({ error: 'no_speech' }); }
+    if (!r.chunks.length) { ui(false, tr('No te escuché. Toca el micrófono y habla, o escribe.', 'I did not hear you. Tap the mic and speak, or type.')); return r.resolve({ error: 'no_speech' }); }
     var blob = new Blob(r.chunks, { type: r.mime });
     ui(false, tr('Transcribiendo…', 'Transcribing…'));
     transcribe(blob, r.mime).then(function (x) { ui(false); r.resolve(x); }, function (e) {
@@ -246,13 +271,14 @@
   function transcribe(blob, mime) {
     var s = SIA();
     return blobToB64(blob).then(function (b64) {
-      return s.api('stt', { browserId: s.browserId(), audioBase64: b64, mime: mime, lang: L() });
+      return Promise.race([s.api('stt', { browserId: s.browserId(), audioBase64: b64, mime: mime, lang: L() }),
+        new Promise(function (res, rej) { setTimeout(function () { rej(new Error('stt_timeout')); }, 30000); })]);   // v25-2: never "Transcribiendo…" forever
     }).then(function (j) { return { text: String(j.text || '').trim(), duration: j.duration, language: j.language }; });
   }
 
   window.SIAVoice = {
     mode: mode, setMode: setMode, speak: speak, stop: stopAll, listen: listen, stopListening: function () { stopRec(false); },
     cancelListening: function () { stopRec(true); }, listening: function () { return !!rec; }, speaking: function () { return speaking; },
-    transcribe: transcribe, canRecord: canRecord, bestLocalVoice: bestLocalVoice, stats: stats, audio: audio, syncMuteIcon: syncMuteIcon
+    transcribe: transcribe, canRecord: canRecord, prime: prime, bestLocalVoice: bestLocalVoice, stats: stats, audio: audio, syncMuteIcon: syncMuteIcon
   };
 })();

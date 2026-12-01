@@ -1,7 +1,7 @@
 /* SI Agents service worker (live root). Network-first for the app shell only.
    Only handles the root app files; the preview folders and utt-parking pass through untouched.
    Never caches the Apps Script API (script.google.com). */
-var CACHE = 'sia-live-v25-1';
+var CACHE = 'sia-live-v25-2';
 var SHELL = [
   '/si-agents/',
   '/si-agents/index.html',
