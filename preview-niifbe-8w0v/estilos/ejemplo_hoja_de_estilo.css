@@ -1,0 +1,13 @@
+/* SI Agents · Hoja de estilo de ejemplo
+   Estilo por defecto: SI Agents – Verde Selva (Valeria)
+   Cambia SOLO los 7 colores (formato #RRGGBB), guarda el archivo como
+   mi-estilo.css y súbelo en "Hoja de estilo". */
+:root {
+  --pdf-top:     #00112D;  /* Fondo de la página (arriba) */
+  --pdf-bottom:  #1A2613;  /* Fondo de la página (abajo) */
+  --pdf-panel:   #0B334F;  /* Tarjetas, tablas y recuadros */
+  --pdf-accent:  #CB9A47;  /* Títulos y encabezados de tabla */
+  --pdf-accent2: #0CB3C7;  /* Subtítulos de sección y líneas */
+  --pdf-button:  #FECE61;  /* Cifras destacadas, totales y botón */
+  --pdf-text:    #FFFFFF;  /* Texto normal */
+}

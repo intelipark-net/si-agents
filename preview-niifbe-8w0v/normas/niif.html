@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00112D">
+<title>Normas NIIF vigentes 2026 · SI Agents</title>
+<link rel="icon" href="../icons/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&family=Roboto+Flex:opsz,wght@8..144,300..700&display=swap">
+<style>
+:root{
+  --top:#00112D;--bottom:#1A2613;--panel:#0B334F;--accent:#CB9A47;--accent2:#0CB3C7;--button:#FECE61;--text:#FFFFFF;
+  --muted:rgba(255,255,255,.74);--line:rgba(203,154,71,.38);--card:rgba(11,51,79,.72);
+  --pad:clamp(16px,4.5vw,32px);
+  --serif:"Inria Serif",Georgia,"Times New Roman",serif;
+  --sans:"Roboto Flex",Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--top);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;
+  background:linear-gradient(180deg,var(--top) 0%,#05202f 45%,var(--bottom) 100%) fixed;overflow-x:hidden}
+a{color:var(--accent2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad) 10px;
+  background:rgba(0,17,45,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(11,51,79,.7);color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
+.wordmark{margin:0;font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.01em}
+.wordmark .ag{color:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:18px var(--pad) calc(48px + env(safe-area-inset-bottom,0px))}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(28px,8vw,40px);line-height:1.12;margin:6px 0 10px;color:var(--text)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);margin:0 0 14px}
+.divider{display:flex;align-items:center;gap:10px;margin:28px 0 6px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.divider i{width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+section{scroll-margin-top:80px}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(22px,6vw,28px);line-height:1.2;margin:14px 0 10px;color:var(--accent)}
+h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:50%;
+  background:var(--button);color:var(--top);font-family:var(--sans);font-size:17px;vertical-align:3px}
+p{margin:0 0 12px}
+strong{font-weight:700}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
+.toc a{display:inline-flex;min-height:36px;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);
+  color:var(--text);text-decoration:none;font-size:13.5px;background:rgba(11,51,79,.5)}
+.note{padding:12px 14px;border-radius:14px;border-left:4px solid var(--accent2);background:rgba(12,179,199,.1);font-size:14.5px}
+.note.warn{border-left-color:var(--button);background:rgba(254,206,97,.1)}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;
+  font:600 14.5px var(--sans);text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn.primary{background:var(--button);color:var(--top)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+footer{margin-top:32px;text-align:center;color:var(--muted);font-size:13px}
+.hero .kicker{margin:0;color:var(--accent2);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.offl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.marks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
+.marks li{display:flex;align-items:center;gap:6px}
+.mk{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border-radius:7px;font:700 12.5px var(--sans);vertical-align:1px;color:var(--top)}
+.mk-c{background:#7BD389}
+.mk-e{background:var(--button)}
+.mk-u{background:#F28B82}
+.mk-note{color:var(--muted);font-size:.92em}
+.key ol{margin:0;padding:0;list-style:none;counter-reset:k;display:grid;gap:10px}
+.key ol>li{counter-increment:k;position:relative;padding:12px 14px 12px 54px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.key ol>li::before{content:counter(k);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--top);font-weight:700}
+.key ol>li strong:first-child{color:var(--button)}
+.finder{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:4;margin:0 calc(var(--pad) * -1);padding:10px var(--pad);background:rgba(0,17,45,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:8px;padding:0 6px 0 14px;min-height:48px;border-radius:999px;background:#06192a;border:1px solid var(--line)}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:16px var(--sans);outline:none;min-height:46px}
+.search input::placeholder{color:rgba(255,255,255,.55)}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.search .x{appearance:none;border:0;background:rgba(255,255,255,.12);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+.chips-row{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;margin:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips-row::-webkit-scrollbar{display:none}
+.chip{appearance:none;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(11,51,79,.6);color:var(--text);font:600 13.5px var(--sans);cursor:pointer}
+.chip .cnt{font-weight:400;color:var(--muted);font-size:12px}
+.chip.on{background:var(--button);color:var(--top);border-color:var(--button)}
+.chip.on .cnt{color:rgba(0,17,45,.7)}
+.count{margin:10px 0 8px;color:var(--muted);font-size:13.5px}
+.norms{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.norm[hidden]{display:none}
+.code{display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:28px;padding:0 8px;white-space:nowrap;border-radius:999px;background:var(--accent);color:var(--top);font-weight:800;font-size:13px;letter-spacing:.02em}
+.norm{border-radius:14px;background:var(--card);border:1px solid var(--line);scroll-margin-top:190px}
+.norm summary{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;min-height:52px;padding:8px 12px;cursor:pointer;list-style:none}
+.norm summary::-webkit-details-marker{display:none}
+.norm .nm{font-family:var(--serif);font-weight:700;font-size:16px;line-height:1.25}
+.norm summary::after{content:"▸";color:var(--accent2);font-size:15px;transition:transform .15s}
+.norm details[open] summary::after{transform:rotate(90deg)}
+.norm .nb{padding:0 14px 12px}
+.norm .en{margin:0 0 8px;color:var(--muted);font-size:13.5px;font-style:italic}
+.norm .sum{margin:0 0 10px;font-size:15px}
+.norm dl{margin:0 0 8px;display:grid;gap:8px}
+.norm dl div{padding:8px 10px;border-radius:10px;background:rgba(0,17,45,.45)}
+.norm dl div.chg{border-left:3px solid var(--button)}
+.norm dt{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);font-weight:700}
+.norm dd{margin:2px 0 0;font-size:14px}
+.norm .off{display:inline-flex;align-items:center;gap:4px;min-height:40px;font-weight:600;font-size:14.5px}
+.norm.hit{box-shadow:0 0 0 2px var(--accent2)}
+.empty{padding:16px;border-radius:14px;background:var(--card);border:1px dashed var(--line);color:var(--muted);text-align:center}
+.prose{font-size:15.5px}
+.prose ul,.prose ol{padding-left:22px;margin:0 0 12px}
+.prose li{margin:0 0 6px}
+.prose h3.sub,h3.sub{font-family:var(--serif);font-size:19px;color:var(--button);margin:18px 0 8px}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;border-radius:14px;border:1px solid var(--line);background:rgba(6,25,42,.8)}
+.tbl table{border-collapse:collapse;min-width:780px;font-size:13.5px}
+.tbl th,.tbl td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(203,154,71,.22)}
+.tbl th{position:sticky;top:0;background:var(--panel);color:var(--button);font-weight:700}
+.tbl-hint{margin:-4px 0 12px;color:var(--muted);font-size:12.5px}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.task{padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.task-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.task-h .n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--button);color:var(--top);font-weight:800}
+.task-h h3{margin:3px 0 0;font-family:var(--serif);font-size:18.5px;line-height:1.25}
+.task ul,.task ol{padding-left:20px;margin:0 0 8px}
+.task li{margin:0 0 5px}
+.task>ul,.sol>ul{list-style:none;padding-left:0}
+.task>ul>li{margin:0 0 8px}
+.task li strong:first-child{color:var(--button)}
+.sol{margin-top:6px;border-radius:12px;border:1px solid var(--line);background:rgba(0,17,45,.5)}
+.sol summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:700;color:var(--accent2);list-style:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸";margin-right:8px;transition:transform .15s}
+.sol[open] summary::before{transform:rotate(90deg)}
+.sol>ul{padding:0 14px 6px 14px}
+details.srcs-box summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--accent2)}
+ul.srcs{margin:0 0 8px;padding-left:20px;font-size:14px}
+ul.srcs li{margin:0 0 6px;overflow-wrap:anywhere}
+.disc{font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Volver a SI Agents"><span aria-hidden="true">‹</span> Volver</a>
+  <p class="wordmark"><span>SI</span> <span class="ag">Agents</span></p>
+</header>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <p class="kicker">Contaduría · al 30 de noviembre de 2026</p>
+    <h1 id="t">Normas <em>NIIF</em> vigentes y lo que cambia</h1>
+    <p class="lede">Las 62 NIIF, NIC e interpretaciones vigentes con un resumen de una línea, las novedades de 2025 a 2029 y cómo se aplican en México. Los resúmenes son propios: el texto oficial completo es de pago y se consulta en las páginas oficiales.</p>
+    <div class="offl">
+      <a class="btn primary" href="https://www.ifrs.org/issued-standards/list-of-standards/" target="_blank" rel="noopener">NIIF oficiales · ifrs.org ↗</a>
+      <a class="btn ghost" href="https://www.cinif.org.mx/" target="_blank" rel="noopener">NIF México · cinif.org.mx ↗</a>
+    </div>
+    <ul class="marks" aria-label="Clave de marcas">
+      <li><span class="mk mk-c">C</span> confirmado con fuente enlazada</li>
+      <li><span class="mk mk-e">E</span> estimado o de fuente secundaria</li>
+      <li><span class="mk mk-u">U</span> desconocido o sin confirmar</li>
+    </ul>
+    <nav aria-label="Secciones"><ul class="toc">
+      <li><a href="#clave">Puntos clave</a></li>
+      <li><a href="#normas">Buscar normas</a></li>
+      <li><a href="#novedades">Novedades 2025–2029</a></li>
+      <li><a href="#pymes">PYMES</a></li>
+      <li><a href="#mexico">México</a></li>
+      <li><a href="#ia">Agentes de IA</a></li>
+      <li><a href="#tareas">8 tareas</a></li>
+      <li><a href="#fuentes">Fuentes</a></li>
+    </ul></nav>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="clave" class="key prose" aria-labelledby="h-clave">
+    <h2 id="h-clave">Puntos clave</h2>
+    <ol>
+<li><strong>Desde mayo de 2026 hay 20 NIIF, no 19.</strong> El IASB emitió la <strong>NIIF 20 <em>Activos regulatorios y pasivos regulatorios</em></strong> el 27 de mayo de 2026. Aplica a partir del 1 de enero de 2029 y sustituye a la NIIF 14. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.ifrs.org/news-and-events/news/2026/05/iasb-issues-ifrs-20/" target="_blank" rel="noopener">IFRS</a>)</li>
+<li><strong>El cambio grande es la NIIF 18 (1 de enero de 2027).</strong> Sustituye a la NIC 1. Exige dos subtotales nuevos en el estado de resultados (<em>resultado de operación</em> y <em>resultado antes de financiamiento e impuestos a la utilidad</em>) y revelar las medidas de desempeño definidas por la gerencia (MPM). <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/" target="_blank" rel="noopener">IFRS 18</a>)</li>
+<li><strong>México sigue el mismo camino con un año de desfase.</strong> El CINIF promulgó en diciembre de 2025 la nueva <strong>NIF B-1 <em>Bases para la preparación de los estados financieros</em></strong> y la <strong>NIF B-3 <em>Estado de resultado integral</em></strong>, ambas alineadas a la NIIF 18. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.cinif.org/mailing/2025-alerta-17.html" target="_blank" rel="noopener">Alerta CINIF 17</a>) Su vigencia sería el 1 de enero de 2028, con aplicación anticipada en 2027. <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span> (dato tomado de un artículo de Veritas/IMCP; no vi la carta de vigencia final)</li>
+<li><strong>Las emisoras mexicanas listadas reportan con NIIF</strong> (art. 78 de la Circular Única de Emisoras). Desde 2026 además <strong>deben publicar un informe de sostenibilidad con NIIF S1/S2 (ISSB)</strong> sobre el ejercicio 2025, con aseguramiento escalonado (ninguno para 2025, limitado para 2026 y razonable después). <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.cnbv.gob.mx/Normatividad/Disposiciones%20de%20car%C3%A1cter%20general%20aplicables%20a%20las%20emisoras%20de%20valores%20y%20a%20otros%20participantes%20del%20mercado%20de%20valores.pdf" target="_blank" rel="noopener">CNBV, Disposiciones de emisoras</a>)</li>
+<li><strong>NIIF para las PYMES, tercera edición:</strong> se emitió el 27 de febrero de 2025 y aplica a partir del 1 de enero de 2027. El 30 de noviembre de 2026 se le añadió una excepción de consolidación. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.ifrs.org/news-and-events/news/2025/02/iasb-issues-major-update-smes-accounting-standard/" target="_blank" rel="noopener">IFRS</a>, <a href="https://www.ifrs.org/news-and-events/news/2026/11/iasb-extends-consolidation-exception-for-eligible-smes/" target="_blank" rel="noopener">IFRS nov-2026</a>)</li>
+<li><strong>Bancos y otras entidades financieras no usan NIIF directamente.</strong> Usan los <strong>criterios contables de la CNBV</strong>, que desde el 1 de enero de 2022 están alineados con la NIIF 9 a través de las NIF C-16, C-19 y C-20. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.banxico.org.mx/publicaciones-y-prensa/reportes-sobre-el-sistema-financiero/recuadros/%7BB3C4C370-E2DF-DC13-2E0B-8C8F73429211%7D.pdf" target="_blank" rel="noopener">Banxico</a>)</li>
+</ol>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="normas" aria-labelledby="h-normas">
+    <h2 id="h-normas">Las 62 normas vigentes</h2>
+    <p class="lede">Busca por código, nombre o tema (por ejemplo “arrendamiento”, “NIC 40” o “IFRS 15”) y filtra por tipo. Toca una norma para ver su resumen, su vigencia, sus cambios 2025–2027 y el enlace a su página oficial.</p>
+    <div class="finder">
+      <label class="search"><span aria-hidden="true">🔎</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Buscar: arrendamiento, NIIF 18, deterioro…" aria-label="Buscar normas">
+        <button type="button" class="x" id="qx" aria-label="Borrar búsqueda" hidden>×</button>
+      </label>
+      <div class="chips-row" role="group" aria-label="Filtrar por tipo"><button type="button" class="chip on" data-g="all" aria-pressed="true">Todas <span class="cnt">62</span></button>
+<button type="button" class="chip" data-g="NIIF" aria-pressed="false">NIIF <span class="cnt">19</span></button>
+<button type="button" class="chip" data-g="NIC" aria-pressed="false">NIC <span class="cnt">25</span></button>
+<button type="button" class="chip" data-g="CINIIF" aria-pressed="false">CINIIF <span class="cnt">10</span></button>
+<button type="button" class="chip" data-g="SIC" aria-pressed="false">SIC <span class="cnt">5</span></button>
+<button type="button" class="chip" data-g="S" aria-pressed="false">Sostenibilidad <span class="cnt">2</span></button>
+<button type="button" class="chip" data-g="PYMES" aria-pressed="false">PYMES <span class="cnt">1</span></button>
+<button type="button" class="chip" data-g="chg" aria-pressed="false">Con cambios 2025–2027 <span class="cnt">27</span></button></div>
+    </div>
+    <p class="count" id="count" role="status" aria-live="polite">Mostrando 62 de 62 normas</p>
+    <ul class="norms" id="norms" aria-busy="true"></ul>
+    <p class="empty" id="loadErr" hidden>No se pudo cargar la lista de normas. Revisa tu conexión y vuelve a abrir la página.</p>
+    <p class="empty" id="empty" hidden>No hay normas con esa búsqueda. Prueba con otra palabra o elige “Todas”.</p>
+    <h3 class="sub">Interpretaciones (CINIIF y SIC), en breve</h3>
+    <div class="prose"><p>Verificadas en ifrs.org (HTTP 200): <strong>CINIIF 1</strong> (cambios en pasivos por desmantelamiento), <strong>10</strong> (información intermedia y deterioro), <strong>12</strong> (acuerdos de concesión de servicios), <strong>16</strong> (coberturas de inversión neta en el extranjero), <strong>17</strong> (distribución de activos distintos al efectivo), <strong>19</strong> (cancelación de pasivos con instrumentos de patrimonio), <strong>20</strong> (costos de desmonte en minería a cielo abierto), <strong>21</strong> (gravámenes), <strong>22</strong> (anticipos en moneda extranjera), <strong>23</strong> (incertidumbre sobre tratamientos del impuesto a las ganancias); <strong>SIC 7, 10, 25, 29 y 32</strong>. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span>
+Las CINIIF 2, 5, 6, 7 y 14 también siguen en la lista oficial según mi conocimiento, pero no pude confirmarlas por URL. <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span>
+Nota: el proyecto de mejoras a la NIC 37 propone <strong>sustituir la CINIIF 21 (Gravámenes)</strong>. Todavía no se aprueba. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.ifrs.org/content/dam/ifrs/meetings/2026/october/dpoc/dp2-iasb-technical-activities-update.pdf" target="_blank" rel="noopener">IFRS, documento de octubre de 2026</a>)</p></div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="novedades" class="prose" aria-labelledby="h-nov">
+    <h2 id="h-nov">Novedades y fechas de vigencia, 2025–2029</h2>
+    <p class="tbl-hint">Desliza la tabla hacia los lados para ver todas las columnas.</p>
+    <div class="tbl"><table>
+<thead>
+<tr>
+<th>Vigencia</th>
+<th>Pronunciamiento (emisión)</th>
+<th>Qué cambia</th>
+<th>Marca y fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 ene 2025</strong></td>
+<td>NIC 21: <em>Falta de intercambiabilidad</em> (ago 2023)</td>
+<td>Cómo evaluar si una moneda es intercambiable y cómo estimar el tipo de cambio spot cuando no lo es.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-ifrs-standards-and-interpretations-in-issue-30-september-09-2026.pdf" target="_blank" rel="noopener">EY Update sep-2026</a>; <a href="https://www.ifrs.org/content/dam/ifrs/meetings/2025/november/gpf/ap1a-iasb-update.pdf" target="_blank" rel="noopener">IFRS GPF nov-2025</a></td>
+</tr>
+<tr>
+<td><strong>1 ene 2026</strong></td>
+<td>NIIF 9 y NIIF 7: <em>Clasificación y medición de instrumentos financieros</em> (30 may 2024)</td>
+<td>Baja de pasivos pagados por sistemas de pago electrónico (con opción de política), flujos de activos con cláusulas ESG o contingentes y nuevas revelaciones.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ifrs.org/news-and-events/news/2024/05/iasb-issues-amendments-cmfi-ifrs7-ifrs9/" target="_blank" rel="noopener">IFRS</a></td>
+</tr>
+<tr>
+<td><strong>1 ene 2026</strong></td>
+<td>NIIF 9 y NIIF 7: <em>Contratos que hacen referencia a electricidad dependiente de la naturaleza</em> (dic 2024)</td>
+<td>"Uso propio" y coberturas en contratos de energía renovable (PPA), más revelaciones.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ifrs.org/content/dam/ifrs/meetings/2025/november/gpf/ap1a-iasb-update.pdf" target="_blank" rel="noopener">IFRS GPF</a>; <a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-ifrs-standards-and-interpretations-in-issue-30-september-09-2026.pdf" target="_blank" rel="noopener">EY</a></td>
+</tr>
+<tr>
+<td><strong>1 ene 2026</strong></td>
+<td><em>Mejoras anuales, Volumen 11</em> (jul 2024)</td>
+<td>Aclaraciones a NIIF 1 (coberturas en adopción inicial), NIIF 7 y su guía, y NIIF 9 (baja de pasivos por arrendamiento) <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span>. Según mi conocimiento también toca NIIF 10 y NIC 7 <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span>.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ifrs.org/content/dam/ifrs/meetings/2025/november/gpf/ap1a-iasb-update.pdf" target="_blank" rel="noopener">IFRS GPF</a></td>
+</tr>
+<tr>
+<td><strong>1 ene 2027</strong></td>
+<td><strong>NIIF 18</strong> <em>Presentación e información a revelar en los estados financieros</em> (abr 2024)</td>
+<td>Sustituye a la NIC 1. Categorías de operación, inversión y financiamiento en el estado de resultados; subtotales nuevos; MPM; agregación y desagregación.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ifrs.org/projects/completed-projects/2024/primary-financial-statements/" target="_blank" rel="noopener">IFRS</a></td>
+</tr>
+<tr>
+<td><strong>1 ene 2027</strong></td>
+<td><strong>NIIF 19</strong> <em>Subsidiarias sin obligación pública de rendir cuentas</em> (may 2024) y modificaciones de "puesta al día" (21 ago 2025)</td>
+<td>Revelaciones reducidas y voluntarias. Las modificaciones de 2025 cubren la NIIF 18, la NIC 21, la NIIF 9/7 y el Pilar Dos.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-19-subsidiaries-without-public-accountability-disclosures/" target="_blank" rel="noopener">IFRS 19</a>; <a href="https://www.ifrs.org/news-and-events/news/2025/08/iasb-issues-amendments-ifrs-19-to-complete-catch-up-work/" target="_blank" rel="noopener">IFRS ago-2025</a></td>
+</tr>
+<tr>
+<td><strong>1 ene 2027</strong></td>
+<td>NIC 21: <em>Conversión a una moneda de presentación hiperinflacionaria</em> (13 nov 2025)</td>
+<td>Todo se convierte al tipo de cambio de cierre cuando la moneda funcional no es hiperinflacionaria y la de presentación sí.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ifrs.org/news-and-events/news/2025/11/iasb-issues-amendments-ias-21/" target="_blank" rel="noopener">IFRS</a></td>
+</tr>
+<tr>
+<td><strong>1 ene 2027</strong></td>
+<td>NIIF S2: <em>Modificaciones a las revelaciones de emisiones de GEI</em> (11 dic 2025, ISSB)</td>
+<td>Alivios en Alcance 3 categoría 15 (emisiones financiadas), clasificación de industrias y factores de potencial de calentamiento (GWP). Se permite aplicación anticipada.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ifrs.org/news-and-events/news/2025/12/issb-issues-targeted-amendments-ifrs-s2/" target="_blank" rel="noopener">IFRS</a></td>
+</tr>
+<tr>
+<td><strong>1 ene 2027</strong></td>
+<td>NIIF para las PYMES, 3.ª edición (27 feb 2025) y <em>Excepción de consolidación</em> (30 nov 2026)</td>
+<td>Ver la sección 3.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ifrs.org/news-and-events/news/2025/02/iasb-issues-major-update-smes-accounting-standard/" target="_blank" rel="noopener">IFRS</a></td>
+</tr>
+<tr>
+<td><strong>Junto con la NIIF 18</strong></td>
+<td>NIC 28: <em>Opción de valor razonable en asociadas y negocios conjuntos</em> (26 jun 2026)</td>
+<td>Aclara qué es una "entidad similar" (p. ej., capital de riesgo) y cómo se relaciona con la clasificación de la NIIF 18.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ifrs.org/news-and-events/news/2026/06/iasb-issues-amendments-clarifying-fair-value-option-ias-28/" target="_blank" rel="noopener">IFRS</a></td>
+</tr>
+<tr>
+<td><strong>Sin fecha</strong></td>
+<td>Ejemplos ilustrativos: <em>Revelaciones sobre incertidumbres</em> (NIIF 7, NIIF 18, NIC 1, NIC 8, NIC 36, NIC 37; nov 2025)</td>
+<td>Ejemplos sobre clima y otras incertidumbres. No agregan requisitos, pero hay que darles tiempo razonable.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-ifrs-standards-and-interpretations-in-issue-30-september-09-2026.pdf" target="_blank" rel="noopener">EY</a></td>
+</tr>
+<tr>
+<td><strong>Desde jun 2025 (no es norma)</strong></td>
+<td>Declaración de Práctica 1: <em>Comentarios de la gerencia</em> (revisada)</td>
+<td>Guía para el informe de gestión. Se puede aplicar después del 23 de junio de 2025.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-ifrs-standards-and-interpretations-in-issue-30-september-09-2026.pdf" target="_blank" rel="noopener">EY</a></td>
+</tr>
+<tr>
+<td><strong>1 ene 2029</strong></td>
+<td><strong>NIIF 20</strong> <em>Activos regulatorios y pasivos regulatorios</em> (27 may 2026)</td>
+<td>Empresas con tarifas reguladas (electricidad, agua, gas). Complementa la NIIF 15 y sustituye a la NIIF 14.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ifrs.org/news-and-events/news/2026/05/iasb-issues-ifrs-20/" target="_blank" rel="noopener">IFRS</a></td>
+</tr>
+<tr>
+<td><strong>Diferida indefinidamente</strong></td>
+<td>NIIF 10 y NIC 28: venta o aportación de activos entre inversionista y asociada</td>
+<td>Pospuesta desde 2015.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-ifrs-standards-and-interpretations-in-issue-30-september-09-2026.pdf" target="_blank" rel="noopener">EY</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sostenibilidad (ISSB):</strong> la NIIF S1 (requerimientos generales) y la NIIF S2 (clima) se emitieron el 26 de junio de 2023 y aplican desde el 1 de enero de 2024. Que sean obligatorias depende de cada jurisdicción. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/" target="_blank" rel="noopener">IFRS S1</a>, <a href="https://www.ifrs.org/supporting-implementation/supporting-materials-for-ifrs-sustainability-disclosure-standards/ifrs-s2/" target="_blank" rel="noopener">IFRS S2</a>)</p>
+<p><strong>Lo que viene (todavía no emitido):</strong> las mejoras a la NIC 37 (Provisiones) se esperan como modificaciones finales en el primer semestre de 2027 (<a href="https://www.ifrs.org/news-and-events/updates/iasb/2026/iasb-update-november-2026/" target="_blank" rel="noopener">IFRS, Update nov-2026</a>). Según el plan de trabajo al 30 de septiembre de 2026, también vienen el método de participación (modificaciones finales en el primer semestre de 2027), los instrumentos con características de patrimonio (2027), el estado de flujos de efectivo (borrador en 2027) y la contabilidad de mitigación de riesgos. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> como <em>fechas esperadas</em>, no como hechos (<a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-ifrs-standards-and-interpretations-in-issue-30-september-09-2026.pdf" target="_blank" rel="noopener">EY, sección 3</a>).</p>
+<p><strong>El detalle de la NIIF 18, porque es el tema del momento:</strong>
+- <strong>Categorías del estado de resultados:</strong> operación, inversión, financiamiento, impuestos a la utilidad y operaciones discontinuadas. <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span> (las cinco categorías salen del texto de la NIIF 18. La página de ifrs.org confirma los dos subtotales nuevos.)
+- <strong>Subtotales obligatorios:</strong> <em>resultado de operación</em> y <em>resultado antes de financiamiento e impuestos a la utilidad</em>. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/" target="_blank" rel="noopener">IFRS 18</a>)
+- <strong>MPM:</strong> subtotales que no definen las NIIF pero que la empresa usa en comunicaciones públicas. Se revelan en una sola nota con una conciliación. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> para la definición (misma fuente). La conciliación es <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span> (texto de la NIIF 18).
+- <strong>Interpretaciones en curso:</strong> el Comité de Interpretaciones tiene en análisis más de 8 temas de la NIIF 18 (etiquetas de subtotales, gastos operativos, MPM y otros), con retroalimentación entre noviembre de 2026 y el primer semestre de 2027. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-ifrs-standards-and-interpretations-in-issue-30-september-09-2026.pdf" target="_blank" rel="noopener">EY, sección 3</a>)</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="pymes" class="prose" aria-labelledby="h-pymes">
+    <h2 id="h-pymes">NIIF para las PYMES</h2>
+    <ul>
+<li><strong>Qué es:</strong> una norma simplificada para entidades <strong>sin obligación pública de rendir cuentas</strong> que publican estados financieros con propósito general. Está <strong>requerida o permitida en 85 jurisdicciones</strong>. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.ifrs.org/news-and-events/news/2025/02/iasb-issues-major-update-smes-accounting-standard/" target="_blank" rel="noopener">IFRS, 27 feb 2025</a>)</li>
+<li><strong>Tercera edición:</strong> se emitió el <strong>27 de febrero de 2025</strong> y aplica a <strong>ejercicios que inicien a partir del 1 de enero de 2027</strong>, con aplicación anticipada permitida. Hasta esa fecha se puede seguir usando la edición de 2015. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.ifrs.org/issued-standards/ifrs-for-smes/" target="_blank" rel="noopener">IFRS, página PYMES</a>)</li>
+<li><strong>Cambios principales:</strong> Sección 2 de conceptos revisada; un solo criterio de control en la Sección 9; nueva Sección 11 de instrumentos financieros, con revelaciones de crédito y liquidez; <strong>nueva Sección 12 de valor razonable</strong>; Sección 19 de combinaciones con el método de adquisición; <strong>Sección 23 de ingresos con un modelo integral</strong> basado en la NIIF 15. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.ifrs.org/news-and-events/news/2025/03/march-2025-ifrs-for-smes-accounting-standard-update/" target="_blank" rel="noopener">IFRS, mar-2025</a>)</li>
+<li><strong>Modificación de noviembre de 2026:</strong> <em>Excepción de consolidación</em>. Una PYME subsidiaria cuya controladora última o intermedia es una entidad de inversión que reporta con NIIF completas puede no consolidar, siempre que lo revele. Aplica desde el 1 de enero de 2027. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.ifrs.org/news-and-events/news/2026/11/iasb-extends-consolidation-exception-for-eligible-smes/" target="_blank" rel="noopener">IFRS, 30 nov 2026</a>)</li>
+<li><strong>En México:</strong> la NIIF para las PYMES <strong>no es el marco habitual</strong>. Las entidades no listadas usan normalmente las <strong>NIF del CINIF</strong>. No encontré ninguna regla mexicana que exija o prohíba la NIIF para las PYMES a una empresa privada. <span class="mk mk-u" title="Desconocido o sin confirmar">U</span> (falta revisarlo con el CINIF o el IMCP)</li>
+</ul>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="mexico" class="prose" aria-labelledby="h-mx">
+    <h2 id="h-mx">Cómo se aplica en México</h2>
+    <h3 class="sub">4.1 Quién usa qué</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Tipo de entidad</th>
+<th>Marco contable</th>
+<th>Marca y fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Emisoras listadas no financieras (BMV o BIVA)</strong></td>
+<td><strong>NIIF del IASB</strong>, dictaminadas por un auditor externo (art. 78 de la Circular Única de Emisoras, CUE).</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.cnbv.gob.mx/Normatividad/Disposiciones%20de%20car%C3%A1cter%20general%20aplicables%20a%20las%20emisoras%20de%20valores%20y%20a%20otros%20participantes%20del%20mercado%20de%20valores.pdf" target="_blank" rel="noopener">CNBV, CUE art. 78</a></td>
+</tr>
+<tr>
+<td><strong>Emisoras que son entidades financieras</strong>, o que operan sobre todo a través de subsidiarias financieras</td>
+<td><strong>Normas contables de las autoridades mexicanas</strong> (criterios de la CNBV o de la CNSF), no las NIIF (art. 78, tercer párrafo).</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> misma fuente</td>
+</tr>
+<tr>
+<td><strong>Estados y municipios emisores</strong></td>
+<td>Normas del <strong>CONAC</strong> (Ley General de Contabilidad Gubernamental), con un documento de diferencias frente a las NIIF (art. 78 Bis).</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> misma fuente</td>
+</tr>
+<tr>
+<td><strong>Asociadas, garantes, contrapartes de estructurados, terceros en fideicomisos (CKD, FIBRA, CERPI, FIBRA E)</strong></td>
+<td><strong>NIIF o NIF del CINIF</strong>, a elección (art. 78 Bis 1).</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> misma fuente</td>
+</tr>
+<tr>
+<td><strong>Emisoras, fideicomitentes o garantes extranjeros</strong></td>
+<td><strong>NIIF</strong>, o <strong>US GAAP</strong> con documento de diferencias frente a las NIIF, o <strong>normas del país de origen</strong> con diferencias y conciliación (art. 79).</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> misma fuente</td>
+</tr>
+<tr>
+<td><strong>Bancos (instituciones de crédito)</strong></td>
+<td><strong>Criterios de contabilidad de la CNBV</strong> (Anexo 33 de la Circular Única de Bancos). Desde el 1 de enero de 2022 incorporan las NIF C-16, C-19, C-20 y otras alineadas con la NIIF 9. La CNBV las pospuso un año por COVID-19.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.banxico.org.mx/publicaciones-y-prensa/reportes-sobre-el-sistema-financiero/recuadros/%7BB3C4C370-E2DF-DC13-2E0B-8C8F73429211%7D.pdf" target="_blank" rel="noopener">Banxico, REF jun-2022</a>; Anexo 33: <a href="https://www.abm.org.mx/legislacion-y-regulacion/juridico/anexoscub/CUB_Anexo33.pdf" target="_blank" rel="noopener">copia ABM</a> (<span class="mk mk-e" title="Estimado o de fuente secundaria">E</span>: copia gremial, no DOF)</td>
+</tr>
+<tr>
+<td><strong>Casas de bolsa, Sofomes reguladas, almacenes y casas de cambio</strong></td>
+<td>Criterios de la CNBV, también alineados con la NIIF 9 desde enero de 2022.</td>
+<td><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <a href="https://www.banxico.org.mx/publicaciones-y-prensa/reportes-sobre-el-sistema-financiero/recuadros/%7BB3C4C370-E2DF-DC13-2E0B-8C8F73429211%7D.pdf" target="_blank" rel="noopener">Banxico</a></td>
+</tr>
+<tr>
+<td><strong>Empresas privadas no reguladas (la mayoría de las PYMES y despachos)</strong></td>
+<td><strong>NIF del CINIF</strong>, en la práctica. Las subsidiarias de grupos extranjeros suelen reportar además con NIIF o US GAAP para su matriz.</td>
+<td><span class="mk mk-e" title="Estimado o de fuente secundaria">E</span> (práctica profesional; las NIF son el marco de referencia del CINIF y del dictamen fiscal, ver 4.4)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="sub">4.2 Sostenibilidad para emisoras (CNBV)</h3>
+<ul>
+<li><strong>Art. 82 Bis de la CUE:</strong> las emisoras deben elaborar un informe de sostenibilidad conforme a las <strong>NIIF S1 y S2 del ISSB</strong> y a las normas que el ISSB emita en el futuro. Las entidades financieras siguen sus propias disposiciones. Las extranjeras pueden usar las normas de su país explicando la equivalencia. Los estados y municipios quedan excluidos. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.cnbv.gob.mx/Normatividad/Disposiciones%20de%20car%C3%A1cter%20general%20aplicables%20a%20las%20emisoras%20de%20valores%20y%20a%20otros%20participantes%20del%20mercado%20de%20valores.pdf" target="_blank" rel="noopener">CNBV CUE</a>, reforma publicada en el DOF el 28 de enero de 2025)</li>
+<li><strong>Calendario (transitorios):</strong> el primer informe se presenta <strong>en 2026 con datos de 2025</strong>, sin aseguramiento obligatorio. Los datos de <strong>2026</strong> (presentados en 2027) requieren <strong>aseguramiento limitado</strong>. Después se exige <strong>aseguramiento razonable</strong>. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (misma fuente)</li>
+<li><strong>CINIF:</strong> emite las <strong>Normas de Información de Sostenibilidad (NIS)</strong>. El libro NIS 2026 aplica a ejercicios que inicien a partir del 1 de enero de 2026. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.cinif.org.mx/normatividad_NIS2026.php" target="_blank" rel="noopener">CINIF NIS 2026</a>) Las NIS A-1 y B-1 entraron en vigor el 1 de enero de 2025 para entidades que reportan con NIF. <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span> (fuentes secundarias: <a href="https://www.pwc.com/mx/es/soluciones/esg/promulgacion-nis-2024-para-empresas-en-mexico.html" target="_blank" rel="noopener">PwC México</a>, <a href="https://www.gonzalezchevez.com/en/normas-de-informacion-de-sostenibilidad-nis-en-mexico-guia-para-empresas-que-reportan-bajo-nif/" target="_blank" rel="noopener">González Chevez</a>)</li>
+</ul>
+<h3 class="sub">4.3 NIF del CINIF: novedades 2025, 2026 y lo que viene</h3>
+<ul>
+<li><strong>CINIF:</strong> organismo independiente que emite las NIF y las NIS. Su nombre actual es <em>Consejo Mexicano de Normas de Información Financiera </em><em>y de Sostenibilidad</em><strong>. En su estructura participan, entre otros, la CNBV, Banxico, la BMV, BIVA y el IMCP. </strong>C** (<a href="https://www.cinif.org.mx/" target="_blank" rel="noopener">CINIF</a>, <a href="https://www.cinif.org.mx/nosotros_estructura.php" target="_blank" rel="noopener">estructura</a>)</li>
+<li><strong>Mejoras a las NIF 2025:</strong> vigentes desde el 1 de enero de 2025, con algunas excepciones. <strong>NIF A-2 <em>Incertidumbres sobre negocio en marcha</em>:</strong> vigente desde el 1 de enero de 2026, con aplicación anticipada permitida. Ambas se aprobaron el 6 de diciembre de 2024. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.cinif.org.mx/uploads/NIF_2025CartaPROMULGACION.pdf" target="_blank" rel="noopener">carta de promulgación CINIF</a>) Uno de los cambios de 2025 elimina el "método de depreciación especial" de la NIF C-6. <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span> (resumen secundario de <a href="https://www.pwc.com/mx/es/actualizaciones-regulatorias-y-contables/nuevas-normas-edos-financieros-al-31-12-2025.html" target="_blank" rel="noopener">PwC MX</a>)</li>
+<li><strong>Mejoras a las NIF 2026:</strong><ul>
+<li><em>Con cambios contables:</em> <strong>NIF B-11</strong>, que pide revelar de forma prospectiva los flujos de las operaciones discontinuadas, y <strong>NIF C-10</strong>, sobre contratos de uso propio e instrumentos de cobertura que califican.</li>
+<li><em>Sin cambios contables:</em> NIF A-1, B-4, B-6, C-10, C-20 y D-4, normas de revelación y glosario.</li>
+<li>Vigencia: <strong>1 de enero de 2026</strong>, con aplicación anticipada en 2025.</li>
+<li><span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.cinif.org.mx/assets/mejoras_nif/MejorasNIF2026.pdf" target="_blank" rel="noopener">Mejoras a las NIF 2026, CINIF</a>, p. 3 y 10)</li>
+</ul>
+</li>
+<li><strong>Nuevas NIF B-1 y B-3 (promulgadas el 19 de diciembre de 2025):</strong> la <strong>NIF B-1 <em>Bases para la preparación de los estados financieros</em></strong> sustituye a la antigua B-1 <em>Cambios contables y correcciones de errores</em>, en paralelo con la NIC 8 y la NIIF 18. La <strong>NIF B-3 <em>Estado de resultado integral</em></strong> trae una estructura nueva alineada con la NIIF 18. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> para la promulgación (<a href="https://www.cinif.org/mailing/2025-alerta-17.html" target="_blank" rel="noopener">Alerta CINIF 17</a>). La vigencia sería el 1 de enero de 2028, con aplicación anticipada en 2027. <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span> (<a href="https://www.veritas.org.mx/Economia-y-finanzas/Contabilidad/NIF-B-1-y-B-3-del-CINIF-y-su-convergencia-con-la-normativa-del-IASB" target="_blank" rel="noopener">Veritas/IMCP, mar-2026</a>, que cita los proyectos para auscultación. Hay que confirmarlo en el libro NIF 2026.)</li>
+<li><strong>Diferencias NIF frente a NIIF:</strong> el CINIF publica un "Análisis de diferencias NIF vs. IFRS", pero es de acceso para suscriptores. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (aparece en el menú de <a href="https://www.cinif.org.mx/" target="_blank" rel="noopener">cinif.org.mx</a>). Su contenido no lo revisé. <span class="mk mk-u" title="Desconocido o sin confirmar">U</span></li>
+<li><strong>Acceso a las normas:</strong> el libro electrónico NIF 2026 cuesta $500 MXN y el NIS 2026, $300 MXN. Ambos son de acceso personal y no se pueden imprimir ni copiar. <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> (<a href="https://www.cinif.org.mx/normatividad_NIF2026.php" target="_blank" rel="noopener">CINIF NIF 2026</a>, <a href="https://www.cinif.org.mx/normatividad_NIS2026.php" target="_blank" rel="noopener">NIS 2026</a>) Esto importa si se piensa en agentes de IA: el texto oficial de las NIF no es abierto.</li>
+</ul>
+<h3 class="sub">4.4 SAT e impuestos</h3>
+<ul>
+<li><strong>Dictamen fiscal:</strong> el art. 58 del Reglamento del CFF pide que los estados financieros dictaminados se preparen conforme a las NIF. <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span> (lo citan fuentes profesionales como <a href="https://amcpdf.org.mx/la-informacion-financiera-con-base-en-nif-y-su-relacion-con-el-codigo-fiscal-de-la-federacion/" target="_blank" rel="noopener">AMCP</a>; no lo verifiqué en el texto del RCFF publicado en el DOF)</li>
+<li><strong>Base gravable:</strong> el ISR se determina con la Ley del ISR, no con las NIF ni con las NIIF. Las diferencias generan impuestos diferidos (NIF D-4 o NIC 12). <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span> (principio general; no hay una fuente específica enlazada)</li>
+<li>Qué haría el SAT con una entidad que reporte solo con NIIF en el dictamen: <span class="mk mk-u" title="Desconocido o sin confirmar">U</span></li>
+</ul>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="ia" class="prose" aria-labelledby="h-ia">
+    <h2 id="h-ia">Dónde pueden ayudar los agentes de IA</h2>
+    <p class="note">Esta sección es interpretación, no un hecho normativo.</p>
+    <ol>
+<li><strong>Transición a la NIIF 18 (2027) y a las NIF B-1/B-3 (2028):</strong> mapear el catálogo de cuentas a las categorías de operación, inversión y financiamiento; proponer los subtotales; detectar las MPM que ya aparecen en reportes a inversionistas o en presentaciones, y redactar la nota de conciliación para que la revise un humano.</li>
+<li><strong>Listas de verificación de revelaciones:</strong> comparar notas contra checklists públicos (p. ej., los de las firmas grandes) y señalar huecos. El ejemplo de EY ya incluye periodos al 31 de diciembre de 2026 (<a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-ifrs-standards-and-interpretations-in-issue-30-september-09-2026.pdf" target="_blank" rel="noopener">EY</a>).</li>
+<li><strong>Conciliación NIF ↔ NIIF:</strong> para subsidiarias de grupos extranjeros, partidas recurrentes de diferencia como arrendamientos, instrumentos financieros e impuestos diferidos.</li>
+<li><strong>Sostenibilidad (NIIF S1/S2, NIS):</strong> juntar datos de energía y emisiones, calcular Alcance 1 y 2 y preparar el paquete para el aseguramiento limitado de 2026 que piden las emisoras.</li>
+<li><strong>Monitoreo normativo:</strong> vigilar las noticias del IASB e ISSB, el CINIF, la CNBV y el DOF, y avisar cuando cambie algo, como la NIIF 20 o las modificaciones a la NIC 28 de este año.</li>
+<li><strong>Para arquitectura:</strong> contratos de obra con la NIIF 15 o NIF D-1 (avance de obra a lo largo del tiempo), arrendamientos de inmuebles con la NIIF 16 o NIF D-5, y propiedades de inversión con la NIC 40.</li>
+</ol>
+<p><strong>Límites:</strong> el texto completo de las NIIF y de las NIF es de pago o restringido (IFRS Digital, libro electrónico CINIF), así que un agente debe citar párrafos con licencia. El juicio profesional y la firma del CPC no se delegan.</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="tareas" aria-labelledby="h-tareas">
+    <h2 id="h-tareas">8 tareas para practicar</h2>
+    <p class="note warn"><strong>Casos y cifras ficticios.</strong> Sirven solo para practicar. Las respuestas modelo resumen lo que dicen las normas; donde dicen <span class="mk mk-e">E</span>, confirma el párrafo en la norma oficial. La solución de cada tarea está oculta: toca “Ver solución” cuando termines.</p>
+    <ol class="tasks"><li class="task" id="tarea-1"><div class="task-h"><span class="n">1</span><h3>Clasificar y medir un arrendamiento (NIIF 16)</h3></div><ul>
+<li><strong>Objetivo:</strong> aplicar el modelo único del arrendatario.</li>
+<li><strong>Norma:</strong> NIIF 16 <em>Arrendamientos</em> (<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/" target="_blank" rel="noopener">ifrs.org</a>). En México, la NIF D-5 equivalente.</li>
+<li><strong>Caso:</strong> un despacho de arquitectura renta una oficina en Tulum por 5 años. Paga $30,000 MXN al final de cada mes y no hay opción de compra. Su tasa incremental de préstamo es del 12% anual (1% mensual). Además renta una impresora de bajo valor y un local para eventos por 10 meses.</li>
+<li><strong>Instrucciones:</strong><ol>
+<li>Decide qué contratos se reconocen en el balance y explica por qué.</li>
+<li>Calcula el pasivo inicial y el activo por derecho de uso de la oficina.</li>
+<li>Calcula el interés del primer mes y la depreciación mensual en línea recta.</li>
+</ol>
+</li>
+<li><strong>Entregable:</strong> una hoja de cálculo con la tabla de amortización de 60 meses y un párrafo de justificación.</li>
+</ul><details class="sol"><summary>Ver solución</summary><ul>
+<li><strong>Respuesta modelo:</strong><ul>
+<li>Oficina: se reconoce, porque dura más de 12 meses y el activo no es de bajo valor.</li>
+<li>Impresora y local por 10 meses: pueden quedar fuera del balance gracias a las exenciones de bajo valor y de plazo de 12 meses o menos (<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/" target="_blank" rel="noopener">ifrs.org, NIIF 16</a>).</li>
+<li>Valor presente de 60 pagos de $30,000 al 1%: <strong>$1,348,651.15</strong>. Es el pasivo inicial y también el activo por derecho de uso, porque no hay costos directos ni incentivos.</li>
+<li>Interés del mes 1: <strong>$13,486.51</strong>. Depreciación mensual: <strong>$22,477.52</strong> ($1,348,651.15 ÷ 60).</li>
+</ul>
+</li>
+<li><strong>Rúbrica (10 pts):</strong> exenciones bien aplicadas (3), cálculo del VP (3), tabla correcta (2), justificación con cita a la norma (2).</li>
+</ul></details></li>
+<li class="task" id="tarea-2"><div class="task-h"><span class="n">2</span><h3>Rehacer un estado de resultados con las categorías de la NIIF 18</h3></div><ul>
+<li><strong>Objetivo:</strong> practicar la transición de 2027.</li>
+<li><strong>Norma:</strong> NIIF 18 <em>Presentación e información a revelar en los estados financieros</em> (<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/" target="_blank" rel="noopener">ifrs.org</a>). Vigente desde el 1 de enero de 2027 y sustituye a la NIC 1.</li>
+<li><strong>Caso (empresa hotelera, no financiera, cifras en miles de MXN):</strong> ingresos por hospedaje 12,000; costo de ventas (6,500); gastos de administración (2,100); depreciación (900); dividendos de una inversión en acciones 150; participación en el resultado de una asociada (método de participación) 300; intereses de un préstamo bancario (700); impuestos a la utilidad (650).</li>
+<li><strong>Instrucciones:</strong> clasifica cada partida en operación, inversión, financiamiento o impuestos a la utilidad, y presenta los dos subtotales obligatorios.</li>
+<li><strong>Entregable:</strong> un estado de resultados reestructurado y una nota de una página que explique cada clasificación.</li>
+</ul><details class="sol"><summary>Ver solución</summary><ul>
+<li><strong>Respuesta modelo:</strong><ul>
+<li>Operación: 12,000 − 6,500 − 2,100 − 900 = <strong>Resultado de operación 2,500</strong>.</li>
+<li>Inversión: dividendos 150 y participación en la asociada 300 <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span>. → <strong>Resultado antes de financiamiento e impuestos a la utilidad 2,950</strong>.</li>
+<li>Financiamiento: intereses (700). → Resultado antes de impuestos 2,250. Impuestos (650). → <strong>Resultado neto 1,600</strong>.</li>
+<li>Los dos subtotales están confirmados en ifrs.org. Que la asociada vaya en inversión sale del texto de la NIIF 18 <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span>.</li>
+</ul>
+</li>
+<li><strong>Rúbrica (10 pts):</strong> categorías (4), subtotales (3), cifras cuadradas (1), explicación (2).</li>
+</ul></details></li>
+<li class="task" id="tarea-3"><div class="task-h"><span class="n">3</span><h3>NIF o NIIF para una PYME mexicana</h3></div><ul>
+<li><strong>Objetivo:</strong> entender quién usa qué en México.</li>
+<li><strong>Normas:</strong><ul>
+<li>Circular Única de Emisoras, arts. 78 a 79 (<a href="https://www.cnbv.gob.mx/Normatividad/Disposiciones%20de%20car%C3%A1cter%20general%20aplicables%20a%20las%20emisoras%20de%20valores%20y%20a%20otros%20participantes%20del%20mercado%20de%20valores.pdf" target="_blank" rel="noopener">CNBV</a>).</li>
+<li>NIIF para las PYMES, 3.ª edición (<a href="https://www.ifrs.org/issued-standards/ifrs-for-smes/" target="_blank" rel="noopener">ifrs.org</a>).</li>
+<li>NIF del CINIF (<a href="https://www.cinif.org.mx/" target="_blank" rel="noopener">cinif.org.mx</a>).</li>
+</ul>
+</li>
+<li><strong>Caso:</strong> una constructora de Quintana Roo, no listada, con dos socios. Quiere un crédito bancario y tal vez un socio inversionista extranjero en 2028.</li>
+<li><strong>Instrucciones:</strong><ol>
+<li>Indica qué marco usaría hoy y por qué.</li>
+<li>Indica qué cambiaría si emitiera deuda en la BMV.</li>
+<li>Arma una tabla comparativa de 5 temas (arrendamientos, ingresos, instrumentos financieros, presentación del estado de resultados, revelaciones) entre las NIF, las NIIF completas y la NIIF para las PYMES.</li>
+</ol>
+</li>
+<li><strong>Entregable:</strong> un memo de dos páginas y la tabla.</li>
+</ul><details class="sol"><summary>Ver solución</summary><ul>
+<li><strong>Respuesta modelo:</strong><ul>
+<li>Hoy, NIF del CINIF. Es la práctica para privadas y el marco del dictamen fiscal <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span>.</li>
+<li>Si emite valores en la BMV: NIIF del IASB por el art. 78 de la CUE <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span>.</li>
+<li>La NIIF para las PYMES no es el marco habitual en México <span class="mk mk-u" title="Desconocido o sin confirmar">U</span>: la respuesta debe reconocer esa incertidumbre.</li>
+<li>Debe mencionar que la NIF B-3 nueva se alinea con la NIIF 18 <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span>, con vigencia probable en 2028 <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span>.</li>
+</ul>
+</li>
+<li><strong>Rúbrica (10 pts):</strong> marco correcto hoy (2) y como emisora (2), tabla con fuentes (4), reconoce lo que no se sabe (2).</li>
+</ul></details></li>
+<li class="task" id="tarea-4"><div class="task-h"><span class="n">4</span><h3>Reconocimiento de ingresos de un contrato de arquitectura (NIIF 15)</h3></div><ul>
+<li><strong>Objetivo:</strong> aplicar los 5 pasos.</li>
+<li><strong>Norma:</strong> NIIF 15 <em>Ingresos de actividades ordinarias procedentes de contratos con clientes</em> (<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/" target="_blank" rel="noopener">ifrs.org</a>). En México, la NIF D-1.</li>
+<li><strong>Caso:</strong> contrato por $1,000,000 que incluye diseño arquitectónico, supervisión de obra durante 12 meses y mantenimiento por un año. Precios de venta independientes: diseño $600,000, supervisión $400,000 y mantenimiento $100,000.</li>
+<li><strong>Instrucciones:</strong> identifica las obligaciones de desempeño, asigna el precio y define cuándo reconocer el ingreso de cada una.</li>
+<li><strong>Entregable:</strong> una tabla con los 5 pasos y un calendario de ingresos.</li>
+</ul><details class="sol"><summary>Ver solución</summary><ul>
+<li><strong>Respuesta modelo:</strong><ul>
+<li>Tres obligaciones de desempeño, si son distintas.</li>
+<li>Asignación proporcional a los precios independientes: diseño <strong>$545,454.55</strong>, supervisión <strong>$363,636.36</strong>, mantenimiento <strong>$90,909.09</strong>.</li>
+<li>La supervisión y el mantenimiento se reconocen a lo largo del tiempo. El diseño, a lo largo del tiempo o en un momento dado según el análisis de control <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span>.</li>
+</ul>
+</li>
+<li><strong>Rúbrica (10 pts):</strong> 5 pasos (5), cálculo de la asignación (3), criterio de reconocimiento justificado (2).</li>
+</ul></details></li>
+<li class="task" id="tarea-5"><div class="task-h"><span class="n">5</span><h3>Propiedad de inversión o activo de uso propio (NIC 40 y NIC 16), para arquitectos</h3></div><ul>
+<li><strong>Objetivo:</strong> vincular el diseño de un inmueble con su tratamiento contable.</li>
+<li><strong>Normas:</strong> NIC 40 (<a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-40-investment-property/" target="_blank" rel="noopener">ifrs.org</a>) y NIC 16 (<a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/" target="_blank" rel="noopener">ifrs.org</a>).</li>
+<li><strong>Caso:</strong> un edificio de 4 niveles en Tulum. La planta baja es la oficina del dueño y los niveles 1 a 3 son departamentos para renta vacacional con servicios de limpieza.</li>
+<li><strong>Instrucciones:</strong> decide si hay propiedad de inversión, si las partes se pueden separar y cómo influyen los servicios que se prestan.</li>
+<li><strong>Entregable:</strong> un memo de una página y un diagrama del edificio con la clasificación por nivel.</li>
+</ul><details class="sol"><summary>Ver solución</summary><ul>
+<li><strong>Respuesta modelo:</strong> si las partes se pueden vender o arrendar por separado, se clasifican por separado: la oficina con la NIC 16 y los departamentos con la NIC 40. Si los servicios son significativos, como en una operación hotelera, el inmueble se parece más a uno de uso propio <strong>(E: criterios del texto de la NIC 40)</strong>.</li>
+<li><strong>Rúbrica (10 pts):</strong> separación de partes (4), análisis de servicios (3), cita a la norma (3).</li>
+</ul></details></li>
+<li class="task" id="tarea-6"><div class="task-h"><span class="n">6</span><h3>Agente de IA para detectar MPM y redactar la nota (NIIF 18)</h3></div><ul>
+<li><strong>Objetivo:</strong> usar un agente como asistente, sin que sustituya el juicio profesional.</li>
+<li><strong>Norma:</strong> NIIF 18, medidas de desempeño definidas por la gerencia (<a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/" target="_blank" rel="noopener">ifrs.org</a>).</li>
+<li><strong>Instrucciones:</strong><ol>
+<li>Dale al agente un comunicado de resultados ficticio que hable de "EBITDA ajustado" y "utilidad operativa recurrente".</li>
+<li>Pídele que identifique qué subtotales podrían ser MPM y que redacte un borrador de nota con la conciliación contra el subtotal NIIF más cercano.</li>
+<li>Revisa el resultado y marca los errores del agente.</li>
+</ol>
+</li>
+<li><strong>Entregable:</strong> el prompt usado, la salida del agente y tu revisión con al menos 3 correcciones o confirmaciones citadas.</li>
+</ul><details class="sol"><summary>Ver solución</summary><ul>
+<li><strong>Rúbrica (10 pts):</strong> identifica correctamente las MPM (3), la conciliación es coherente (3), la revisión crítica es documentada (3), no inventa párrafos (1).</li>
+<li><strong>Clave:</strong> una MPM es un subtotal de ingresos y gastos que las NIIF no especifican y que se usa en comunicaciones públicas <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span>. El formato exacto de la nota sale del texto de la NIIF 18 <span class="mk mk-e" title="Estimado o de fuente secundaria">E</span>.</li>
+</ul></details></li>
+<li class="task" id="tarea-7"><div class="task-h"><span class="n">7</span><h3>Agente de IA para el calendario normativo 2025–2029</h3></div><ul>
+<li><strong>Objetivo:</strong> construir y verificar una línea de tiempo con fuentes.</li>
+<li><strong>Normas:</strong> todas las de la sección 2 del brief, por ejemplo la noticia de la NIIF 20 (<a href="https://www.ifrs.org/news-and-events/news/2026/05/iasb-issues-ifrs-20/" target="_blank" rel="noopener">ifrs.org</a>).</li>
+<li><strong>Instrucciones:</strong> pide a un agente las fechas de vigencia de la NIIF 18, la NIIF 19, la NIIF 20, la NIC 21 (dos modificaciones), la NIIF 9/7 (2026), las modificaciones a la NIIF S2 y la NIIF para las PYMES (3.ª ed.). Verifica cada fecha contra ifrs.org y marca en qué se equivocó el agente.</li>
+<li><strong>Entregable:</strong> una tabla con la fecha, el enlace oficial y si el agente acertó (sí o no).</li>
+</ul><details class="sol"><summary>Ver solución</summary><ul>
+<li><strong>Respuesta modelo:</strong><ul>
+<li>NIC 21 falta de intercambiabilidad: 1 ene 2025.</li>
+<li>NIIF 9/7: 1 ene 2026.</li>
+<li>NIIF 18, NIIF 19, NIC 21 hiperinflación, NIIF S2 GEI y PYMES 3.ª ed.: 1 ene 2027.</li>
+<li>NIIF 20: 1 ene 2029.</li>
+<li>Todas están marcadas <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> en el brief.</li>
+</ul>
+</li>
+<li><strong>Rúbrica (10 pts):</strong> fechas correctas (5), enlaces oficiales (3), análisis de errores del agente (2).</li>
+</ul></details></li>
+<li class="task" id="tarea-8"><div class="task-h"><span class="n">8</span><h3>Calendario de sostenibilidad de una emisora mexicana (NIIF S1/S2 y CUE art. 82 Bis)</h3></div><ul>
+<li><strong>Objetivo:</strong> entender la obligación nueva de las emisoras.</li>
+<li><strong>Normas:</strong> NIIF S1 (<a href="https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/" target="_blank" rel="noopener">ifrs.org</a>), NIIF S2 (<a href="https://www.ifrs.org/supporting-implementation/supporting-materials-for-ifrs-sustainability-disclosure-standards/ifrs-s2/" target="_blank" rel="noopener">ifrs.org</a>) y CUE art. 82 Bis (<a href="https://www.cnbv.gob.mx/Normatividad/Disposiciones%20de%20car%C3%A1cter%20general%20aplicables%20a%20las%20emisoras%20de%20valores%20y%20a%20otros%20participantes%20del%20mercado%20de%20valores.pdf" target="_blank" rel="noopener">CNBV</a>).</li>
+<li><strong>Instrucciones:</strong> para una emisora no financiera de la BMV, arma el calendario de informes y de aseguramiento entre 2026 y 2028, y una lista de las 4 áreas de contenido de la NIIF S1.</li>
+<li><strong>Entregable:</strong> una línea de tiempo y la lista.</li>
+</ul><details class="sol"><summary>Ver solución</summary><ul>
+<li><strong>Respuesta modelo:</strong><ul>
+<li>2026: informe con datos de 2025, sin aseguramiento obligatorio.</li>
+<li>2027: datos de 2026, con aseguramiento limitado.</li>
+<li>Después: aseguramiento razonable <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <span class="mk-note">(transitorios de la CUE)</span>.</li>
+<li>Áreas de la NIIF S1: gobernanza, estrategia, gestión de riesgos, y métricas y objetivos <span class="mk mk-c" title="Confirmado con fuente enlazada">C</span> <span class="mk-note">(página de la NIIF S1: gobierno, estrategia, procesos de riesgo y desempeño frente a objetivos)</span>.</li>
+</ul>
+</li>
+<li><strong>Rúbrica (10 pts):</strong> calendario (5), áreas (3), fuentes (2).</li>
+</ul></details></li></ol>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="fuentes" aria-labelledby="h-fuentes">
+    <h2 id="h-fuentes">Fuentes</h2>
+    <p class="disc">Consultadas el 30 de noviembre de 2026. Las fechas indican ejercicios anuales que inicien a partir de esa fecha, salvo que se diga otra cosa.</p>
+    <details class="srcs-box"><summary>Ver todas las fuentes</summary><h3 class="sub">Oficiales: IFRS Foundation (IASB / ISSB)</h3>
+<ul class="srcs">
+<li><a href="https://www.ifrs.org/issued-standards/list-of-standards/" target="_blank" rel="noopener">Lista de normas</a></li>
+<li><a href="https://www.ifrs.org/issued-standards/list-of-standards/&lt;slug&gt;/" target="_blank" rel="noopener">Páginas de cada norma (NIIF 1-19, NIC 1-41, CINIIF/SIC)</a></li>
+<li><a href="https://www.ifrs.org/projects/completed-projects/2024/primary-financial-statements/" target="_blank" rel="noopener">NIIF 18, proyecto Estados Financieros Primarios</a></li>
+<li><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/" target="_blank" rel="noopener">NIIF 18, página de la norma</a></li>
+<li><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-19-subsidiaries-without-public-accountability-disclosures/" target="_blank" rel="noopener">NIIF 19</a></li>
+<li><a href="https://www.ifrs.org/news-and-events/news/2025/08/iasb-issues-amendments-ifrs-19-to-complete-catch-up-work/" target="_blank" rel="noopener">Modificaciones a la NIIF 19 (21 ago 2025)</a></li>
+<li><a href="https://www.ifrs.org/news-and-events/news/2026/05/iasb-issues-ifrs-20/" target="_blank" rel="noopener">NIIF 20 (27 may 2026)</a></li>
+<li><a href="https://www.ifrs.org/news-and-events/news/2025/11/iasb-issues-amendments-ias-21/" target="_blank" rel="noopener">NIC 21, moneda de presentación hiperinflacionaria (13 nov 2025)</a></li>
+<li><a href="https://www.ifrs.org/news-and-events/news/2024/05/iasb-issues-amendments-cmfi-ifrs7-ifrs9/" target="_blank" rel="noopener">NIIF 9/7, clasificación y medición (30 may 2024)</a></li>
+<li><a href="https://www.ifrs.org/news-and-events/news/2026/06/iasb-issues-amendments-clarifying-fair-value-option-ias-28/" target="_blank" rel="noopener">NIC 28, opción de valor razonable (26 jun 2026)</a></li>
+<li><a href="https://www.ifrs.org/issued-standards/ifrs-for-smes/" target="_blank" rel="noopener">NIIF para las PYMES, página</a></li>
+<li><a href="https://www.ifrs.org/news-and-events/news/2025/02/iasb-issues-major-update-smes-accounting-standard/" target="_blank" rel="noopener">NIIF para las PYMES, 3.ª ed. (27 feb 2025)</a></li>
+<li><a href="https://www.ifrs.org/news-and-events/news/2025/03/march-2025-ifrs-for-smes-accounting-standard-update/" target="_blank" rel="noopener">NIIF para las PYMES, Update mar-2025</a></li>
+<li><a href="https://www.ifrs.org/news-and-events/news/2026/11/iasb-extends-consolidation-exception-for-eligible-smes/" target="_blank" rel="noopener">NIIF para las PYMES, excepción de consolidación (30 nov 2026)</a></li>
+<li><a href="https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/" target="_blank" rel="noopener">NIIF S1</a></li>
+<li><a href="https://www.ifrs.org/supporting-implementation/supporting-materials-for-ifrs-sustainability-disclosure-standards/ifrs-s2/" target="_blank" rel="noopener">NIIF S2</a></li>
+<li><a href="https://www.ifrs.org/news-and-events/news/2025/12/issb-issues-targeted-amendments-ifrs-s2/" target="_blank" rel="noopener">Modificaciones a la NIIF S2 (11 dic 2025)</a></li>
+<li><a href="https://www.ifrs.org/news-and-events/updates/iasb/2026/iasb-update-november-2026/" target="_blank" rel="noopener">IASB Update nov-2026 (NIC 37)</a></li>
+<li><a href="https://www.ifrs.org/content/dam/ifrs/meetings/2026/october/dpoc/dp2-iasb-technical-activities-update.pdf" target="_blank" rel="noopener">Documento DPOC oct-2026 (NIC 37 / CINIIF 21)</a></li>
+<li><a href="https://www.ifrs.org/content/dam/ifrs/meetings/2025/november/gpf/ap1a-iasb-update.pdf" target="_blank" rel="noopener">Global Preparers Forum nov-2025 (calendario de vigencias)</a></li>
+</ul>
+<h3 class="sub">Oficiales: México</h3>
+<ul class="srcs">
+<li><a href="https://www.cnbv.gob.mx/Normatividad/Disposiciones%20de%20car%C3%A1cter%20general%20aplicables%20a%20las%20emisoras%20de%20valores%20y%20a%20otros%20participantes%20del%20mercado%20de%20valores.pdf" target="_blank" rel="noopener">CNBV, Disposiciones de carácter general aplicables a las emisoras (CUE), compilación con reformas hasta el 2 jul 2026 (arts. 78, 78 Bis, 78 Bis 1, 79, 82 Bis y transitorios de la reforma del DOF del 28 ene 2025)</a></li>
+<li><a href="https://www.banxico.org.mx/publicaciones-y-prensa/reportes-sobre-el-sistema-financiero/recuadros/%7BB3C4C370-E2DF-DC13-2E0B-8C8F73429211%7D.pdf" target="_blank" rel="noopener">Banxico, REF jun-2022, recuadro 5 (criterios CNBV alineados con la NIIF 9 desde el 1 ene 2022)</a></li>
+<li><a href="https://www.cinif.org.mx/" target="_blank" rel="noopener">CINIF, inicio</a></li>
+<li><a href="https://www.cinif.org.mx/nosotros_estructura.php" target="_blank" rel="noopener">CINIF, estructura</a></li>
+<li><a href="https://www.cinif.org.mx/normatividad_NIF2026.php" target="_blank" rel="noopener">CINIF, NIF 2026</a></li>
+<li><a href="https://www.cinif.org.mx/normatividad_NIS2026.php" target="_blank" rel="noopener">CINIF, NIS 2026</a></li>
+<li><a href="https://www.cinif.org.mx/assets/mejoras_nif/MejorasNIF2026.pdf" target="_blank" rel="noopener">CINIF, Mejoras a las NIF 2026 (PDF, p. 3 y 10)</a></li>
+<li><a href="https://www.cinif.org.mx/uploads/NIF_2025CartaPROMULGACION.pdf" target="_blank" rel="noopener">CINIF, carta de promulgación NIF 2025 (6 dic 2024)</a></li>
+<li><a href="https://www.cinif.org/mailing/2025-alerta-17.html" target="_blank" rel="noopener">CINIF, Alerta 17 (19 dic 2025, NIF B-1 y B-3)</a></li>
+<li><a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-ifrs-standards-and-interpretations-in-issue-30-september-09-2026.pdf" target="_blank" rel="noopener">EY, IFRS Update al 30 sep 2026</a></li>
+<li><a href="https://www.veritas.org.mx/Economia-y-finanzas/Contabilidad/NIF-B-1-y-B-3-del-CINIF-y-su-convergencia-con-la-normativa-del-IASB" target="_blank" rel="noopener">Veritas/IMCP (vigencia de las NIF B-1/B-3, 6 mar 2026)</a></li>
+<li><a href="https://www.pwc.com/mx/es/soluciones/esg/promulgacion-nis-2024-para-empresas-en-mexico.html" target="_blank" rel="noopener">PwC México, NIS 2024</a></li>
+<li><a href="https://www.pwc.com/mx/es/actualizaciones-regulatorias-y-contables/nuevas-normas-edos-financieros-al-31-12-2025.html" target="_blank" rel="noopener">PwC México, normas al 31 dic 2025</a></li>
+<li><a href="https://www.gonzalezchevez.com/en/normas-de-informacion-de-sostenibilidad-nis-en-mexico-guia-para-empresas-que-reportan-bajo-nif/" target="_blank" rel="noopener">González Chevez, NIS</a></li>
+<li><a href="https://amcpdf.org.mx/la-informacion-financiera-con-base-en-nif-y-su-relacion-con-el-codigo-fiscal-de-la-federacion/" target="_blank" rel="noopener">AMCP, NIF y CFF/RCFF</a></li>
+<li><a href="https://www.abm.org.mx/legislacion-y-regulacion/juridico/anexoscub/CUB_Anexo33.pdf" target="_blank" rel="noopener">ABM, copia del Anexo 33 de la CUB</a></li>
+</ul></details>
+    <p class="disc">Esta página resume y enlaza; no reproduce el texto oficial de las NIIF ni de las NIF, que es de pago o de acceso restringido (IFRS Foundation y CINIF). El juicio profesional y la firma del contador no se delegan.</p>
+  </section>
+
+  <footer><a class="back" href="../"><span aria-hidden="true">‹</span> Volver a SI Agents</a></footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  var MT = { C: 'Confirmado con fuente enlazada', E: 'Estimado o de fuente secundaria', U: 'Desconocido o sin confirmar' };
+  function fold(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  // "IFRS 16" = "NIIF 16", "IAS 40" = "NIC 40", "IFRIC 23" = "CINIIF 23"
+  function alias(q) { return q.replace(/\bifrs\b/g, 'niif').replace(/\bias\b/g, 'nic').replace(/\bifric\b/g, 'ciniif'); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var q = document.getElementById('q'), qx = document.getElementById('qx'), list = document.getElementById('norms');
+  var count = document.getElementById('count'), empty = document.getElementById('empty');
+  var chips = [].slice.call(document.querySelectorAll('.chip')), group = 'all', items = [], total = 0, autoOpened = false;
+  function row(r) {
+    var li = el('li', 'norm'); li.id = 'n-' + r.c.toLowerCase().replace(/\W+/g, '-');
+    li.setAttribute('data-g', r.g); li.setAttribute('data-chg', r.chg ? '1' : '0');
+    li.setAttribute('data-q', fold([r.c, r.es, r.en, r.r, r.x].concat((r.k || []).map(function (k) { return k.replace(/^!/, ''); })).join(' ')));
+    var d = el('details'), s = el('summary'), mk = el('span', 'mk mk-' + r.m.toLowerCase(), r.m); mk.title = MT[r.m] || '';
+    s.appendChild(el('span', 'code', r.c)); s.appendChild(el('span', 'nm', r.es)); s.appendChild(mk); d.appendChild(s);
+    var nb = el('div', 'nb'), en = el('p', 'en', r.en); en.lang = 'en'; nb.appendChild(en); nb.appendChild(el('p', 'sum', r.r));
+    var dl = el('dl'), a1 = el('div'), a2 = el('div', r.chg ? 'chg' : 'nochg');
+    a1.appendChild(el('dt', '', 'Vigente desde')); a1.appendChild(el('dd', '', r.v));
+    a2.appendChild(el('dt', '', 'Cambios 2025–2027')); a2.appendChild(el('dd', '', r.x));
+    dl.appendChild(a1); dl.appendChild(a2); nb.appendChild(dl);
+    var a = el('a', 'off', 'Página oficial en ifrs.org ↗'); a.href = r.u; a.target = '_blank'; a.rel = 'noopener'; nb.appendChild(a);
+    d.appendChild(nb); li.appendChild(d); return li;
+  }
+  function apply() {
+    var words = alias(fold(q.value)).split(' ').filter(Boolean), n = 0, codeQ = /^(niif|nic|ciniif|sic) (s?\d+)$/.test(words.join(' ')) ? words.join(' ') : '';
+    items.forEach(function (li) {
+      var ok = group === 'all' || (group === 'chg' ? li.getAttribute('data-chg') === '1' : li.getAttribute('data-g') === group);
+      if (ok && words.length) {
+        if (codeQ) ok = fold(li.querySelector('.code').textContent) === codeQ;
+        else { var hay = ' ' + li.getAttribute('data-q') + ' '; ok = words.every(function (w) { return /^\d+$/.test(w) ? hay.indexOf(' ' + w + ' ') >= 0 : hay.indexOf(w) >= 0; }); }
+      }
+      li.hidden = !ok; if (ok) n++;
+    });
+    items.forEach(function (li) { var d = li.querySelector('details'); if (!li.hidden && words.length && n <= 3) d.open = true; else if (words.length || autoOpened) d.open = false; });
+    autoOpened = words.length > 0 && n <= 3;
+    count.textContent = 'Mostrando ' + n + ' de ' + total + ' normas';
+    empty.hidden = n > 0 || !total; qx.hidden = !q.value;
+  }
+  q.addEventListener('input', apply);
+  qx.addEventListener('click', function () { q.value = ''; apply(); q.focus(); });
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      group = c.getAttribute('data-g');
+      chips.forEach(function (x) { var on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  // the 62 rows come from normas.json (the same file the app uses to attach norms to a homework prompt)
+  fetch('normas.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
+    var frag = document.createDocumentFragment();
+    j.rows.forEach(function (r) { var li = row(r); items.push(li); frag.appendChild(li); });
+    list.appendChild(frag); list.removeAttribute('aria-busy'); total = items.length;
+    // ?q=NIIF 16 (from the app or Ix Ajaw) prefills the search
+    var p = new URLSearchParams(location.search).get('q');
+    if (p) q.value = p;
+    apply();
+    if (p) { var first = items.filter(function (li) { return !li.hidden; })[0]; if (first) { first.classList.add('hit'); setTimeout(function () { document.getElementById('normas').scrollIntoView(); }, 50); } }
+    document.dispatchEvent(new CustomEvent('niif:ready'));
+  }).catch(function () { list.removeAttribute('aria-busy'); document.getElementById('loadErr').hidden = false; count.textContent = ''; });
+})();
+</script>
+</body>
+</html>
