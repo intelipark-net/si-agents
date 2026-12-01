@@ -43,6 +43,9 @@
     { k: /hoja de estilo|style sheet|stylesheet/,
       es: 'Hoja de estilo: di “subir hoja de estilo” para reemplazar la de Verde Selva con tu archivo; “usa el estilo por defecto” la restablece.',
       en: 'Style sheet: say “upload a style sheet” to replace Verde Selva with your file; “use the default style” restores it.' },
+    { k: /niif|ifrs|\bnic\b|\bias\b|norma|standard|ciniif|ifric/,
+      es: 'Normas NIIF: di “normas NIIF” y abro la página con las 62 normas vigentes, sus cambios 2025–2027 y 8 tareas de práctica. Si tu prompt menciona una NIIF o NIC (por ejemplo “arrendamiento con NIIF 16”), adjunto esa norma y su enlace oficial a la tarea.',
+      en: 'IFRS standards: say “IFRS standards” and I open the page with the 62 standards in force, their 2025–2027 changes and 8 practice exercises. If your prompt mentions an IFRS or IAS (for example “lease under IFRS 16”), I attach that standard and its official link to the homework.' },
     { k: /nombre|name|anonim|anonym/,
       es: 'Nombre: di “mi nombre es …”. Si no pones nombre, la tarea sale como anónima; di “sin nombre” para borrarlo.',
       en: 'Name: say “my name is …”. Without a name the PDF is anonymous; say “no name” to clear it.' },
@@ -66,8 +69,8 @@
       en: 'Voice: opening the panel starts listening; tap the mic to speak again. Say “stop” to quiet me or use the speaker button to mute.' }
   ];
   function helpOverview() {
-    return tr('Puedo manejar toda la app. Prueba: “subir archivos”, “escribe el prompt: …”, “mi nombre es …”, “cambia la paleta a Caribe Turquesa”, “crea una paleta con fondo verde más oscuro y botones dorados”, “mis tareas”, “genera la tarea”, “comparte por WhatsApp”, “cambia a inglés”, “¿cuántas tareas me quedan?”. Pregúntame “¿cómo …?” sobre cualquier paso.',
-      'I can run the whole app. Try: “upload files”, “set the prompt to: …”, “my name is …”, “switch the palette to Caribe Turquesa”, “create a palette with a darker green background and gold buttons”, “my homework”, “generate the homework”, “share on WhatsApp”, “switch to Spanish”, “how many are left?”. Ask me “how do I …?” about any step.');
+    return tr('Puedo manejar toda la app. Prueba: “subir archivos”, “escribe el prompt: …”, “mi nombre es …”, “cambia la paleta a Caribe Turquesa”, “crea una paleta con fondo verde más oscuro y botones dorados”, “mis tareas”, “normas NIIF”, “genera la tarea”, “comparte por WhatsApp”, “cambia a inglés”, “¿cuántas tareas me quedan?”. Pregúntame “¿cómo …?” sobre cualquier paso.',
+      'I can run the whole app. Try: “upload files”, “set the prompt to: …”, “my name is …”, “switch the palette to Caribe Turquesa”, “create a palette with a darker green background and gold buttons”, “my homework”, “IFRS standards”, “generate the homework”, “share on WhatsApp”, “switch to Spanish”, “how many are left?”. Ask me “how do I …?” about any step.');
   }
   function helpFor(f) {
     var hit = KB.filter(function (k) { return k.k.test(f); });
@@ -198,6 +201,11 @@
         if (!items.length) return tr('Aún no hay tareas en este navegador.', 'No homework in this browser yet.');
         return tr('Tienes ' + items.length + ' tarea' + (items.length === 1 ? '' : 's') + '. La más reciente: “' + (items[0].description || items[0].prompt || '') + '”.', 'You have ' + items.length + ' homework. The latest: “' + (items[0].description || items[0].prompt || '') + '”.');
       }) };
+      case 'open_niif': {
+        var url = 'normas/niif.html' + (v ? '?q=' + encodeURIComponent(v) : '');
+        setTimeout(function () { location.assign(url); }, 700);   // same tab: also works after a voice turn (no popup blocker)
+        return v ? tr('Abro las normas NIIF en ' + v + '.', 'Opening the IFRS standards at ' + v + '.') : tr('Abro las normas NIIF.', 'Opening the IFRS standards.');
+      }
       case 'show_main': s.show('main'); return tr('Listo, estás en Nueva tarea.', 'Done, you are on New homework.');
       case 'open_pdf': { var r = s.lastResult(); if (r && r.pdfUrl) { var w = window.open(r.pdfUrl, '_blank'); if (w) try { w.opener = null; } catch (e) { } return !w ? tr('Toca “Descargar PDF” para abrirlo.', 'Tap “Download PDF” to open it.') : tr('Abrí el PDF en otra pestaña.', 'Opened the PDF in a new tab.'); } return tr('Todavía no hay un PDF en esta sesión. Di “mis tareas” para ver los anteriores.', 'No PDF in this session yet. Say “my homework” to see earlier ones.'); }
       case 'generate': {
@@ -285,6 +293,8 @@
   /* Local parser: ONLY exact short commands (and deterministic attach-by-name/URL). Everything else goes to Grok with history + state. */
   var YES = /^(si|sí|yes|ok|okay|dale|va|sale|hazlo|hazlo tu|hazlo tú|por favor|porfa|please|do it|go ahead|claro|adelante|si porfa|si por favor)$/;
   var DISMISS = /^(no|nel|luego|ahora no|not now|no thanks|no gracias|despues|later|dejarla asi|keep mine)$/;
+  // "normas NIIF", "NIIF", "abre las normas", "IFRS standards", "NIIF 16", "NIC 40" -> the norms page (optional code = search)
+  var NIIF_CMD = /^(?:(?:abre|abrir|ver|muestra|muestrame|ensename|open|show)(?: me)? )?(?:las |los |the )?(?:normas (?:niif|ifrs|internacionales)|normas niif ifrs|(niif|ifrs|nic|ias)(?: standards)?|normas|ifrs standards)(?: (s ?[12]|\d{1,2}))?$/;
   function localParse(raw) {
     var t = String(raw || '').trim(), f = fold(t).replace(/[.!¡¿?]+/g, '').trim();
     if (/\bxai-[A-Za-z0-9]{10,}/.test(t)) return [{ type: 'connect_key' }];   // never echo or forward a pasted key
@@ -299,6 +309,7 @@
     if (/^(cierra|cierra el panel|cerrar|close|close the panel)$/.test(f)) return [{ type: 'close_panel' }];
     if (/^(silencio|callate|calla|deja de hablar|stop|be quiet|shut up)$/.test(f)) return [{ type: 'stop_speech' }];
     if (/^(mis tareas|ver mis tareas|my homework)$/.test(f)) return [{ type: 'open_list' }];
+    var nm = NIIF_CMD.exec(f); if (nm) return [{ type: 'open_niif', value: nm[2] ? ((/^(nic|ias)$/.test(nm[1]) ? 'NIC ' : 'NIIF ') + nm[2].replace(/\s+/g, '').toUpperCase()) : '' }];
     if (/^(nueva tarea|new homework)$/.test(f)) return [{ type: 'show_main' }];
     if (/^(pega|pegar|paste|pegalo|pega el archivo|pega la captura|paste it)$/.test(f)) return [{ type: 'paste_files' }];
     if (/^(sube archivos?|subir archivos?|elegir archivo|elige archivo|choose file|upload( a)? file)$/.test(f)) return [{ type: 'open_file_picker' }];
@@ -308,7 +319,7 @@
     if (/^(quita (todos )?los archivos|borra los archivos|quitar todos|clear files)$/.test(f)) return [{ type: 'clear_files' }];
     if (/^(espanol|en espanol|cambia a espanol)$/.test(f)) return [{ type: 'set_language', value: 'es' }];
     if (/^(english|in english|cambia a ingles|switch to english)$/.test(f)) return [{ type: 'set_language', value: 'en' }];
-    if (/^(lista de comandos|comandos|list commands|commands)$/.test(f)) return [{ type: 'help' }];
+    if (/^(lista de comandos|comandos|list commands|commands|ayuda|ayudame|necesito ayuda|help|help me)$/.test(f.replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim())) return [{ type: 'help' }];
     // attach by URL (Drive / web) or by explicit file name; anything chained goes to Grok
     var CHAIN = /(,| y (haz|genera|crea|elabora|mand|compart|envia|hazla|hazlo)|\bthen\b|\band (make|generate|send|share|create))/i;
     var um = /(https?:\/\/\S+)/i.exec(t);
@@ -717,7 +728,7 @@
     var run = t.closest('#lea-root button[data-run]');
     if (run) { e.preventDefault(); e.stopImmediatePropagation(); chatTurn(run.getAttribute('data-run'), 'button'); return; }
     var mic = t.closest('#lea-root .lea-mic');
-    if (mic) { e.preventDefault(); e.stopImmediatePropagation(); dictToggle(); return; }   // v23: dictation fills the field; the student sends
+    if (mic) { e.preventDefault(); e.stopImmediatePropagation(); dictToggle(); return; }   // v25: tap to talk; the transcript is sent when she stops (or on a second tap)
     var typ = t.closest('#lea-root .lea-type, #lea-root .lea-lstop');
     if (typ && window.SIAVoice && SIAVoice.listening()) { e.preventDefault(); e.stopImmediatePropagation(); SIAVoice.cancelListening(); var i = document.querySelector('#lea-root .lea-in'); if (i) i.focus(); }
   }, true);
@@ -1003,26 +1014,43 @@
     box.hidden = !items.length;
     queueLayout();
   }
-  /* dictation: Web Speech (live words in the field) -> cloud STT fallback (fills the field when done). Never sends. */
+  /* dictation / voice command: Web Speech (live words in the field) -> cloud STT fallback.
+     v25: the transcript is SENT when the student stops talking (final result + ~1.2 s of silence, recognition end,
+     or a second tap on the mic). iOS Safari repeats results in continuous mode ("Ayuda Ayuda"), so the text is
+     rebuilt from the whole result list each time, finals only (interim shown live), with repeats removed. */
   var SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var srBroken = false, dict = null;
+  var srBroken = false, dict = null, SILENCE_MS = 1200;
   function canDictate() { return !!(SRC && !srBroken) || !!(window.SIAVoice && SIAVoice.canRecord && SIAVoice.canRecord()); }
   function inEl() { return document.querySelector('#lea-root .lea-in'); }
   function micEl() { return document.querySelector('#lea-root .lea-mic'); }
   var phSaved = null;
+  function listenEl() {
+    var dock = document.querySelector('#lea-root .lea-dock'); if (!dock) return null;
+    var x = dock.querySelector('.sia-listening');
+    if (!x) { x = document.createElement('div'); x.className = 'sia-listening'; x.setAttribute('role', 'status'); x.setAttribute('aria-live', 'polite'); x.hidden = true; dock.insertBefore(x, dock.firstChild); }
+    return x;
+  }
   function dictUi(on, label) {
     var root = document.getElementById('lea-root'), mic = micEl(), inp = inEl(); if (!root) return;
     root.classList.toggle('sia-dictating', !!on);
-    if (mic) { mic.setAttribute('aria-pressed', String(!!on)); mic.setAttribute('aria-label', on ? tr('Terminar dictado', 'Stop dictation') : tr('Dictar', 'Dictate')); }
+    if (mic) { mic.setAttribute('aria-pressed', String(!!on)); mic.setAttribute('aria-label', on ? tr('Terminar y enviar', 'Stop and send') : tr('Hablar', 'Speak')); }
     if (inp) {
       if (phSaved === null) phSaved = inp.placeholder || '';
-      inp.placeholder = on ? (label || tr('Te escucho… toca el micrófono para terminar', 'Listening… tap the mic to finish')) : phSaved;
+      inp.placeholder = on ? (label || tr('Te escucho…', 'Listening…')) : phSaved;
     }
+    var st = listenEl();
+    if (st) { st.hidden = !on; st.innerHTML = on ? '<span class="sia-ldot" aria-hidden="true"></span>' : ''; if (on) st.appendChild(document.createTextNode(label || tr('Te escucho… habla y espera un momento', 'Listening… speak, then pause'))); }
   }
-  function syncMic() { var m = micEl(); if (m) { m.hidden = !canDictate(); if (!dict) m.setAttribute('aria-label', tr('Dictar', 'Dictate')); } }
+  function voiceToast(msg) {
+    var el = document.getElementById('siaToast');
+    if (!el) { el = document.createElement('div'); el.id = 'siaToast'; el.className = 'sia-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.textContent = msg; el.hidden = false; el.classList.add('show');
+    clearTimeout(voiceToast.t); voiceToast.t = setTimeout(function () { el.classList.remove('show'); setTimeout(function () { el.hidden = true; }, 300); }, 4000);
+  }
+  function syncMic() { var m = micEl(); if (m) { m.hidden = !canDictate(); if (!dict) m.setAttribute('aria-label', tr('Hablar', 'Speak')); } }
   function dictStop() {
     if (!dict) return;
-    if (dict.kind === 'web') { try { dict.rec.stop(); } catch (e) { } }
+    if (dict.kind === 'web') { dict.stopAsked = true; try { dict.rec.stop(); } catch (e) { } clearTimeout(dict.guard); dict.guard = setTimeout(dict.end, 1500); }   // Safari sometimes never fires onend
     else if (window.SIAVoice) SIAVoice.stopListening();
   }
   function dictToggle() {
@@ -1032,45 +1060,99 @@
     if (SRC && !srBroken) dictWeb(); else dictCloud();
   }
   function joinText(base, add) { add = String(add || '').replace(/\s+/g, ' ').trim(); return (base ? base.replace(/\s*$/, ' ') : '') + add; }
+  // "ayuda ayuda" / "ayuda. Ayuda" -> "ayuda"; a segment that repeats or contains the text so far is not added twice
+  function foldCmp(x) { return fold(x).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function dedupeRepeat(t) {
+    t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t) return '';
+    var w = t.split(' '), n = w.length;
+    for (var k = 1; k <= n / 2; k++) {
+      if (n % k) continue;
+      var unit = foldCmp(w.slice(0, k).join(' ')), ok = true;
+      for (var j = k; j < n; j += k) if (foldCmp(w.slice(j, j + k).join(' ')) !== unit) { ok = false; break; }
+      if (ok) return w.slice(0, k).join(' ').replace(/[\s.,;:!?¿¡]+$/, '');
+    }
+    return t;
+  }
+  function addSeg(acc, seg) {
+    seg = String(seg || '').trim(); if (!seg) return acc;
+    var a = foldCmp(acc), b = foldCmp(seg);
+    if (!b) return acc;
+    if (!a) return seg;
+    if (a === b || a.slice(-b.length) === b) return acc;     // exact repeat of the last words
+    if (b.indexOf(a) === 0) return seg;                      // cumulative result (contains everything so far)
+    return acc + ' ' + seg;
+  }
+  function transcriptOf(results) {
+    var fin = '', interim = '';
+    for (var i = 0; i < results.length; i++) {
+      var r = results[i], tx = r && r[0] ? String(r[0].transcript || '') : '';
+      if (r.isFinal) fin = addSeg(fin, tx); else interim = tx;   // only the latest interim counts
+    }
+    return { fin: dedupeRepeat(fin), interim: String(interim || '').trim() };
+  }
+  // the transcript becomes a chat turn (field cleared), exactly like pressing send
+  function sendVoice(base, text) {
+    var inp = inEl(); text = dedupeRepeat(text);
+    var all = joinText(base, text).trim();
+    if (!all) return false;
+    if (inp) inp.value = '';
+    chatTurn(all, 'voice');
+    return true;
+  }
   function dictWeb() {
     var inp = inEl(); if (!inp) return;
     var r; try { r = new SRC(); } catch (e) { srBroken = true; dictCloud(); return; }
-    var base = inp.value.trim(), fin = '', shown = base, fallback = false, denied = false;
+    var base = inp.value.trim(), cur = { fin: '', interim: '' }, fallback = false, denied = false, errCode = '', done = false, silT = 0;
     r.lang = L() === 'en' ? 'en-US' : 'es-MX'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
+    function heardText() { return cur.fin || cur.interim; }   // Safari does not always finalize the last words
+    function end() {
+      if (done) return; done = true; clearTimeout(silT); if (me) clearTimeout(me.guard);
+      if (dict === me) dict = null;
+      dictUi(false);
+      try { r.onresult = r.onerror = r.onend = null; r.abort(); } catch (e0) { }
+      if (fallback && window.SIAVoice && SIAVoice.canRecord()) { dictCloud(); return; }
+      var txt = heardText();
+      if (txt && sendVoice(base, txt)) { syncMic(); return; }
+      inp.value = base;
+      if (denied) { voiceToast(tr('No tengo permiso para el micrófono. Actívalo en Ajustes > Safari > Micrófono, o escribe.', 'No microphone permission. Allow it in your browser settings, or type.')); say(tr('No tengo permiso para el micrófono. Actívalo en el navegador o escribe tu mensaje.', 'No microphone permission. Allow it in the browser or type your message.'), { err: true }); }
+      else if (errCode && errCode !== 'no-speech' && errCode !== 'aborted') voiceToast(tr('No pude reconocer tu voz. Inténtalo otra vez o escribe.', 'I could not recognize your voice. Try again or type.'));
+      else voiceToast(tr('No te escuché. Toca el micrófono e inténtalo otra vez.', 'I did not hear you. Tap the mic and try again.'));
+      syncMic();
+    }
     r.onresult = function (e) {
-      var interim = '';
-      for (var i = e.resultIndex; i < e.results.length; i++) { var tx = e.results[i][0].transcript; if (e.results[i].isFinal) fin += tx + ' '; else interim += tx; }
-      shown = joinText(base, fin + interim); inp.value = shown;
+      cur = transcriptOf(e.results);
+      var shown = joinText(base, cur.fin + (cur.interim && cur.interim !== cur.fin ? ' ' + cur.interim : ''));
+      inp.value = shown;
       try { inp.scrollLeft = inp.scrollWidth; } catch (e2) { }
+      clearTimeout(silT);
+      if (heardText()) silT = setTimeout(function () { if (!done) { try { r.stop(); } catch (e3) { } end(); } }, SILENCE_MS);
     };
     r.onerror = function (e) {
-      var er = e && e.error;
-      if (er === 'service-not-allowed' || er === 'language-not-supported' || er === 'network') { srBroken = true; fallback = true; }
-      else if (er === 'not-allowed') denied = true;
+      var er = errCode = (e && e.error) || 'error';
+      if (er === 'service-not-allowed' && !heardText() && window.SIAVoice && SIAVoice.canRecord()) { srBroken = true; fallback = true; }
+      else if (er === 'language-not-supported' || er === 'network') { srBroken = true; fallback = !heardText(); }
+      else if (er === 'not-allowed' || er === 'service-not-allowed') denied = true;
     };
-    r.onend = function () {
-      dict = null; dictUi(false);
-      inp.value = shown;   // keep what the student saw (Safari does not always finalize the last words)
-      if (fallback && window.SIAVoice && SIAVoice.canRecord()) { dictCloud(); return; }
-      if (denied) say(tr('No tengo permiso para el micrófono. Actívalo en el navegador o escribe tu mensaje.', 'No microphone permission. Allow it in the browser or type your message.'), { err: true });
-      syncMic();
-    };
-    dict = { kind: 'web', rec: r };
+    r.onend = function () { end(); };
+    var me = dict = { kind: 'web', rec: r, end: end };
     dictUi(true);
-    try { r.start(); } catch (e) { dict = null; dictUi(false); srBroken = true; dictCloud(); }
+    try { r.start(); } catch (e) { done = true; dict = null; dictUi(false); srBroken = true; dictCloud(); }
   }
   function dictCloud() {
     var inp = inEl();
-    if (!inp || !window.SIAVoice || !SIAVoice.canRecord()) { syncMic(); say(tr('Tu navegador no permite dictar. Escribe tu mensaje.', 'Your browser cannot dictate. Please type.')); return; }
+    if (!inp || !window.SIAVoice || !SIAVoice.canRecord()) { syncMic(); voiceToast(tr('Tu navegador no permite dictar. Escribe tu mensaje.', 'Your browser cannot dictate. Please type.')); return; }
     var base = inp.value.trim();
     dict = { kind: 'cloud' };
     dictUi(true);
-    SIAVoice.listen({ silenceMs: 2200, noSpeechMs: 8000, maxMs: 45000 }).then(function (r) {
+    SIAVoice.listen({ silenceMs: SILENCE_MS, noSpeechMs: 7000, maxMs: 45000 }).then(function (r) {
       dict = null; dictUi(false);
-      if (r && r.text) { inp.value = joinText(base, r.text); return; }
-      if (r && r.error && !/cancelled|already|no_speech|mic_denied/.test(r.error)) bubble('a', tr('No pude transcribir el audio. Inténtalo otra vez o escribe.', 'I could not transcribe the audio. Try again or type.'), { err: true });
+      if (r && r.text && sendVoice(base, r.text)) return;
+      if (r && r.error === 'cancelled') return;
+      if (r && r.error === 'mic_denied') voiceToast(tr('No tengo permiso para el micrófono. Actívalo en Ajustes > Safari > Micrófono, o escribe.', 'No microphone permission. Allow it in your browser settings, or type.'));
+      else if (r && (r.error === 'no_speech' || r.text === '')) voiceToast(tr('No te escuché. Toca el micrófono e inténtalo otra vez.', 'I did not hear you. Tap the mic and try again.'));
+      else if (r && r.error && r.error !== 'already') voiceToast(tr('No pude transcribir el audio. Inténtalo otra vez o escribe.', 'I could not transcribe the audio. Try again or type.'));
     });
-    // while the cloud STT runs after stop, say so in the field
+    // while the cloud STT runs after stop, say so
     var stopWatch = setInterval(function () {
       if (!dict || dict.kind !== 'cloud') { clearInterval(stopWatch); return; }
       if (window.SIAVoice && !SIAVoice.listening()) dictUi(true, tr('Transcribiendo…', 'Transcribing…'));

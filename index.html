@@ -50,6 +50,7 @@
       </div>
       <div class="style-menu-body">
         <a class="style-menu-link" href="estilos/guia_hoja_de_estilo.html" target="_blank" rel="noopener" data-i18n="menuGuide">Cómo hacer una hoja de estilo</a>
+        <a class="style-menu-link niif-link" id="menuNiif" href="normas/niif.html" target="_blank" rel="noopener" data-i18n="menuNiif">Normas NIIF</a>
         <a class="style-menu-link" href="estilos/plantilla_hoja_de_estilo.css" download="plantilla_hoja_de_estilo.css" data-i18n="menuTemplate">Plantilla CSS</a>
         <h3 class="style-menu-h" id="appPalettesTitle" data-i18n="menuAppPalettes">Paletas de la app</h3>
         <div class="app-palettes" id="paletteBox" tabindex="-1" aria-labelledby="appPalettesTitle">
@@ -113,6 +114,14 @@
               </div>
             </div>
             <textarea id="prompt" data-i18n-ph="promptPh" placeholder="Ejemplo: elabora una balanza de comprobación a partir de los asientos y explícala en un párrafo."></textarea>
+            <p class="norms-hint" id="normsHint" role="status" aria-live="polite" hidden></p>
+            <style>
+              .niif-link::before{content:"📘";margin-right:8px}
+              .norms-hint{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0 0;padding:8px 12px;border-radius:12px;font-size:13.5px;line-height:1.35;background:rgba(12,179,199,.12);border-left:3px solid var(--accent2,#0CB3C7)}
+              .norms-hint[hidden]{display:none}
+              .norms-hint .nh-tx{flex:1 1 180px}
+              .norms-hint a{font-weight:700;color:var(--accent2,#0CB3C7);white-space:nowrap}
+            </style>
           </div>
           <div class="drop" data-kind="style">
             <div class="drop-h">
@@ -166,6 +175,17 @@
         <h1 class="page" data-i18n="listTitle">Mis tareas</h1>
         <p class="lede" data-i18n="listLede">PDFs hechos en este navegador.</p>
         <ul class="list" id="hwList"></ul>
+        <h2 class="page team-h" data-i18n="teamTitle">Tareas de prueba del equipo</h2>
+        <p class="lede" data-i18n="teamLede">Ejercicios de Cielo resueltos por SI Agents. Los ve todo el equipo.</p>
+        <ul class="list" id="teamList"></ul>
+        <style>
+          #view-list .team-h{margin:26px 0 6px;font-size:19px;font-weight:700}
+          #teamList .item h2{margin:2px 0 0}
+          #teamList .team-ej{margin:0;color:#FECE61;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:11.5px}
+          #teamList .team-sum{margin-top:4px}
+          #teamList .team-msg h2{font-weight:500;color:var(--muted)}
+          @media (max-width:420px){#teamList .item{grid-template-columns:1fr}#teamList .item-acts{justify-content:flex-start}}
+        </style>
         <div class="cta-row">
           <button type="button" class="cta ghost" id="btnNewFromList" data-i18n="mainTitle">Nueva tarea</button>
         </div>
@@ -256,6 +276,7 @@
 
   <div class="busy" id="busy" hidden><div class="busy-card" role="status"><span class="busy-title" data-i18n="working">Generando tu tarea…</span><span class="busy-time" id="busyTime" aria-hidden="true">0:00</span><span class="busy-long" id="busyLong" data-i18n="workingLong">Puede tardar unos minutos. Puedes salir de la app; te avisamos cuando esté lista.</span></div></div>
   <button type="button" id="siaRefresh" data-agent-refresh hidden></button>
+  <script src="normas/niif-context.js" defer></script>
   <script src="app.js" defer></script>
   <script src="sia-voice.js" defer></script>
   <script src="sia-agent.js" defer></script>

@@ -28,6 +28,7 @@
    "crea una paleta con fondo verde más oscuro y botones dorados",
    "cambia la paleta a Caribe Turquesa",
    "mis tareas",
+   "normas NIIF",
    "genera la tarea",
    "comparte por WhatsApp",
    "¿cuántas tareas me quedan?",
@@ -41,6 +42,7 @@
    "create a palette with a darker green background and gold buttons",
    "switch the palette to Caribe Turquesa",
    "my homework",
+   "IFRS standards",
    "generate the homework",
    "share on WhatsApp",
    "how many homework slots are left?",
@@ -108,6 +110,35 @@
    "action": {
     "type": "lang",
     "lang": "en"
+   }
+  },
+  {
+   "id": "niif",
+   "label": {
+    "en": "IFRS standards",
+    "es": "Normas NIIF"
+   },
+   "phrases": {
+    "en": [
+     "ifrs",
+     "ifrs standards",
+     "open the ifrs standards",
+     "show the ifrs standards",
+     "niif"
+    ],
+    "es": [
+     "normas niif",
+     "niif",
+     "normas",
+     "abre las normas niif",
+     "ver las normas niif",
+     "muestra las normas niif",
+     "normas internacionales"
+    ]
+   },
+   "action": {
+    "type": "nav",
+    "path": "normas/niif.html"
    }
   },
   {

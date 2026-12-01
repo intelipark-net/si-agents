@@ -31,7 +31,7 @@
   }
   // before agent.js boots (it reads le-agent-mute when it builds the panel)
   if (mode() === 'text') ls('le-agent-mute', '1');
-  if (mode() === 'voice') ls('le-agent-mute', '0');
+  if (mode() === 'voice' && ls('le-agent-mute') === null) ls('le-agent-mute', '0');   // v25: a speaker the student muted stays muted after reload
   if (mode()) document.documentElement.setAttribute('data-sia-mode', mode());
 
   /* ---------------- audio element + iOS unlock */
