@@ -762,6 +762,7 @@
   document.addEventListener('click', function (e) {
     var l = e.target && e.target.closest && e.target.closest('.lea-launch, .lea-handle');
     if (!l || !voiceOn()) return;
+    if (window.SIAVoice && SIAVoice.prime) SIAVoice.prime();   // v25-2: meter context made inside the tap (iOS)
     setTimeout(function () { if (window.LEAgent && LEAgent.isOpen() && !SIAVoice.listening() && !SIAVoice.speaking() && !turnBusy) micTurn(); }, 500);
   });
 
@@ -1019,7 +1020,13 @@
      or a second tap on the mic). iOS Safari repeats results in continuous mode ("Ayuda Ayuda"), so the text is
      rebuilt from the whole result list each time, finals only (interim shown live), with repeats removed. */
   var SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var srBroken = false, dict = null, SILENCE_MS = 1200;
+  var srBroken = false, dict = null, SILENCE_MS = 1200, NORESULT_MS = 6000, WEB_MAX_MS = 30000;
+  /* v25-2 (iPhone fix): on iPhone / iPad (every iOS browser is WebKit) Web Speech is NOT used. In a Home Screen app it is
+     not available at all, and on iOS 26-27 it starts (mic on) but never fires a result, an error or an end after an
+     <audio> element played, which left the panel on "Te escucho…" forever with nothing sent. iOS records with
+     MediaRecorder and transcribes in the cloud (backend 'stt'), the same path the voice-mode turns already use. */
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (IOS && window.SIAVoice && SIAVoice.canRecord && SIAVoice.canRecord()) srBroken = true;
   function canDictate() { return !!(SRC && !srBroken) || !!(window.SIAVoice && SIAVoice.canRecord && SIAVoice.canRecord()); }
   function inEl() { return document.querySelector('#lea-root .lea-in'); }
   function micEl() { return document.querySelector('#lea-root .lea-mic'); }
@@ -1055,6 +1062,7 @@
   }
   function dictToggle() {
     if (dict) { dictStop(); return; }
+    if (window.SIAVoice && SIAVoice.prime) SIAVoice.prime();   // v25-2: inside the tap (iOS)
     if (window.SIAVoice && SIAVoice.listening && SIAVoice.listening()) { SIAVoice.cancelListening(); }
     if (window.SIAVoice) SIAVoice.stop();
     if (SRC && !srBroken) dictWeb(); else dictCloud();
@@ -1106,7 +1114,7 @@
     r.lang = L() === 'en' ? 'en-US' : 'es-MX'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
     function heardText() { return cur.fin || cur.interim; }   // Safari does not always finalize the last words
     function end() {
-      if (done) return; done = true; clearTimeout(silT); if (me) clearTimeout(me.guard);
+      if (done) return; done = true; clearTimeout(silT); clearTimeout(wdT); clearTimeout(capT); if (me) clearTimeout(me.guard);
       if (dict === me) dict = null;
       dictUi(false);
       try { r.onresult = r.onerror = r.onend = null; r.abort(); } catch (e0) { }
@@ -1119,7 +1127,13 @@
       else voiceToast(tr('No te escuché. Toca el micrófono e inténtalo otra vez.', 'I did not hear you. Tap the mic and try again.'));
       syncMic();
     }
+    var gotResult = false;
+    // v25-2: a recognizer that never delivers anything (Safari bug) must not hang: after 6 s with no result switch to the
+    // cloud recorder; after 30 s stop and send whatever was heard
+    var wdT = setTimeout(function () { if (!done && !gotResult) { if (window.SIAVoice && SIAVoice.canRecord()) { srBroken = true; fallback = true; } end(); } }, NORESULT_MS);
+    var capT = setTimeout(function () { if (!done) end(); }, WEB_MAX_MS);
     r.onresult = function (e) {
+      gotResult = true;
       cur = transcriptOf(e.results);
       var shown = joinText(base, cur.fin + (cur.interim && cur.interim !== cur.fin ? ' ' + cur.interim : ''));
       inp.value = shown;
@@ -1136,7 +1150,7 @@
     r.onend = function () { end(); };
     var me = dict = { kind: 'web', rec: r, end: end };
     dictUi(true);
-    try { r.start(); } catch (e) { done = true; dict = null; dictUi(false); srBroken = true; dictCloud(); }
+    try { r.start(); } catch (e) { done = true; clearTimeout(wdT); clearTimeout(capT); dict = null; dictUi(false); srBroken = true; dictCloud(); }
   }
   function dictCloud() {
     var inp = inEl();
@@ -1144,7 +1158,7 @@
     var base = inp.value.trim();
     dict = { kind: 'cloud' };
     dictUi(true);
-    SIAVoice.listen({ silenceMs: SILENCE_MS, noSpeechMs: 7000, maxMs: 45000 }).then(function (r) {
+    SIAVoice.listen({ silenceMs: SILENCE_MS, noSpeechMs: 7000, maxMs: 45000, ui: false }).then(function (r) {   // v25-2: one banner (ours), not two
       dict = null; dictUi(false);
       if (r && r.text && sendVoice(base, r.text)) return;
       if (r && r.error === 'cancelled') return;
