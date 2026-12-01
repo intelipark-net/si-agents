@@ -167,3 +167,12 @@
 #lea-root .sia-confirm-btns button{flex:1;min-height:44px;border-radius:12px;font:700 15px/1 "Poppins",sans-serif;cursor:pointer}
 #lea-root .sia-confirm-no{background:#fff;color:#163A5F;border:1px solid #c9d3dc}
 #lea-root .sia-confirm-yes{background:#c8432b;color:#fff;border:1px solid #c8432b}
+/* v25 voice command: listening banner above the input bar */
+#lea-root .sia-listening{display:flex;align-items:center;gap:8px;margin:0 12px 6px;padding:8px 12px;border-radius:12px;background:rgba(200,67,43,.94);color:#fff;font:600 14px/1.25 "Poppins",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#lea-root .sia-listening[hidden]{display:none!important}
+#lea-root .sia-ldot{width:10px;height:10px;border-radius:50%;background:#fff;flex:none;animation:sia-ldot 1s infinite}
+@keyframes sia-ldot{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){#lea-root .sia-ldot{animation:none}}
+/* v25: toasts use the full width they need and sit above the input bar while the panel is open */
+.sia-toast{width:max-content;text-align:center}
+html.lea-open .sia-toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}

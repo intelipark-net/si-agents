@@ -19,6 +19,7 @@
       menuClose: 'Cerrar',
       menuTitle: 'Hojas de estilo',
       menuGuide: 'Cómo hacer una hoja de estilo',
+      menuNiif: 'Normas NIIF',
       menuTemplate: 'Plantilla CSS',
       menuAppPalettes: 'Paletas de la app',
       menuPdfPalettes: 'Paletas del PDF',
@@ -36,6 +37,8 @@
       download: 'Descargar PDF', share: 'Compartir por WhatsApp',
       listTitle: 'Mis tareas', listLede: 'PDFs hechos en este navegador.',
       open: 'Abrir', emptyList: 'Aún no hay tareas en este navegador.',
+      teamTitle: 'Tareas de prueba del equipo', teamLede: 'Ejercicios de Cielo resueltos por SI Agents. Los ve todo el equipo.',
+      teamEmpty: 'No se pudieron cargar las tareas de prueba.', teamLoading: 'Cargando tareas de prueba…', openPdf: 'Abrir PDF', teamEj: 'Ejercicio {n} de Cielo',
       capTitle: 'Llegaste al límite de {cap} tareas',
       capLede: 'Usaste las {cap} tareas de este navegador. Pide 10 más (se aprueban al instante) o conecta tu propio agente.',
       capLimitTitle: 'Límite de {max} tareas alcanzado',
@@ -110,6 +113,7 @@
       menuClose: 'Close',
       menuTitle: 'Style sheets',
       menuGuide: 'How to make a style sheet',
+      menuNiif: 'IFRS standards (NIIF)',
       menuTemplate: 'CSS template',
       menuAppPalettes: 'App palettes',
       menuPdfPalettes: 'PDF palettes',
@@ -127,6 +131,8 @@
       download: 'Download PDF', share: 'Share to WhatsApp',
       listTitle: 'My homework', listLede: 'PDFs made in this browser.',
       open: 'Open', emptyList: 'No homework in this browser yet.',
+      teamTitle: 'Team test homework', teamLede: "Cielo's exercises solved by SI Agents. The whole team sees these.",
+      teamEmpty: 'Could not load the test homework.', teamLoading: 'Loading test homework…', openPdf: 'Open PDF', teamEj: "Cielo's exercise {n}",
       capTitle: 'You have used all {cap} homework slots',
       capLede: 'You used the {cap} homework slots of this browser. Ask for 10 more (approved instantly) or connect your own agent.',
       capLimitTitle: 'Limit of {max} homework reached',
@@ -1266,14 +1272,16 @@
     if (!prompt) { showError(t('promptHint')); return; }
     askNotifyPermission();
     setBusy(true);
+    // NIIF/IFRS: matching norms (normas/normas.json) go with the prompt so the homework cites the right standard
+    var normsReady = window.SIANorms ? window.SIANorms.augment(prompt, lang()) : Promise.resolve({ prompt: prompt, codes: [] });
     styleReady.then(function () {
-      return Promise.all([Promise.all(files.map(readFile)), prepareStyle()]);
+      return Promise.all([Promise.all(files.map(readFile)), prepareStyle(), normsReady]);
     }).then(function (pair) {
       var payload = {
         browserId: browserId(),
         name: document.getElementById('sia-name').value.trim(),
         studentKey: studentKey(),
-        prompt: prompt,
+        prompt: (pair[2] && pair[2].prompt) || prompt,
         lang: lang(),
         styleName: styleName || paletteLabel(),
         files: pair[0],
@@ -1366,12 +1374,57 @@
         ul.appendChild(li);
       });
     }
+    renderTeam();
     show('list');
+  }
+  /* Team test homework: curated static team-tasks.json (same folder), shown to everyone under "Mis tareas". */
+  var teamTasks = null;
+  function teamItem(text, cls) {
+    var li = document.createElement('li');
+    li.className = 'item' + (cls ? ' ' + cls : '');
+    li.innerHTML = '<div><h2></h2></div>';
+    li.querySelector('h2').textContent = text;
+    return li;
+  }
+  function renderTeam() {
+    var ul = document.getElementById('teamList');
+    if (!ul) return;
+    if (teamTasks === null) {
+      ul.innerHTML = '';
+      ul.appendChild(teamItem(t('teamLoading'), 'team-msg'));
+      loadTeam();
+      return;
+    }
+    ul.innerHTML = '';
+    if (!teamTasks.length) { ul.appendChild(teamItem(t('teamEmpty'), 'team-msg')); return; }
+    teamTasks.forEach(function (it) {
+      var li = document.createElement('li');
+      li.className = 'item team';
+      li.innerHTML = '<div><p class="meta team-ej"></p><h2></h2><p class="meta team-sum"></p><p class="meta team-date"></p></div><div class="item-acts"><a target="_blank" rel="noopener" class="open"></a></div>';
+      li.querySelector('.team-ej').textContent = t('teamEj', { n: it.ej });
+      li.querySelector('h2').textContent = it.title || it.prompt || '';
+      li.querySelector('.team-sum').textContent = it.summary || '';
+      li.querySelector('.team-date').textContent = it.dateLabel || it.date || '';
+      var a = li.querySelector('.open');
+      a.href = /^https:\/\/drive\.google\.com\//.test(it.pdfUrl || '') ? it.pdfUrl : '#';
+      a.textContent = t('openPdf');
+      ul.appendChild(li);
+    });
+  }
+  var teamLoading = false;
+  function loadTeam() {
+    if (teamLoading) return;
+    teamLoading = true;
+    fetch('team-tasks.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (d) { teamTasks = (d && Array.isArray(d.items)) ? d.items : []; })
+      .catch(function () { teamTasks = []; })
+      .then(function () { teamLoading = false; renderTeam(); });
   }
   function openList() {
     siaApi('list', { browserId: browserId() })
       .then(function (res) { renderList((res && res.items) || []); })
-      .catch(function () { show('list'); });
+      .catch(function () { renderList([]); });
   }
 
   document.getElementById('btnSaveKey').addEventListener('click', function () {
