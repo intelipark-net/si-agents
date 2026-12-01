@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00112D">
+<title>Cómo preparar tu propia hoja de estilo · SI Agents</title>
+<link rel="icon" href="../icons/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&family=Roboto+Flex:opsz,wght@8..144,300..700&display=swap">
+<style>
+:root{
+  --top:#00112D;--bottom:#1A2613;--panel:#0B334F;--accent:#CB9A47;--accent2:#0CB3C7;--button:#FECE61;--text:#FFFFFF;
+  --muted:rgba(255,255,255,.74);--line:rgba(203,154,71,.38);--card:rgba(11,51,79,.72);
+  --pad:clamp(16px,4.5vw,32px);
+  --serif:"Inria Serif",Georgia,"Times New Roman",serif;
+  --sans:"Roboto Flex",Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--top);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;
+  background:linear-gradient(180deg,var(--top) 0%,#05202f 45%,var(--bottom) 100%) fixed;overflow-x:hidden}
+a{color:var(--accent2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad) 10px;
+  background:rgba(0,17,45,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(11,51,79,.7);color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
+.wordmark{margin:0;font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.01em}
+.wordmark .ag{color:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:18px var(--pad) calc(48px + env(safe-area-inset-bottom,0px))}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(28px,8vw,40px);line-height:1.12;margin:6px 0 10px;color:var(--text)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);margin:0 0 14px}
+.default-pill{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.default-pill .bar{flex:none;display:flex;border-radius:8px;overflow:hidden;height:28px;width:98px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.default-pill .bar i{flex:1}
+.default-pill p{margin:0;font-size:14px}
+.default-pill strong{color:var(--button)}
+.divider{display:flex;align-items:center;gap:10px;margin:28px 0 6px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.divider i{width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+section{scroll-margin-top:80px}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(22px,6vw,28px);line-height:1.2;margin:14px 0 10px;color:var(--accent)}
+h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:50%;
+  background:var(--button);color:var(--top);font-family:var(--sans);font-size:17px;vertical-align:3px}
+p{margin:0 0 12px}
+strong{font-weight:700}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.9em}
+.toc{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
+.toc a{display:inline-flex;min-height:36px;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);
+  color:var(--text);text-decoration:none;font-size:13.5px;background:rgba(11,51,79,.5)}
+.vars,.styles,.formats,.tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.var{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.sw{flex:none;width:52px;height:52px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.35),inset 0 0 0 1px rgba(0,0,0,.25)}
+.var-body{min-width:0}
+.var-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 2px}
+.vname{color:var(--button);font-weight:700;font-size:15px}
+.hex{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted)}
+.var-where{margin:0;font-size:14.5px}
+.note{padding:12px 14px;border-radius:14px;border-left:4px solid var(--accent2);background:rgba(12,179,199,.1);font-size:14.5px}
+.note.warn{border-left-color:var(--button);background:rgba(254,206,97,.1)}
+.formats li,.tips li{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.formats li strong:first-child,.tips li strong:first-child{color:var(--button)}
+.ext{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12.5px;color:var(--muted)}
+.code-card{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#06192a}
+.code-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.code-bar .fn{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--button)}
+.code-actions{display:flex;gap:8px}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;
+  font:600 14.5px var(--sans);text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn.primary{background:var(--button);color:var(--top)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+pre{margin:0;padding:14px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6;color:#E8F4FA;-webkit-overflow-scrolling:touch}
+.more-dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 56px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--accent);color:var(--top);font-weight:700;font-size:15px}
+ol.steps li strong:first-child{color:var(--button)}
+.kbd{display:inline-block;padding:0 8px;border-radius:8px;background:rgba(254,206,97,.16);border:1px solid rgba(254,206,97,.45);color:var(--button);font-weight:600;white-space:nowrap}
+.style{padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.style-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.style h3{margin:0;font-family:var(--serif);font-size:19px;line-height:1.2}
+.badge{flex:none;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(255,255,255,.12);color:var(--text)}
+.badge.def{background:var(--button);color:var(--top)}
+.mini{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;margin-bottom:10px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.mini-t{font-family:var(--serif);font-weight:700;font-size:18px;flex:none}
+.mini-card{flex:1;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:baseline;padding:8px 10px;border-radius:9px;font-size:12.5px}
+.mini-s{grid-column:1/-1;font-weight:700}
+.mini-n{font-weight:800;font-size:15px}
+.chips{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.chip{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:rgba(0,17,45,.45)}
+.chip.wide{grid-column:1/-1}
+.chip .dot{grid-row:1/3;width:26px;height:26px;border-radius:7px;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.chip .cl{font-size:11.5px;color:var(--muted);line-height:1.2}
+.chip .cv{font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:600;color:var(--accent2)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;
+  padding:10px 18px;border-radius:999px;background:var(--button);color:var(--top);font-weight:700;font-size:14px;transition:.2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{margin-top:32px;text-align:center;color:var(--muted);font-size:13px}
+@media (min-width:640px){ .styles{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" aria-label="Volver a SI Agents"><span aria-hidden="true">‹</span> Volver</a>
+  <p class="wordmark"><span>SI</span> <span class="ag">Agents</span></p>
+</header>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <h1 id="t">Cómo preparar tu propia <em>hoja de estilo</em></h1>
+    <p class="lede">Esta guía explica cómo cambiar los colores del PDF que te entrega SI Agents. También puedes elegir uno de los 5 estilos listos de la lista.</p>
+    <div class="default-pill">
+      <span class="bar" aria-hidden="true"><i style="background:#00112D"></i><i style="background:#0B334F"></i><i style="background:#CB9A47"></i><i style="background:#FECE61"></i><i style="background:#0CB3C7"></i></span>
+      <p>Si no subes nada, la app usa el estilo por defecto <strong>SI Agents – Verde Selva (Valeria)</strong>.</p>
+    </div>
+    <nav aria-label="Secciones"><ul class="toc">
+      <li><a href="#que-es">Qué es</a></li><li><a href="#colores">Los 7 colores</a></li><li><a href="#formatos">Formatos</a></li>
+      <li><a href="#plantilla">Ejemplo .css</a></li><li><a href="#pasos">Paso a paso</a></li><li><a href="#subir">Subirla</a></li>
+      <li><a href="#consejos">Consejos</a></li><li><a href="#estilos">Estilos listos</a></li>
+    </ul></nav>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="que-es">
+    <h2><span class="n">1</span>¿Qué es una hoja de estilo?</h2>
+    <p>Es un archivo de texto pequeño (termina en <strong>.css</strong>) que le dice a la app <strong>qué colores usar</strong> en tu tarea. Una hoja de estilo no cambia el contenido, solo los colores.</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="colores">
+    <h2><span class="n">2</span>¿Qué controla en tu PDF?</h2>
+    <p>La app lee <strong>7 colores</strong>. Cada uno se usa en un lugar fijo del PDF. Las muestras son los colores del estilo por defecto.</p>
+    <ul class="vars">
+<li class="var">
+  <span class="sw" style="background:#00112D" aria-hidden="true"></span>
+  <div class="var-body">
+    <p class="var-head"><code class="vname">--pdf-top</code><span class="hex">#00112D</span></p>
+    <p class="var-where">Fondo de la página, parte de arriba (también la portada).</p>
+  </div>
+</li>
+<li class="var">
+  <span class="sw" style="background:#1A2613" aria-hidden="true"></span>
+  <div class="var-body">
+    <p class="var-head"><code class="vname">--pdf-bottom</code><span class="hex">#1A2613</span></p>
+    <p class="var-where">Fondo de la página, parte de abajo. Entre los dos se forma un degradado.</p>
+  </div>
+</li>
+<li class="var">
+  <span class="sw" style="background:#0B334F" aria-hidden="true"></span>
+  <div class="var-body">
+    <p class="var-head"><code class="vname">--pdf-panel</code><span class="hex">#0B334F</span></p>
+    <p class="var-where">Tarjetas, tablas, recuadros de la portada y filas de tabla.</p>
+  </div>
+</li>
+<li class="var">
+  <span class="sw" style="background:#CB9A47" aria-hidden="true"></span>
+  <div class="var-body">
+    <p class="var-head"><code class="vname">--pdf-accent</code><span class="hex">#CB9A47</span></p>
+    <p class="var-where">Títulos, «Agents» del encabezado, encabezados de tabla y marcos.</p>
+  </div>
+</li>
+<li class="var">
+  <span class="sw" style="background:#0CB3C7" aria-hidden="true"></span>
+  <div class="var-body">
+    <p class="var-head"><code class="vname">--pdf-accent2</code><span class="hex">#0CB3C7</span></p>
+    <p class="var-where">Subtítulos de sección («2. Supuestos», «6. Notas»), líneas y la ola del pie de página.</p>
+  </div>
+</li>
+<li class="var">
+  <span class="sw" style="background:#FECE61" aria-hidden="true"></span>
+  <div class="var-body">
+    <p class="var-head"><code class="vname">--pdf-button</code><span class="hex">#FECE61</span></p>
+    <p class="var-where">Cifras destacadas, totales de tabla, «Puntos clave» y el botón.</p>
+  </div>
+</li>
+<li class="var">
+  <span class="sw" style="background:#FFFFFF" aria-hidden="true"></span>
+  <div class="var-body">
+    <p class="var-head"><code class="vname">--pdf-text</code><span class="hex">#FFFFFF</span></p>
+    <p class="var-where">Texto normal y datos de las tablas.</p>
+  </div>
+</li>
+    </ul>
+    <p class="note" style="margin-top:12px"><strong>Lo que todavía no se puede cambiar:</strong> las fuentes (el PDF siempre usa Inria Serif para títulos y Roboto Flex para el texto), el logo y el acomodo de la portada. Si los escribes en tu archivo, la app los ignora sin romper nada.</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="formatos">
+    <h2><span class="n">3</span>Formatos que acepta la app</h2>
+    <ul class="formats">
+      <li><strong>.css</strong> <span class="ext">recomendado</span><br>La app lee los colores exactos que escribas.</li>
+      <li><strong>.txt</strong> con el mismo contenido que un .css. Funciona igual.</li>
+      <li><strong>Imagen (.png, .jpg) o PDF</strong> de algo cuyo estilo te guste, por ejemplo un póster. El agente mira la imagen y saca una paleta parecida. Es menos exacto que un .css.</li>
+      <li><strong>Tamaño máximo:</strong> 200 KB para .css o .txt, y 5 MB para imagen o PDF.</li>
+    </ul>
+    <p class="note warn" style="margin-top:10px"><strong>No uses Word (.doc o .docx).</strong> El selector te deja elegirlos, pero hoy la app no saca colores de ellos y se queda con el estilo por defecto.</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="plantilla">
+    <h2><span class="n">4</span>Ejemplo listo para copiar</h2>
+    <p>Este es el estilo por defecto, Verde Selva. Cópialo o descárgalo, cambia los 7 códigos y guárdalo como <code>mi-estilo.css</code>.</p>
+    <div class="code-card">
+      <div class="code-bar">
+        <span class="fn">ejemplo_hoja_de_estilo.css</span>
+        <span class="code-actions">
+          <button type="button" class="btn ghost" id="copyBtn">Copiar</button>
+          <a class="btn primary" href="ejemplo_hoja_de_estilo.css" download="mi-estilo.css" id="dlBtn">Descargar</a>
+        </span>
+      </div>
+      <pre id="exampleCss"><code>/* SI Agents · Hoja de estilo de ejemplo
+   Estilo por defecto: SI Agents – Verde Selva (Valeria)
+   Cambia SOLO los 7 colores (formato #RRGGBB), guarda el archivo como
+   mi-estilo.css y súbelo en "Hoja de estilo". */
+:root {
+  --pdf-top:     #00112D;  /* Fondo de la página (arriba) */
+  --pdf-bottom:  #1A2613;  /* Fondo de la página (abajo) */
+  --pdf-panel:   #0B334F;  /* Tarjetas, tablas y recuadros */
+  --pdf-accent:  #CB9A47;  /* Títulos y encabezados de tabla */
+  --pdf-accent2: #0CB3C7;  /* Subtítulos de sección y líneas */
+  --pdf-button:  #FECE61;  /* Cifras destacadas, totales y botón */
+  --pdf-text:    #FFFFFF;  /* Texto normal */
+}
+</code></pre>
+    </div>
+    <div class="more-dl">
+      <a class="btn ghost" href="plantilla_hoja_de_estilo.css" download="plantilla_hoja_de_estilo.css">Plantilla en blanco (.css)</a>
+      <a class="btn ghost" href="si-agents_verde-selva.css" download="si-agents_verde-selva.css">Verde Selva completo (.css)</a>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="pasos">
+    <h2><span class="n">5</span>Paso a paso</h2>
+    <ol class="steps">
+      <li><strong>Elige tu paleta.</strong> Busca una en <a href="https://colorhunt.co" target="_blank" rel="noopener">Color Hunt</a>, <a href="https://coolors.co/palettes/trending" target="_blank" rel="noopener">Coolors</a> o <a href="https://color.adobe.com/es/explore" target="_blank" rel="noopener">Adobe Color</a>. Copia los códigos que empiezan con <code>#</code>.</li>
+      <li><strong>Abre un editor de texto sencillo.</strong> Puede ser el Bloc de notas (Windows), TextEdit en modo texto sin formato (Mac) o una app de notas que guarde .txt en el celular. No uses Word.</li>
+      <li><strong>Pega el ejemplo</strong> y cambia los 7 códigos. Usa siempre 6 caracteres después del <code>#</code>, por ejemplo <code>#1B262C</code>.</li>
+      <li><strong>Guarda el archivo</strong> con un nombre que termine en <code>.css</code>, por ejemplo <code>estilo-ana.css</code>. Si tu editor solo guarda <code>.txt</code>, también funciona.</li>
+      <li><strong>Revisa el contraste.</strong> Antes de subirlo, pon tu color de texto y tu color de fondo en el <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">verificador de contraste de WebAIM</a>. Debe decir <strong>Pass</strong> en «WCAG AA» (4.5:1 o más). Revisa también <code>--pdf-accent</code> y <code>--pdf-button</code> contra tu fondo y tu panel, porque también son texto.</li>
+      <li><strong>Súbelo a la app</strong> (ver la sección 6) y genera tu tarea.</li>
+      <li><strong>Revisa el PDF.</strong> Si algo no se lee bien, ajusta el color y vuelve a subir el archivo.</li>
+    </ol>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="subir">
+    <h2><span class="n">6</span>Cómo subirla a la app</h2>
+    <ol class="steps">
+      <li>Abre SI Agents y llena tus archivos y tu prompt como siempre.</li>
+      <li>Busca el recuadro <span class="kbd">✦ Hoja de estilo</span>. En el chat de Ix Ajaw también puedes tocar <span class="kbd">+</span> y elegir <span class="kbd">Hoja de estilo</span>.</li>
+      <li><strong>En computadora:</strong> arrastra tu archivo <code>.css</code> desde la carpeta y suéltalo dentro del recuadro. <strong>En celular:</strong> toca el recuadro y elige el archivo.</li>
+      <li>El nombre de tu archivo aparece en el recuadro en lugar de «SI Agents – Verde Selva (Valeria)». Eso confirma que se cargó.</li>
+      <li>Toca <span class="kbd">Generar tarea</span>. Tu estilo se aplica encima del estilo elegido, así que tus colores siempre ganan.</li>
+    </ol>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="consejos">
+    <h2><span class="n">7</span>Consejos</h2>
+    <ul class="tips">
+      <li><strong>Fondo claro, texto oscuro (o al revés).</strong> Nunca pongas texto gris claro sobre fondo blanco ni azul marino sobre negro.</li>
+      <li><strong>No hace falta poner los 7 colores.</strong> Si solo cambias algunos, la app conserva los del estilo por defecto para el resto. Si solo pones el fondo, la app elige sola un texto blanco o casi negro para que se lea.</li>
+      <li><strong>Dos colores de fondo parecidos</strong> (<code>--pdf-top</code> y <code>--pdf-bottom</code>) se ven más elegantes que dos muy distintos.</li>
+      <li><strong>El panel debe parecerse al fondo</strong>, pero un poco más claro o más oscuro, para que las tablas se distingan.</li>
+      <li><strong>Para títulos, usa un solo color fuerte</strong> de tu paleta (<code>--pdf-accent</code>) y repítelo.</li>
+      <li><strong>Prueba primero con un estilo de la lista</strong> y luego cambia uno o dos colores. Los 5 estilos listos también son archivos .css que puedes descargar y editar.</li>
+      <li><strong>Si algo sale mal,</strong> borra la hoja (o vuelve a cargar la página) y la app regresa al estilo por defecto.</li>
+    </ul>
+  </section>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="estilos">
+    <h2><span class="n">8</span>Estilos listos en la lista</h2>
+    <p>El estilo por defecto y los 5 estilos listos. Cada tarjeta muestra cómo se ve un pedazo del PDF con esos colores.</p>
+    <ul class="styles">
+<li class="style">
+  <div class="style-head">
+    <h3>SI Agents – Verde Selva (Valeria)</h3>
+    <span class="badge def">Por defecto</span>
+  </div>
+  <div class="mini" style="background:linear-gradient(180deg,#00112D,#1A2613);color:#FFFFFF" aria-hidden="true">
+    <span class="mini-t" style="color:#CB9A47">Tarea 1</span>
+    <span class="mini-card" style="background:#0B334F;color:#FFFFFF">
+      <span class="mini-s" style="color:#0CB3C7">2. Supuestos</span>
+      <span class="mini-l">Total</span><span class="mini-n" style="color:#FECE61">$12,500</span>
+    </span>
+  </div>
+  <ul class="chips">
+    <li class="chip wide"><span class="dot" style="background:linear-gradient(135deg,#00112D 50%,#1A2613 50%)" aria-hidden="true"></span><span class="cl">Fondo</span><span class="cv">#00112D → #1A2613</span></li>
+    <li class="chip"><span class="dot" style="background:#0B334F" aria-hidden="true"></span><span class="cl">Panel</span><span class="cv">#0B334F</span></li>
+    <li class="chip"><span class="dot" style="background:#CB9A47" aria-hidden="true"></span><span class="cl">Títulos</span><span class="cv">#CB9A47</span></li>
+    <li class="chip"><span class="dot" style="background:#FECE61" aria-hidden="true"></span><span class="cl">Acento</span><span class="cv">#FECE61</span></li>
+    <li class="chip"><span class="dot" style="background:#FFFFFF" aria-hidden="true"></span><span class="cl">Texto</span><span class="cv">#FFFFFF</span></li>
+  </ul>
+  <a class="dl" href="si-agents_verde-selva.css" download="si-agents_verde-selva.css">Descargar si-agents_verde-selva.css</a>
+</li>
+<li class="style">
+  <div class="style-head">
+    <h3>Rosa Melocotón</h3>
+    <span class="badge ">Chicas</span>
+  </div>
+  <div class="mini" style="background:linear-gradient(180deg,#FFF5E4,#FFD1D1);color:#3D2328" aria-hidden="true">
+    <span class="mini-t" style="color:#A3243C">Tarea 1</span>
+    <span class="mini-card" style="background:#FFE3E1;color:#3D2328">
+      <span class="mini-s" style="color:#9A3650">2. Supuestos</span>
+      <span class="mini-l">Total</span><span class="mini-n" style="color:#A8283F">$12,500</span>
+    </span>
+  </div>
+  <ul class="chips">
+    <li class="chip wide"><span class="dot" style="background:linear-gradient(135deg,#FFF5E4 50%,#FFD1D1 50%)" aria-hidden="true"></span><span class="cl">Fondo</span><span class="cv">#FFF5E4 → #FFD1D1</span></li>
+    <li class="chip"><span class="dot" style="background:#FFE3E1" aria-hidden="true"></span><span class="cl">Panel</span><span class="cv">#FFE3E1</span></li>
+    <li class="chip"><span class="dot" style="background:#A3243C" aria-hidden="true"></span><span class="cl">Títulos</span><span class="cv">#A3243C</span></li>
+    <li class="chip"><span class="dot" style="background:#A8283F" aria-hidden="true"></span><span class="cl">Acento</span><span class="cv">#A8283F</span></li>
+    <li class="chip"><span class="dot" style="background:#3D2328" aria-hidden="true"></span><span class="cl">Texto</span><span class="cv">#3D2328</span></li>
+  </ul>
+  <a class="dl" href="si-agents_rosa-melocoton.css" download="si-agents_rosa-melocoton.css">Descargar si-agents_rosa-melocoton.css</a>
+</li>
+<li class="style">
+  <div class="style-head">
+    <h3>Rosa Algodón</h3>
+    <span class="badge ">Chicas</span>
+  </div>
+  <div class="mini" style="background:linear-gradient(180deg,#F9F5F6,#FDCEDF);color:#3A2430" aria-hidden="true">
+    <span class="mini-t" style="color:#8E2453">Tarea 1</span>
+    <span class="mini-card" style="background:#F8E8EE;color:#3A2430">
+      <span class="mini-s" style="color:#913660">2. Supuestos</span>
+      <span class="mini-l">Total</span><span class="mini-n" style="color:#9C2760">$12,500</span>
+    </span>
+  </div>
+  <ul class="chips">
+    <li class="chip wide"><span class="dot" style="background:linear-gradient(135deg,#F9F5F6 50%,#FDCEDF 50%)" aria-hidden="true"></span><span class="cl">Fondo</span><span class="cv">#F9F5F6 → #FDCEDF</span></li>
+    <li class="chip"><span class="dot" style="background:#F8E8EE" aria-hidden="true"></span><span class="cl">Panel</span><span class="cv">#F8E8EE</span></li>
+    <li class="chip"><span class="dot" style="background:#8E2453" aria-hidden="true"></span><span class="cl">Títulos</span><span class="cv">#8E2453</span></li>
+    <li class="chip"><span class="dot" style="background:#9C2760" aria-hidden="true"></span><span class="cl">Acento</span><span class="cv">#9C2760</span></li>
+    <li class="chip"><span class="dot" style="background:#3A2430" aria-hidden="true"></span><span class="cl">Texto</span><span class="cv">#3A2430</span></li>
+  </ul>
+  <a class="dl" href="si-agents_rosa-algodon.css" download="si-agents_rosa-algodon.css">Descargar si-agents_rosa-algodon.css</a>
+</li>
+<li class="style">
+  <div class="style-head">
+    <h3>Rosa Lavanda</h3>
+    <span class="badge ">Chicas</span>
+  </div>
+  <div class="mini" style="background:linear-gradient(180deg,#F6F6F6,#FFE2E2);color:#2E2C40" aria-hidden="true">
+    <span class="mini-t" style="color:#5B5878">Tarea 1</span>
+    <span class="mini-card" style="background:#FFFFFF;color:#2E2C40">
+      <span class="mini-s" style="color:#A8324F">2. Supuestos</span>
+      <span class="mini-l">Total</span><span class="mini-n" style="color:#9E3A5A">$12,500</span>
+    </span>
+  </div>
+  <ul class="chips">
+    <li class="chip wide"><span class="dot" style="background:linear-gradient(135deg,#F6F6F6 50%,#FFE2E2 50%)" aria-hidden="true"></span><span class="cl">Fondo</span><span class="cv">#F6F6F6 → #FFE2E2</span></li>
+    <li class="chip"><span class="dot" style="background:#FFFFFF" aria-hidden="true"></span><span class="cl">Panel</span><span class="cv">#FFFFFF</span></li>
+    <li class="chip"><span class="dot" style="background:#5B5878" aria-hidden="true"></span><span class="cl">Títulos</span><span class="cv">#5B5878</span></li>
+    <li class="chip"><span class="dot" style="background:#9E3A5A" aria-hidden="true"></span><span class="cl">Acento</span><span class="cv">#9E3A5A</span></li>
+    <li class="chip"><span class="dot" style="background:#2E2C40" aria-hidden="true"></span><span class="cl">Texto</span><span class="cv">#2E2C40</span></li>
+  </ul>
+  <a class="dl" href="si-agents_rosa-lavanda.css" download="si-agents_rosa-lavanda.css">Descargar si-agents_rosa-lavanda.css</a>
+</li>
+<li class="style">
+  <div class="style-head">
+    <h3>Azul Noche</h3>
+    <span class="badge ">Chicos</span>
+  </div>
+  <div class="mini" style="background:linear-gradient(180deg,#1B262C,#0F4C75);color:#FFFFFF" aria-hidden="true">
+    <span class="mini-t" style="color:#7CC4F2">Tarea 1</span>
+    <span class="mini-card" style="background:#13364F;color:#FFFFFF">
+      <span class="mini-s" style="color:#9AD0F5">2. Supuestos</span>
+      <span class="mini-l">Total</span><span class="mini-n" style="color:#BBE1FA">$12,500</span>
+    </span>
+  </div>
+  <ul class="chips">
+    <li class="chip wide"><span class="dot" style="background:linear-gradient(135deg,#1B262C 50%,#0F4C75 50%)" aria-hidden="true"></span><span class="cl">Fondo</span><span class="cv">#1B262C → #0F4C75</span></li>
+    <li class="chip"><span class="dot" style="background:#13364F" aria-hidden="true"></span><span class="cl">Panel</span><span class="cv">#13364F</span></li>
+    <li class="chip"><span class="dot" style="background:#7CC4F2" aria-hidden="true"></span><span class="cl">Títulos</span><span class="cv">#7CC4F2</span></li>
+    <li class="chip"><span class="dot" style="background:#BBE1FA" aria-hidden="true"></span><span class="cl">Acento</span><span class="cv">#BBE1FA</span></li>
+    <li class="chip"><span class="dot" style="background:#FFFFFF" aria-hidden="true"></span><span class="cl">Texto</span><span class="cv">#FFFFFF</span></li>
+  </ul>
+  <a class="dl" href="si-agents_azul-noche.css" download="si-agents_azul-noche.css">Descargar si-agents_azul-noche.css</a>
+</li>
+<li class="style">
+  <div class="style-head">
+    <h3>Azul Acero</h3>
+    <span class="badge ">Chicos</span>
+  </div>
+  <div class="mini" style="background:linear-gradient(180deg,#F9F7F7,#DBE2EF);color:#1B2533" aria-hidden="true">
+    <span class="mini-t" style="color:#112D4E">Tarea 1</span>
+    <span class="mini-card" style="background:#FFFFFF;color:#1B2533">
+      <span class="mini-s" style="color:#2F5F96">2. Supuestos</span>
+      <span class="mini-l">Total</span><span class="mini-n" style="color:#112D4E">$12,500</span>
+    </span>
+  </div>
+  <ul class="chips">
+    <li class="chip wide"><span class="dot" style="background:linear-gradient(135deg,#F9F7F7 50%,#DBE2EF 50%)" aria-hidden="true"></span><span class="cl">Fondo</span><span class="cv">#F9F7F7 → #DBE2EF</span></li>
+    <li class="chip"><span class="dot" style="background:#FFFFFF" aria-hidden="true"></span><span class="cl">Panel</span><span class="cv">#FFFFFF</span></li>
+    <li class="chip"><span class="dot" style="background:#112D4E" aria-hidden="true"></span><span class="cl">Títulos</span><span class="cv">#112D4E</span></li>
+    <li class="chip"><span class="dot" style="background:#112D4E" aria-hidden="true"></span><span class="cl">Acento</span><span class="cv">#112D4E</span></li>
+    <li class="chip"><span class="dot" style="background:#1B2533" aria-hidden="true"></span><span class="cl">Texto</span><span class="cv">#1B2533</span></li>
+  </ul>
+  <a class="dl" href="si-agents_azul-acero.css" download="si-agents_azul-acero.css">Descargar si-agents_azul-acero.css</a>
+</li>
+    </ul>
+  </section>
+
+  <footer><a class="back" href="../"><span aria-hidden="true">‹</span> Volver a SI Agents</a></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn'), toast = document.getElementById('toast'), t;
+  function show(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(t); t = setTimeout(function () { toast.classList.remove('on'); }, 1800); }
+  function fallback(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  btn.addEventListener('click', function () {
+    var text = document.getElementById('exampleCss').textContent;
+    var done = function () { btn.textContent = 'Copiado ✓'; show('Copiado. Pégalo en un archivo nuevo.'); setTimeout(function () { btn.textContent = 'Copiar'; }, 2000); };
+    var fail = function () { if (fallback(text)) done(); else show('No se pudo copiar. Usa Descargar.'); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fail); else fail();
+  });
+})();
+</script>
+</body>
+</html>
