@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>UTT Parking v2 · estudiantes · proyecto completo</title>
+<style>
+:root{--b:#295BA7;--g:#ECB842;--gd:#E0922F;--ink:#1d2733;--mut:#5b6673;--bg:#f5f7fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Roboto,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+header{background:linear-gradient(135deg,#295BA7,#65A8DE);color:#fff;padding:18px 16px 26px}
+.hero{max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(24px,6vw,40px);line-height:1.15;margin:8px 0}
+.hero p{max-width:780px;opacity:.96;margin:6px 0}
+.chip{display:inline-block;background:var(--g);color:#3b2a00;font-weight:700;border-radius:14px;padding:3px 10px;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e3e7ee;overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;padding:11px 12px;color:var(--b);text-decoration:none;font-weight:600;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:0 14px 40px}
+section{background:#fff;border-radius:14px;box-shadow:0 1px 6px rgba(20,40,80,.08);padding:18px 16px;margin:18px 0;scroll-margin-top:50px}
+h2{color:var(--b);margin:0 0 10px;font-size:22px}h3{margin:16px 0 6px;font-size:17px}
+p{margin:8px 0}
+.btn{display:inline-block;background:var(--b);color:#fff;border-radius:8px;padding:9px 14px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:15px;font-family:inherit}
+.btn.alt{background:#fff;color:var(--b);border:1px solid var(--b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+figure{margin:0}figure img{width:100%;border-radius:10px;display:block;background:#eee}
+figcaption{font-size:13px;color:var(--mut);margin-top:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{border:1px solid #e3e7ee;border-radius:12px;padding:12px;border-left:5px solid var(--g)}
+.kpi b{display:block;font-size:20px;color:var(--b)}.kpi span{font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid #eaedf2;text-align:left;vertical-align:top}th{background:#f1f4f9}
+td.n,th.n{text-align:right;white-space:nowrap}.tw{overflow-x:auto}
+.est{display:inline-block;background:#fff4d6;color:#7a5600;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;vertical-align:middle}
+.pend{display:inline-block;background:#fde8e8;color:#8a1c1c;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700}
+.warn{background:#fff4e5;border-left:5px solid var(--gd);padding:10px 12px;border-radius:8px;margin:12px 0}
+.note{font-size:13px;color:var(--mut)}
+details{border:1px solid #e3e7ee;border-radius:10px;padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:700;color:var(--b)}
+.card{border:1px solid #e3e7ee;border-radius:12px;padding:12px 14px}.card.a{border-top:5px solid var(--g)}.card.b{border-top:5px solid var(--b)}
+.card ul{margin:6px 0;padding-left:20px}.card li{margin:3px 0}
+.hb{display:grid;grid-template-columns:118px 1fr 34px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.hb .hl{color:var(--ink)}.hb b{text-align:right;color:var(--b)}
+.ht{display:block;height:18px;background:#eef1f5;border-radius:6px;overflow:hidden}.ht i{display:block;height:100%;background:var(--b)}
+.ht.st{display:flex}.ht.st i{flex:none}
+.hb2{margin:12px 0}.hb2 .hh{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:3px}.hb2 .hh b{color:var(--b);white-space:nowrap}.hb2 small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut);margin:8px 0}.lg i,.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.dash>div{border:1px solid #e3e7ee;border-radius:12px;padding:12px 14px}.dash h3{margin:0 0 4px;font-size:16px;color:var(--b)}
+.viewer{position:relative;width:100%;height:min(70vh,600px);border-radius:12px;overflow:hidden;background:#cdd8df;display:flex;align-items:center;justify-content:center;text-align:center}
+.viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.docs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+.docs li{border:1px solid #e3e7ee;border-radius:12px;padding:10px 12px}.docs li b{display:block}.docs li span{font-size:13px;color:var(--mut)}
+.docs a{color:var(--b);font-weight:600;word-break:break-word}
+.dis{border-left:5px solid var(--gd);background:#fffaf1;border-radius:8px;padding:10px 12px;margin:10px 0}.dis h3{margin:0 0 4px;font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.cols>div{background:#fff;border:1px solid #f0dcbc;border-radius:8px;padding:8px 10px;font-size:14px}.cols b{display:block;font-size:13px;color:#7a5600}
+.tl{border-left:3px solid var(--g);margin:10px 0 10px 6px;padding-left:12px}.tl div{margin:6px 0;font-size:14px}.tl b{color:var(--b)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px 14px}
+@media(min-width:700px){.hb{grid-template-columns:160px 1fr 40px}}
+</style></head>
+<body>
+<header><div class="hero"><span class="chip">Anteproyecto de clase · costos preliminares</span>
+<h1>UTT Parking v2 · estacionamiento de estudiantes</h1>
+<p>Universidad Tecnológica de Tulum, Tulum, Quintana Roo. Dos opciones sobre el mismo diseño y la misma capacidad: <b>A · grava de dos tonos</b> y <b>B · concreto hidráulico</b>, con plantas nativas, ruta accesible, brigadas estudiantiles y todos los documentos del proyecto al final.</p>
+<p style="font-size:14px;opacity:.9">«Diseño de Estacionamiento (área correspondiente a estudiantes) UT» · revisión del 27/11/2026 · georreferenciado desde imagen satelital (±1 m), sin levantamiento topográfico.</p>
+</div></header>
+<nav><a href="#resumen">Resumen</a><a href="#dashboard">Dashboard</a><a href="#opciones">Opciones A y B</a><a href="#espacios">Espacios</a><a href="#materiales">Materiales</a><a href="#plantas">Plantas</a><a href="#costos">Costos</a><a href="#calendario">Calendario</a><a href="#visor">Visor 3D</a><a href="#discrepancias">Fuentes que no coinciden</a><a href="#brechas">Pendientes</a><a href="#documentos">Documentos</a></nav>
+<main>
+
+<section id="resumen"><h2>Resumen del proyecto</h2>
+<p>Estacionamiento interno para estudiantes que cubre <b>todas</b> las formas de llegada: autos, motos, bicicletas, scooters, rutas peatonales y bahía de ascenso/descenso. Se conservan la entrada existente (noreste) y el andén frente al edificio. Es un anteproyecto de clase: <b>no es proyecto ejecutivo ni obra lista para construir</b>.</p>
+<div class="kpis">
+<div class="kpi"><b>20.20566 N, 87.50526 O</b><span>Centro del edificio (≈ 54.5 × 25.4 m)</span></div>
+<div class="kpi"><b>13.00 × 56.00 m</b><span>Franja AMARILLA (poniente): motos y autos · medida satelital</span></div>
+<div class="kpi"><b>13.00 × 60.00 m</b><span>Franja AZUL (oriente): sólo autos · medida satelital</span></div>
+<div class="kpi"><b>±1 m</b><span>Precisión estimada · imagen satelital z21 (≈ 0.07 m/px), sin topografía</span></div>
+</div>
+<p>Sección tipo de cada franja: pasillo 6.00 + fila de cajones 5.00 + andador 1.50 + borde 0.50 = 13.00 m. Retorno poniente de Ø 12 m sobre el andén existente. Las puertas están al frente, en la fachada norte (dato recibido el 27/11/2026, sin levantamiento).</p>
+<div class="grid">
+<figure><img src="assets/utt_satelite_franjas.jpg" alt="Imagen satelital con las franjas amarilla y azul, la plaza y el edificio" loading="lazy"><figcaption>Franjas AMARILLA y AZUL, plaza y edificio sobre imagen satelital (marcado del proyecto).</figcaption></figure>
+<figure><img src="assets/utt_render_A_grava.jpg" alt="Render de la opción A, grava" loading="lazy"><figcaption>Opción A · grava, vista general (render del visor 3D, rev. 27/11/2026).</figcaption></figure>
+<figure><img src="assets/utt_render_B_concreto.jpg" alt="Render de la opción B, concreto" loading="lazy"><figcaption>Opción B · concreto, vista general (render del visor 3D, rev. 27/11/2026).</figcaption></figure>
+</div>
+<div class="warn"><b>Costos preliminares.</b> Son cifras de referencia de la hoja de costos del 27/11/2026: no son presupuesto ejecutado ni cotización formal. Las partidas «por cotizar» están fuera del total.</div>
+</section>
+
+<section id="dashboard"><h2>Dashboard · cifras clave <span class="est">preliminar</span></h2>
+<div class="kpis" style="margin-bottom:14px">
+<div class="kpi"><b>MX$583,253</b><span>A · grava, mano de obra contratada (US$29,576)</span></div>
+<div class="kpi" style="border-left-color:var(--b)"><b>MX$2,727,731</b><span>B · concreto, mano de obra contratada (US$138,321)</span></div>
+<div class="kpi"><b>53.1 % – 58.3 %</b><span>A: partidas con precio, según escenario (contratado – brigadas)</span></div>
+<div class="kpi" style="border-left-color:var(--b)"><b>48.7 % – 54.4 %</b><span>B: partidas con precio, según escenario (contratado – brigadas)</span></div>
+</div>
+<div class="dash">
+<div><h3>Lugares por modo (A y B iguales)</h3><div class="hb"><span class="hl">Autos</span><span class="ht"><i style="width:58.3%"></i></span><b>28</b></div><div class="hb"><span class="hl">PcD (accesibles)</span><span class="ht"><i style="width:4.2%"></i></span><b>2</b></div><div class="hb"><span class="hl">Motos</span><span class="ht"><i style="width:62.5%"></i></span><b>30</b></div><div class="hb"><span class="hl">Bicicletas</span><span class="ht"><i style="width:100.0%"></i></span><b>48</b></div><div class="hb"><span class="hl">Scooters</span><span class="ht"><i style="width:25.0%"></i></span><b>12</b></div><div class="hb"><span class="hl">Ascenso / descenso</span><span class="ht"><i style="width:8.3%"></i></span><b>4</b></div><p class="note">Autos 28 = 10 en la AMARILLA + 18 en la AZUL; 4 de ellos son pick-up (cajones de extremo). Fuente: dossier y hoja de costos, «Conteo por modo».</p></div>
+<div><h3>Costo preliminar por opción</h3><div class="hb2"><div class="hh"><span>A · Grava · Mano de obra contratada</span><b>MX$583,253</b></div><span class="ht"><i style="width:21.3%;background:#ECB842"></i></span><small>US$29,576 · FIX 19.7203 (26/11/2026)</small></div><div class="hb2"><div class="hh"><span>A · Grava · Brigadas estudiantiles</span><b>MX$583,770</b></div><span class="ht"><i style="width:21.4%;background:#ECB842"></i></span><small>US$29,602 · FIX 19.7203 (26/11/2026)</small></div><div class="hb2"><div class="hh"><span>B · Concreto · Mano de obra contratada</span><b>MX$2,727,731</b></div><span class="ht"><i style="width:99.8%;background:#295BA7"></i></span><small>US$138,321 · FIX 19.7203 (26/11/2026)</small></div><div class="hb2"><div class="hh"><span>B · Concreto · Brigadas estudiantiles</span><b>MX$2,733,679</b></div><span class="ht"><i style="width:100.0%;background:#295BA7"></i></span><small>US$138,623 · FIX 19.7203 (26/11/2026)</small></div><p class="note">Sólo partidas con precio público citado. Fuente: hoja de costos, pestaña Resumen.</p></div>
+<div><h3>% de partidas con precio</h3><div class="lg"><span><i style="background:#2e9e5b"></i>Local</span><span><i style="background:#ECB842"></i>Estimado</span><span><i style="background:#4aa3a2"></i>Voluntario ($0)</span><span><i style="background:#cfd6df"></i>Por cotizar</span></div><div class="hb2"><div class="hh"><span>A · Grava · Mano de obra contratada</span><b>53.1% con precio</b></div><span class="ht st"><i style="width:23.5%;background:#2e9e5b" title="Local 23.5%"></i><i style="width:29.6%;background:#ECB842" title="Estimado 29.6%"></i><i style="width:46.9%;background:#cfd6df" title="Por cotizar 46.9%"></i></span><small>Local 23.5% · estimado 29.6% · voluntario 0.0% · por cotizar 46.9% · 43 de 81 partidas con precio</small></div><div class="hb2"><div class="hh"><span>A · Grava · Brigadas estudiantiles</span><b>58.3% con precio</b></div><span class="ht st"><i style="width:19.8%;background:#2e9e5b" title="Local 19.8%"></i><i style="width:30.2%;background:#ECB842" title="Estimado 30.2%"></i><i style="width:8.3%;background:#4aa3a2" title="Voluntario ($0) 8.3%"></i><i style="width:41.7%;background:#cfd6df" title="Por cotizar 41.7%"></i></span><small>Local 19.8% · estimado 30.2% · voluntario 8.3% · por cotizar 41.7% · 56 de 96 partidas con precio</small></div><div class="hb2"><div class="hh"><span>B · Concreto · Mano de obra contratada</span><b>48.7% con precio</b></div><span class="ht st"><i style="width:23.7%;background:#2e9e5b" title="Local 23.7%"></i><i style="width:25.0%;background:#ECB842" title="Estimado 25.0%"></i><i style="width:51.3%;background:#cfd6df" title="Por cotizar 51.3%"></i></span><small>Local 23.7% · estimado 25.0% · voluntario 0.0% · por cotizar 51.3% · 37 de 76 partidas con precio</small></div><div class="hb2"><div class="hh"><span>B · Concreto · Brigadas estudiantiles</span><b>54.4% con precio</b></div><span class="ht st"><i style="width:20.0%;background:#2e9e5b" title="Local 20.0%"></i><i style="width:27.8%;background:#ECB842" title="Estimado 27.8%"></i><i style="width:6.7%;background:#4aa3a2" title="Voluntario ($0) 6.7%"></i><i style="width:45.6%;background:#cfd6df" title="Por cotizar 45.6%"></i></span><small>Local 20.0% · estimado 27.8% · voluntario 6.7% · por cotizar 45.6% · 49 de 90 partidas con precio</small></div><p class="note">Con precio = local + estimado (+ voluntario $0 en el escenario de brigadas). Ver el desglose en «Fuentes que no coinciden».</p></div>
+<div><h3>Materiales y capítulos (costo contratado)</h3><div class="lg"><span><i style="background:#8d6e63"></i>Terracerías</span><span><i style="background:#295BA7"></i>Pavimento</span><span><i style="background:#4aa3a2"></i>Drenaje (zanjas y pozos)</span><span><i style="background:#ECB842"></i>Andadores y guarnición</span><span><i style="background:#E0922F"></i>Racks, topes y pintura</span><span><i style="background:#4c9a5a"></i>Plantas (incl. selva de amortiguamiento)</span><span><i style="background:#7e57c2"></i>Señalización</span><span><i style="background:#90a4ae"></i>Marcas de piso</span><span><i style="background:#a1887f"></i>Bordes de roca</span><span><i style="background:#e57373"></i>Accesibilidad</span></div><div class="hb2"><div class="hh"><span>A · Grava · reparto del total contratado</span><b>MX$583,253</b></div><span class="ht st"><i style="width:9.77%;background:#8d6e63" title="Terracerías: MX$56,961 (9.8%)"></i><i style="width:41.51%;background:#295BA7" title="Pavimento: MX$242,084 (41.5%)"></i><i style="width:10.21%;background:#ECB842" title="Andadores y guarnición: MX$59,555 (10.2%)"></i><i style="width:22.11%;background:#E0922F" title="Racks, topes y pintura: MX$128,970 (22.1%)"></i><i style="width:6.51%;background:#4c9a5a" title="Plantas (incl. selva de amortiguamiento): MX$37,962 (6.5%)"></i><i style="width:3.32%;background:#7e57c2" title="Señalización: MX$19,369 (3.3%)"></i><i style="width:1.19%;background:#90a4ae" title="Marcas de piso: MX$6,956 (1.2%)"></i><i style="width:4.83%;background:#a1887f" title="Bordes de roca: MX$28,157 (4.8%)"></i><i style="width:0.56%;background:#e57373" title="Accesibilidad: MX$3,240 (0.6%)"></i></span></div><div class="hb2"><div class="hh"><span>B · Concreto · reparto del total contratado</span><b>MX$2,727,731</b></div><span class="ht st"><i style="width:2.09%;background:#8d6e63" title="Terracerías: MX$56,961 (2.1%)"></i><i style="width:76.11%;background:#295BA7" title="Pavimento: MX$2,076,148 (76.1%)"></i><i style="width:9.24%;background:#4aa3a2" title="Drenaje (zanjas y pozos): MX$252,040 (9.2%)"></i><i style="width:3.82%;background:#ECB842" title="Andadores y guarnición: MX$104,069 (3.8%)"></i><i style="width:5.52%;background:#E0922F" title="Racks, topes y pintura: MX$150,570 (5.5%)"></i><i style="width:1.39%;background:#4c9a5a" title="Plantas (incl. selva de amortiguamiento): MX$37,962 (1.4%)"></i><i style="width:0.71%;background:#7e57c2" title="Señalización: MX$19,369 (0.7%)"></i><i style="width:0.26%;background:#90a4ae" title="Marcas de piso: MX$6,965 (0.3%)"></i><i style="width:0.75%;background:#a1887f" title="Bordes de roca: MX$20,408 (0.7%)"></i><i style="width:0.12%;background:#e57373" title="Accesibilidad: MX$3,240 (0.1%)"></i></span></div><div class="tw"><table><tr><th>Capítulo (mano de obra contratada)</th><th class="n">A · MX$</th><th class="n">B · MX$</th></tr><tr><td><i class="sw" style="background:#8d6e63"></i>Terracerías</td><td class="n">56,961</td><td class="n">56,961</td></tr><tr><td><i class="sw" style="background:#295BA7"></i>Pavimento</td><td class="n">242,084</td><td class="n">2,076,148</td></tr><tr><td><i class="sw" style="background:#4aa3a2"></i>Drenaje (zanjas y pozos)</td><td class="n">—</td><td class="n">252,040</td></tr><tr><td><i class="sw" style="background:#ECB842"></i>Andadores y guarnición</td><td class="n">59,555</td><td class="n">104,069</td></tr><tr><td><i class="sw" style="background:#E0922F"></i>Racks, topes y pintura</td><td class="n">128,970</td><td class="n">150,570</td></tr><tr><td><i class="sw" style="background:#4c9a5a"></i>Plantas (incl. selva de amortiguamiento)</td><td class="n">37,962</td><td class="n">37,962</td></tr><tr><td><i class="sw" style="background:#7e57c2"></i>Señalización</td><td class="n">19,369</td><td class="n">19,369</td></tr><tr><td><i class="sw" style="background:#90a4ae"></i>Marcas de piso</td><td class="n">6,956</td><td class="n">6,965</td></tr><tr><td><i class="sw" style="background:#a1887f"></i>Bordes de roca</td><td class="n">28,157</td><td class="n">20,408</td></tr><tr><td><i class="sw" style="background:#e57373"></i>Accesibilidad</td><td class="n">3,240</td><td class="n">3,240</td></tr><tr><th>Total (partidas con precio)</th><th class="n">583,253</th><th class="n">2,727,731</th></tr></table></div><p class="note">Reparto del total de cada opción por capítulo. Fuente: hoja de costos, pestañas Costos A y Costos B.</p></div>
+</div>
+</section>
+
+<section id="opciones"><h2>Opciones A y B</h2>
+<p>Misma distribución y capacidad; cambian la superficie, el drenaje, los topes y el marcado de los pick-up.</p>
+<div class="grid">
+<div class="card a"><h3 style="margin-top:0">A · Grava de dos tonos</h3>
+<ul>
+<li>Subrasante nivelada y compactada al 95 % Proctor (contratista), pendiente ≈ 2 % transversal hacia el macizo.</li>
+<li>Geotextil no tejido 200 g/m², traslapes de 30 cm, bajo toda la base (4 rollos; 1,416 m² requeridos).</li>
+<li>Base de sascab compactada al 95 % Proctor: <b>15 cm</b> en el dossier y el costeo; el KML cita 20 cm (ver «Fuentes que no coinciden»).</li>
+<li>Carriles: grava triturada <b>gris</b> 3/4" de 5 cm (≈ 687 m²).</li>
+<li>Cajones, motos y andadores: sascab <b>blanco</b> cribado de 5 cm (≈ 600 m²).</li>
+<li>Sin guarnición en las franjas: las rocas de caliza confinan la grava. Topes: 60 piedras de caliza local 15×15×60 cm (2 por cajón).</li>
+<li>Concreto sólo puntual: cajones PcD + andador a la puerta (≈ 52 m², 10 cm) y andadores P1/P2 (≈ 56 m², 10 cm, 2.00 m de ancho).</li>
+<li>Drenaje por infiltración en grava, sascab y macizos. Sin pozo de absorción y sin tubería.</li>
+<li>Mantenimiento: rastrillado mensual de la grava (responsable por confirmar).</li>
+</ul></div>
+<div class="card b"><h3 style="margin-top:0">B · Concreto hidráulico</h3>
+<ul>
+<li>Pavimento de concreto hidráulico de <b>15 cm</b> (MR 40 / f'c 250) sobre base de sascab de <b>20 cm</b>, con balizamiento (1,339.45 m²).</li>
+<li>Juntas de contracción cada 3.00 m, corte de 5 cm, sello de poliuretano.</li>
+<li>Guarnición prefabricada 20×14 cm (≈ 198 ml).</li>
+<li>Pendiente ≈ 1.5 % hacia la guarnición, zanja plantada de 2.00 × 0.40 m (grava filtro + geotextil 200 g/m²) y <b>pozo de absorción</b> al sur de cada franja (2 pozos).</li>
+<li>Geotextil sólo en las zanjas (1 rollo; 357 m²), no bajo todo el piso.</li>
+<li>Topes de estacionamiento de 55 cm, 2 por cajón (60 piezas), anclados.</li>
+<li>Pick-up: señal vertical y leyenda «PICK-UP» pintada en los 4 cajones de extremo.</li>
+<li>Pintura de tráfico sobre el concreto (cebras, PcD, pick-up, bicis, scooters).</li>
+</ul></div>
+</div>
+<div class="tw" style="margin-top:12px"><table>
+<tr><th>Concepto</th><th>A · grava</th><th>B · concreto</th></tr>
+<tr><td>Desmonte y despalme</td><td class="n">1,627.45 m²</td><td class="n">1,627.45 m²</td></tr>
+<tr><td>Rocas de borde (grandes 40–80 cm / chicas 20–40 cm)</td><td class="n">387 / 158 pzas · 443.6 ml</td><td class="n">266 / 158 pzas · 327.6 ml</td></tr>
+<tr><td>Andadores P1/P2 (concreto 10 cm)</td><td class="n">56 m²</td><td class="n">56 m²</td></tr>
+<tr><td>Pintura de tráfico</td><td class="n">400 ml</td><td class="n">360 ml</td></tr>
+<tr><td>Racks U (24 de bicis + 6 de scooters)</td><td class="n">30 pzas</td><td class="n">30 pzas</td></tr>
+<tr><td>Señales (18, con 17 postes)</td><td class="n">18</td><td class="n">18</td></tr>
+</table></div>
+<p class="note">Fuente: dossier v2 rev. 27/11/2026 y hoja de costos (pestañas Cantidades A y B, Rocas).</p>
+</section>
+
+<section id="espacios"><h2>Espacios por tipo</h2>
+<div class="tw"><table>
+<tr><th>Modo</th><th class="n">Cantidad</th><th>Notas</th></tr>
+<tr><td>Autos</td><td class="n">28</td><td>10 en la AMARILLA y 18 en la AZUL. Cajón 2.50 × 5.00 m a 90°. 4 de ellos son pick-up: los cajones de extremo, de 5.00 m.</td></tr>
+<tr><td>PcD (accesibles)</td><td class="n">2</td><td>Uno por franja, el cajón más cercano a la puerta frontal norte. 3.80 × 5.00 m, símbolo ISA + franja de transferencia de 1.50 m.</td></tr>
+<tr><td>Motos</td><td class="n">30</td><td>En la franja AMARILLA: 3 bahías de 6.00 × 5.00 m (10 por bahía), lugar de 1.00 × 2.20 m.</td></tr>
+<tr><td>Bicicletas</td><td class="n">48</td><td>24 racks U (2 por rack), área ≈ 12 × 5.50 m, en la plaza junto a la puerta norte.</td></tr>
+<tr><td>Scooters</td><td class="n">12</td><td>6 racks, área ≈ 6 × 2.00 m, junto a la puerta norte.</td></tr>
+<tr><td>Ascenso / descenso</td><td class="n">4</td><td>Lugares de 6.00 m, andén de espera de 2.00 m, máximo 3 min, en el andén frente a la entrada.</td></tr>
+</table></div>
+<ul>
+<li>Pasillos de 6.00 m en doble sentido, velocidad máxima 10 km/h.</li>
+<li>Ruta accesible continua, de concreto, ≥ 1.50 m de ancho y ≤ 2 % transversal: 30.8 m del lado amarillo y 35.8 m del lado azul. Rampas al 8 % (1:12) sólo si hay desnivel (3 presupuestadas).</li>
+<li>Cruces cebra C1 y C2 de 3.00 m. Retorno de Ø 12 m.</li>
+</ul>
+<p class="note">Fuente: dossier v2 (E-16 Conteo, supuestos y preguntas abiertas) y hoja de costos.</p>
+</section>
+
+<section id="materiales"><h2>Materiales (cantidades medidas del modelo)</h2>
+<div class="grid">
+<div class="card a"><h3 style="margin-top:0">A · grava</h3><div class="tw"><table>
+<tr><th>Material</th><th class="n">Cantidad</th></tr>
+<tr><td>Geotextil no tejido 200 g/m²</td><td class="n">4 rollos</td></tr>
+<tr><td>Base de sascab 15 cm compactada</td><td class="n">193.12 m³</td></tr>
+<tr><td>Grava triturada gris 3/4" (carriles, 687 m²)</td><td class="n">42.94 m³</td></tr>
+<tr><td>Sascab blanco cribado (600 m²)</td><td class="n">37.53 m³</td></tr>
+<tr><td>Topes de caliza local 15×15×60 cm</td><td class="n">60 pzas · 0.81 m³</td></tr>
+<tr><td>Concreto 10 cm: PcD + andador a puerta</td><td class="n">52 m²</td></tr>
+<tr><td>Franjas de concreto 15×10 cm entre cajones</td><td class="n">2.48 m³</td></tr>
+<tr><td>Guarnición prefabricada (andadores P1/P2 y acceso)</td><td class="n">56 ml</td></tr>
+</table></div></div>
+<div class="card b"><h3 style="margin-top:0">B · concreto</h3><div class="tw"><table>
+<tr><th>Material</th><th class="n">Cantidad</th></tr>
+<tr><td>Concreto hidráulico 15 cm (base, juntas, balizamiento)</td><td class="n">1,339.45 m²</td></tr>
+<tr><td>Zanjas de infiltración plantadas 2.0 × 0.40</td><td class="n">92.8 m³</td></tr>
+<tr><td>Grava de filtro 3/4"–1½" (20 cm)</td><td class="n">46.4 m³</td></tr>
+<tr><td>Geotextil para zanjas (357 m²)</td><td class="n">1 rollo</td></tr>
+<tr><td>Pozos de absorción pluvial</td><td class="n">2 pzas</td></tr>
+<tr><td>Guarnición prefabricada 20×14 cm</td><td class="n">198 ml</td></tr>
+<tr><td>Topes de estacionamiento 55 cm</td><td class="n">60 pzas</td></tr>
+<tr><td>Rejillas de guarnición a zanja</td><td class="n">24 pzas <span class="pend">por cotizar</span></td></tr>
+</table></div></div>
+</div>
+<p>Común a ambas: rocas de caliza / chukum local de 40–80 cm (enterradas 1/3) como bordes entre cajones, carriles, andadores y macizos; señales de lámina galvanizada cal. 16 con vinil reflejante y poste PTR 2"×2" cal. 14 de 3.0 m; racks U invertida de acero. La roca «recuperada del sitio» es un supuesto hasta que haya levantamiento.</p>
+<p class="note">Fuente: hoja de costos (Cantidades A y B, Rocas) y CSV de cantidades.</p>
+</section>
+
+<section id="plantas"><h2>Plantas nativas</h2>
+<h3>Selva de amortiguamiento nueva</h3>
+<div class="tw"><table><tr><th>Especie</th><th>Nombre científico</th><th class="n">Cant.</th><th>Talla</th><th>Precio</th></tr><tr><td>Ramón</td><td><i>Brosimum alicastrum</i></td><td class="n">8</td><td>1.5–2.0 m, bolsa 40 L</td><td><span class=pend>por cotizar</span></td></tr><tr><td>Chicozapote</td><td><i>Manilkara zapota</i></td><td class="n">8</td><td>1.5–2.0 m, bolsa 40 L</td><td>$300 (vivero, local)</td></tr><tr><td>Ciricote / k’opte’</td><td><i>Cordia dodecandra</i></td><td class="n">8</td><td>1.5 m, bolsa 20 L</td><td><span class=pend>por cotizar</span></td></tr><tr><td>Guayacán (NOM-059)</td><td><i>Guaiacum sanctum</i></td><td class="n">8</td><td>1.0–1.5 m, bolsa 20 L</td><td>$300 (vivero, local)</td></tr><tr><td>Palo de tinte</td><td><i>Haematoxylum campechianum</i></td><td class="n">8</td><td>1.5 m, bolsa 20 L</td><td><span class=pend>por cotizar</span></td></tr><tr><td>Chaká</td><td><i>Bursera simaruba</i></td><td class="n">7</td><td>2.0–2.5 m, bolsa 40 L, tutor</td><td>$300 (vivero, local)</td></tr><tr><td>Huano / xa’an</td><td><i>Sabal yapa</i></td><td class="n">7</td><td>0.8–1.2 m, bolsa 20 L</td><td><span class=pend>por cotizar</span></td></tr></table></div>
+<h3>Palmas y arbustos de orilla</h3>
+<div class="tw"><table><tr><th>Especie</th><th>Nombre científico</th><th class="n">Cant.</th><th>Talla</th><th>Precio</th></tr><tr><td>Palma chit</td><td><i>Thrinax radiata</i></td><td class="n">26</td><td>bolsa 1–1.5 m</td><td>$300 (vivero, local)</td></tr><tr><td>Palma nakax</td><td><i>Coccothrinax readii</i></td><td class="n">5</td><td>bolsa</td><td>$300 (vivero, local)</td></tr><tr><td>Chaká (en macizos)</td><td><i>Bursera simaruba</i></td><td class="n">2</td><td>2–2.5 m, con tutor</td><td>$300 (vivero, local)</td></tr><tr><td>X-k’anan</td><td><i>Hamelia patens</i></td><td class="n">17</td><td>bolsa 3 L</td><td><span class=pend>por cotizar</span></td></tr></table></div>
+<p>Además, 143 arbustos de sotobosque x’k’anan (<i>Hamelia patens</i>, bolsa 3 L, <span class="pend">por cotizar</span>) en los macizos de amortiguamiento. La selva <b>existente</b> se conserva y no lleva costo.</p>
+<ul>
+<li>Macizos curvos y orgánicos, no en hileras. Cepa de 0.60 m por lado en roca; relleno de tierra negra + composta 1:1; acolchado de 5 cm.</li>
+<li>Plantar en temporada de lluvias (jun–oct) o con riego: 20 L por palma o árbol y 10 L por arbusto, 2 veces por semana durante 8 semanas (13.28 m³ de agua, por cotizar).</li>
+<li>Precio «$300» = precio de vivero forestal Riviera Maya citado en la hoja de costos (26/11/2026). Tallas y disponibilidad: por confirmar.</li>
+</ul>
+<p class="note">Fuente: hoja de costos (pestañas Plantación y Costos A/B) y dossier v2 (lámina D-06).</p>
+</section>
+
+<section id="costos"><h2>Costos preliminares <span class="est">preliminar</span></h2>
+<div class="tw"><table>
+<tr><th>Versión</th><th>Escenario</th><th class="n">Total MXN</th><th class="n">Total USD</th><th class="n">Local MXN</th><th class="n">Estimado MXN</th></tr>
+<tr><td>A · Grava</td><td>Mano de obra contratada</td><td class="n">583,253</td><td class="n">29,576</td><td class="n">343,629</td><td class="n">239,624</td></tr>
+<tr><td>A · Grava</td><td>Brigadas estudiantiles</td><td class="n">583,770</td><td class="n">29,602</td><td class="n">343,629</td><td class="n">240,141</td></tr>
+<tr><td>B · Concreto</td><td>Mano de obra contratada</td><td class="n">2,727,731</td><td class="n">138,321</td><td class="n">2,469,467</td><td class="n">258,264</td></tr>
+<tr><td>B · Concreto</td><td>Brigadas estudiantiles</td><td class="n">2,733,679</td><td class="n">138,623</td><td class="n">2,469,467</td><td class="n">264,212</td></tr>
+</table></div>
+<p class="note">USD al FIX Banxico 19.7203 (26/11/2026). Total = suma de partidas con precio público citado (local o estimado). Indirectos, utilidad e IVA no están sumados. Cotización formal con proveedores: pendiente.</p>
+<h3>Ahorro por brigadas estudiantiles</h3>
+<div class="tw"><table>
+<tr><th>Versión</th><th class="n">Mano de obra evitada</th><th class="n">EPP + herramienta + supervisión</th><th class="n">Ahorro neto (hoja)</th><th class="n">Si la UTT presta herramienta y EPP</th></tr>
+<tr><td>A</td><td class="n">MX$41,914</td><td class="n">MX$32,221</td><td class="n">−MX$517</td><td class="n">≈ MX$31,704</td></tr>
+<tr><td>B</td><td class="n">MX$30,680</td><td class="n">MX$31,883</td><td class="n">−MX$5,948</td><td class="n">≈ MX$25,935</td></tr>
+</table></div>
+<p class="note">«Ahorro neto (hoja)» es el valor de la hoja de costos; coincide con la diferencia entre el total contratado y el total con brigadas. Parte de la obra la hacen estudiantes a cambio de crédito (10 en plantas y 12 en grava; un estudiante rinde 67 % de un peón); el colado de concreto en B sigue a cargo del contratista.</p>
+<h3>Patrocinios (metas supuestas, no comprometidas)</h3>
+<p>Meta supuesta de MX$140,000 (4 aliados de MX$10,000, 2 de MX$25,000 y 1 de MX$50,000). No hay patrocinadores confirmados. Con esa meta, el costo neto con brigadas sería MX$443,770 en A (−24.0 %) y MX$2,593,679 en B (−5.1 %).</p>
+</section>
+
+<section id="calendario"><h2>Calendario</h2>
+<h3>Obra (plan de brigadas, sesiones de 4 h, 8:00–12:00)</h3>
+<div class="tl">
+<div><b>A · semana 1:</b> S1–S2 geotextil · S3–S8 extendido de grava gris y sascab blanco (con el contratista entregando la base) · S9 topes de piedra · S10–S11 compactación de acabado.</div>
+<div><b>A · semana 2:</b> plantación S1–S3 (alumnas). <b>Semanas 2–9:</b> riego, 2 visitas por semana.</div>
+<div><b>B:</b> tras el colado del contratista: zanjas S1 geotextil · S2–S4 grava filtro · plantación S1–S3 · riego 8 semanas.</div>
+</div>
+<p><span class="pend">fechas por confirmar</span> El plan está en sesiones y semanas relativas: no hay fechas de obra, de presentación ni temporada de siembra definidas.</p>
+<h3>Proceso de diseño (26–27/11/2026, hora UTC−4)</h3>
+<div class="tl">
+<div><b>26/11/2026:</b> v1 de layout y diseño de la versión 2 (A y B), hoja de costos, KMZ, visor 3D, renders y dossier.</div>
+<div><b>27/11/2026:</b> corrección de los cajones accesibles (junto a la puerta norte) y de los pick-up (en los extremos); se envía el paquete al equipo de la clase.</div>
+<div><b>27/11/2026:</b> se recibe el rediseño a mano de Nik; no sustituye el layout oficial de v2.</div>
+<div><b>29/11/2026:</b> se comenta que la opción A es mucho más barata que la B (ver «Fuentes que no coinciden»).</div>
+</div>
+<details><summary>Fases del diseño (inicio, fin y duración)</summary>
+<div class="tw"><table><tr><th>Fase</th><th class="n">Inicio</th><th class="n">Fin</th><th class="n">Duración</th></tr><tr><td>v1 anteproyecto (imagen satelital + PDF + visor 3D)</td><td class="n">26/11 23:10</td><td class="n">26/11 23:23</td><td class="n">13 min</td></tr><tr><td>v2 investigación de precios, FIX y salarios</td><td class="n">26/11 23:25</td><td class="n">26/11 23:34</td><td class="n">9 min</td></tr><tr><td>v2 modelo: geometría, cantidades, costos y plan de voluntariado</td><td class="n">26/11 23:34</td><td class="n">26/11 23:35</td><td class="n">1 min</td></tr><tr><td>v2 Google Earth KML/KMZ + verificación sobre satélite</td><td class="n">26/11 23:35</td><td class="n">26/11 23:37</td><td class="n">2 min</td></tr><tr><td>v2 visor 3D + renders (A grava / B concreto)</td><td class="n">26/11 23:37</td><td class="n">26/11 23:39</td><td class="n">2 min</td></tr><tr><td>v2 proveedores locales, marcado de cajones y dos tonos de grava</td><td class="n">26/11 23:40</td><td class="n">26/11 23:44</td><td class="n">4 min</td></tr><tr><td>v2 patrocinios + lista de cantidades para cotización</td><td class="n">26/11 23:44</td><td class="n">26/11 23:45</td><td class="n">1 min</td></tr><tr><td>v2 Google Sheet + PDF final (18 láminas)</td><td class="n">26/11 23:46</td><td class="n">26/11 23:49</td><td class="n">3 min</td></tr><tr><td>v2 vehículos reales (fichas), muestrario de escala y revisión de ajuste</td><td class="n">26/11 23:49</td><td class="n">26/11 23:53</td><td class="n">4 min</td></tr><tr><td>v2 detalles: señalización, marcas, plantación (modelo y costos)</td><td class="n">26/11 23:54</td><td class="n">26/11 23:55</td><td class="n">1 min</td></tr><tr><td>v2 visor: ajuste automático «Ver todo», overlays, renders con vehículos y detalles, MP4</td><td class="n">26/11 23:54</td><td class="n">26/11 23:59</td><td class="n">5 min</td></tr><tr><td>v2 selva maya, plantación orgánica, bordes de roca, accesibilidad</td><td class="n">26/11 23:59</td><td class="n">27/11 00:07</td><td class="n">8 min</td></tr><tr><td>v2 accesibilidad PcD, vehículos compartidos, láminas D-01–D-09, Sheet, renders, MP4, subida</td><td class="n">27/11 00:05</td><td class="n">27/11 00:31</td><td class="n">26 min</td></tr><tr><td>Ajuste: PcD junto a la puerta frontal norte + PICK-UP en extremos (A, B, v1.1)</td><td class="n">27/11 12:52</td><td class="n">27/11 13:12</td><td class="n">20 min</td></tr>
+<tr><th>Total</th><th class="n">26/11 23:10</th><th class="n">27/11 13:12</th><th class="n">99 min</th></tr></table></div>
+<p class="note">Fuente: CSV de fases y lámina E-17 del dossier (zona horaria UTC−4 según el dossier). Duración total de trabajo: 99 min (1.65 h).</p></details>
+</section>
+
+<section id="visor"><h2>Visor 3D</h2>
+<p>El visor publicado: interruptor A · Grava / B · Concreto, vistas (Ver todo, Isométrica, Planta, Ojo), capas y conteo por modo. Arrastrar = girar, rueda = zoom, clic derecho = desplazar. Abre sin iniciar sesión.</p>
+<div class="viewer" id="viewer"><div style="padding:16px"><button class="btn" id="cargar" type="button">Cargar el visor 3D aquí</button><p class="note" style="margin-top:8px">Se carga bajo demanda (≈ 750 KB).</p></div></div>
+<p style="margin-top:10px"><a class="btn alt" href="../" target="_blank" rel="noopener">Abrir el visor a pantalla completa</a></p>
+</section>
+
+<section id="discrepancias"><h2>Fuentes que no coinciden</h2>
+<p>Estas diferencias están sin resolver. Se muestran ambas cifras con su fuente y no se elige una.</p>
+
+<div class="dis"><h3>1 · Espesor de la base de sascab en la opción A: 15 cm o 20 cm</h3>
+<div class="cols">
+<div><b>15 cm</b>Dossier (lámina D-01, sección de A: «base de sascab 15 cm, 2 capas, 95 % Proctor»), y hoja de costos (193.12 m³ calculados a 15 cm).</div>
+<div><b>20 cm</b>KML/KMZ de Google Earth (carriles de A: «grava gris 5 cm sobre base de sascab 20 cm y geotextil») la fila de proveedores de la hoja de costos («base de sascab compactado 20 cm», $475/m³) y el CSV de cantidades de A («capas 15–20 cm»).</div>
+</div>
+<p class="note">La opción B usa 20 cm por diseño; la diferencia está en A. El espesor final depende del estudio de suelos (por confirmar).</p></div>
+
+<div class="dis"><h3>2 · Medidas de las franjas: imagen satelital o levantamiento a mano de Nik</h3>
+<div class="cols">
+<div><b>Imagen satelital (v2, ±1 m)</b>Franja AMARILLA 13.00 × 56.00 m · Franja AZUL 13.00 × 60.00 m · Edificio ≈ 54.5 × 25.4 m.</div>
+<div><b>Levantamiento de Nik (estado actual, a mano, 27/11/2026)</b>Zona A (motos): largo 51.62 m × ancho 11.89 m · Zona B (autos): tramo vertical 69.29 × 10.34 m; tramo horizontal 75.73 (20) × 15.27 m.</div>
+</div>
+<p class="note">No se cambian las cotas de v2 hasta que haya un levantamiento de campo. Las zonas de Nik no son necesariamente las mismas franjas de v2. Lectura de la hoja manuscrita: puede haber errores de transcripción.</p>
+<p class="note">Propuesta de Nik (hoja a mano): zona A con 52 lugares de moto + 6 de bicicleta = 58; zona B con 16 cajones convencionales + 2 accesibles = 18, con área de retorno. V2 oficial: 28 autos + 2 PcD + 30 motos + 48 bicicletas + 12 scooters + 4 ascenso/descenso. Los rediseños no son comparables uno a uno.</p></div>
+
+<div class="dis"><h3>3 · Porcentaje de partidas con precio</h3>
+<div class="cols">
+<div><b>Mano de obra contratada</b>A: 53.1 % (43 de 81 partidas: 23.5 % local + 29.6 % estimado) · B: 48.7 % (37 de 76: 23.7 % local + 25.0 % estimado). Es la base de los «≈ 53 %» y «≈ 49 %» de la documentación del proyecto y del render de la opción A.</div>
+<div><b>Brigadas estudiantiles</b>A: 58.3 % (56 de 96) · B: 54.4 % (49 de 90). Cuenta como «con precio» las partidas de voluntariado a $0 (8.3 % en A y 6.7 % en B). Son las cifras de la portada del dossier.</div>
+</div>
+<p class="note">El visor 3D publicado muestra ambos pares. Las partidas «por cotizar» son 46.9 % (A) y 51.3 % (B) en el escenario contratado, y 41.7 % y 45.6 % con brigadas. La portada del dossier no indica el escenario.</p></div>
+
+<div class="dis"><h3>4 · Ahorro por brigadas en la opción A</h3>
+<div class="cols">
+<div><b>MX$41,914</b>Mano de obra contratada evitada, según la hoja de costos. Un correo de presentación redondeó esa cifra a «unos MX$42,000 si la UTT presta herramientas y equipo de seguridad».</div>
+<div><b>−MX$517 o ≈ MX$31,704</b>Ahorro neto de la hoja: −MX$517 si hay que comprar EPP, herramienta y supervisión (MX$32,221); ≈ MX$31,704 si la UTT presta herramienta y EPP.</div>
+</div>
+<p class="note">Son condiciones distintas, no un error de cálculo; el redondeo del correo no es una cifra exacta ni comprometida.</p></div>
+
+<div class="dis"><h3>5 · Estado de la opción B</h3>
+<div class="cols">
+<div><b>Dos opciones</b>El paquete enviado el 27/11/2026 y esta página presentan A y B con la misma distribución y capacidad.</div>
+<div><b>Sólo A</b>El «prompt maestro» del 29/11/2026 desarrolla únicamente la opción A y deja B descartada por costo (A MX$583,253 frente a B MX$2,727,731, ≈ 4.7 veces).</div>
+</div>
+<p class="note">Esta página muestra las dos opciones porque ambas siguen en el dossier v2.</p></div>
+</section>
+
+<section id="brechas"><h2>Datos que faltan (por confirmar)</h2>
+<ol><li>Medidas reales de las franjas: satélite 13×56 y 13×60 m frente al levantamiento a mano de Nik (ver «Fuentes que no coinciden»).</li><li>Topografía y niveles de puertas, plaza y andén; necesidad real de rampas (v2 presupuestó 3, sólo si hay desnivel).</li><li>Ubicación y ancho exactos de la puerta principal (se supuso al centro, x = 50.25 m; puertas en la fachada norte, dato sin levantamiento).</li><li>Estudio de suelos y espesor final de la base de sascab en A (15 frente a 20 cm).</li><li>Número mínimo de cajones PcD según el reglamento local (v2 tiene 2).</li><li>Doble sentido o un solo sentido con salida al poniente (v2 dejó doble sentido).</li><li>Árboles existentes que se conservan y roca recuperable del desmonte (el reúso de roca es un supuesto).</li><li>Herramienta y EPP que preste la UTT; edad de los alumnos para operar el compactador.</li><li>Responsable del rastrillado mensual de la grava (opción A).</li><li>Presupuesto objetivo de la UTT; indirectos, utilidad, IVA y modalidad de contratación (no se sumaron al total preliminar).</li><li>Alumbrado, sombra o cubiertas (fuera de v2).</li><li>Intensidad de lluvia de diseño y permeabilidad del suelo.</li><li>Agua de riego: pipa o red de la UTT (13.28 m³ por cotizar).</li><li>Versión vigente del reglamento de construcción, PDU y ordenamiento ecológico de Tulum.</li><li>Tallas y disponibilidad de las plantas; partidas aún por cotizar (38 en A y 39 en B, mano de obra contratada).</li><li>Fechas de las fases de obra, de la presentación y temporada de siembra.</li><li>Precio de 4 de las 7 especies de la selva de amortiguamiento, de X-k’anan, de 14 de las 18 señales y de su instalación: sin precio público citado.</li><li>Instalaciones del predio (postes, registros y líneas eléctricas; Nik marca un «límite de instalaciones eléctricas»): por confirmar.</li></ol>
+<p class="note">Fuente: sección de preguntas abiertas de la documentación del proyecto, dossier (E-16) y hoja de costos. Ningún dato faltante se completó con cifras supuestas en esta página.</p>
+</section>
+
+<section id="documentos"><h2>Documentos</h2>
+<div class="warn">Los enlaces de Google Drive pueden requerir acceso según cómo estén compartidos los archivos. Si uno no abre, solicita acceso al coordinador del proyecto.</div>
+<ul class="docs"><li><b>Dossier v2 (PDF A3, rev. 27/11/2026)</b><span>Portada, plantas A y B, secciones, señales, plantación, costos, brigadas, patrocinios y métricas del proceso.</span><div style="margin-top:6px"><a href="https://drive.google.com/file/d/1uab8GP9xfGC6YxFM0LNulWvqlzk4ttHs/view" target="_blank" rel="noopener">Abrir en Drive</a></div></li><li><b>Planos v2 (PDF A3, rev. 27/11/2026)</b><span>Plantas a escala, hojas para copiar a mano y detalles.</span><div style="margin-top:6px"><a href="https://drive.google.com/file/d/15kBYobogrk5Y_NTgZz2Lt49oI0ROzdNh/view" target="_blank" rel="noopener">Abrir en Drive</a></div></li><li><b>Hoja de costos v2 (Google Sheets)</b><span>Resumen, costos A y B, cantidades, proveedores, brigadas, patrocinios y fuentes.</span><div style="margin-top:6px"><a href="https://docs.google.com/spreadsheets/d/1ShLGzOVmgWGjgtHEmSZRGDyOkRAawYVuMk-xOp-R70w/edit" target="_blank" rel="noopener">Abrir en Drive</a></div></li><li><b>Cantidades (CSV)</b><span>Cantidades medidas del modelo por opción.</span><div style="margin-top:6px"><a href="https://drive.google.com/file/d/1r4lpBgsN34QNZvi4ljoz6SSIEOdp7y3M/view" target="_blank" rel="noopener">A · grava</a> · <a href="https://drive.google.com/file/d/1cwuzEa6LfQeBVi_xROyh6LAl-Gw9O21W/view" target="_blank" rel="noopener">B · concreto</a></div></li><li><b>Videos de recorrido (MP4, rev. 27/11/2026)</b><span>Recorrido 3D de cada opción.</span><div style="margin-top:6px"><a href="https://drive.google.com/file/d/1TQI8SOkm-X7R7vmDtLqBuqtvI4h7HMLq/view" target="_blank" rel="noopener">Video A · grava</a> · <a href="https://drive.google.com/file/d/1JWGvkiRi8iMCYLJ8nIyDMw71_t-F-v8j/view" target="_blank" rel="noopener">Video B · concreto</a></div></li><li><b>Renders (ZIP, rev. 27/11/2026)</b><span>Imágenes 1920×1080, 1080×1920 y tomas de teléfono de A y B.</span><div style="margin-top:6px"><a href="https://drive.google.com/file/d/1wpyzJfN7j9iAIpTYa8XIZukC1fxidbvH/view" target="_blank" rel="noopener">Abrir en Drive</a></div></li><li><b>Google Earth · KMZ / KML</b><span>Capas por versión sobre el predio real. El KMZ A+B abre directo desde este sitio; el resto está en Drive.</span><div style="margin-top:6px"><a href="../UTT_v2_AyB_rev27nov.kmz" target="_blank" rel="noopener">KMZ A+B (este sitio)</a> · <a href="https://drive.google.com/file/d/1hChMoRPM4ZS1ekNkKg6BPds83tRcLvpX/view" target="_blank" rel="noopener">KMZ A+B (Drive)</a> · <a href="https://drive.google.com/file/d/1acXgPwPMzaLlcXljQCLoUTvxjdvXclKF/view" target="_blank" rel="noopener">KMZ A · grava</a> · <a href="https://drive.google.com/file/d/1hR8RYFaquzix8svTiVWkfeUxaSOrRyaL/view" target="_blank" rel="noopener">KMZ B · concreto</a> · <a href="https://drive.google.com/file/d/1tN2nOtjd8CIsXAMbfJxLesuqPngS4ZlJ/view" target="_blank" rel="noopener">KML A+B</a></div></li><li><b>Recorrido en Google Earth (Yucatán → Tulum → UTT)</b><span>Se abre en el navegador, sin descargar.</span><div style="margin-top:6px"><a href="https://earth.google.com/web/@19.8,-88.3,0a,1100000d,35y,0h,0t,0r/data=MicKJQojCiExMWxOa3pmUkRTMm9MZkdLMjRuWTMzYk1mZHlsM1RrVzQ" target="_blank" rel="noopener">Abrir recorrido</a></div></li><li><b>Rediseño a mano de Nik (27/11/2026, PDF)</b><span>Levantamiento del estado actual y propuesta de zonas A y B de un estudiante de ingeniería. Copia incluida en este sitio.</span><div style="margin-top:6px"><a href="assets/Nik_Rediseno_Estacionamiento.pdf" target="_blank" rel="noopener">PDF (este sitio)</a> · <a href="https://drive.google.com/file/d/11jIhuL1-DDaEqnIUBTAogafTPcW6ppnB/view" target="_blank" rel="noopener">Abrir en Drive</a></div></li><li><b>Proceso (CSV de fases)</b><span>Inicio, fin y fuente de cada fase del diseño.</span><div style="margin-top:6px"><a href="https://drive.google.com/file/d/14EjSBBoiZOnvS5MTCriq7kseHtxPH-qk/view" target="_blank" rel="noopener">Abrir en Drive</a></div></li><li><b>Visor 3D publicado</b><span>El mismo visor que se muestra arriba, a pantalla completa.</span><div style="margin-top:6px"><a href="../" target="_blank" rel="noopener">Abrir visor</a></div></li><li><b>Predio en Google Maps</b><span>Ubicación de la Universidad Tecnológica de Tulum.</span><div style="margin-top:6px"><a href="https://maps.app.goo.gl/eF28cftji1miMr8H7?g_st=iw" target="_blank" rel="noopener">Abrir en Maps</a></div></li><li><b>Carpeta completa del proyecto (Drive)</b><span>Todos los archivos, incluidas versiones anteriores (v1 y v1.1).</span><div style="margin-top:6px"><a href="https://drive.google.com/drive/folders/1xnsCS53OBJ69ndjtIBkJsmG9xnC4WRSs" target="_blank" rel="noopener">Abrir carpeta</a></div></li></ul>
+</section>
+
+</main>
+<footer>UTT Parking v2 · anteproyecto de clase «Diseño de Estacionamiento (área correspondiente a estudiantes) UT» · georreferenciado desde imagen satelital (±1 m), sin levantamiento topográfico · costos preliminares, no son presupuesto ni cotización formal.</footer>
+<script>
+document.getElementById('cargar').addEventListener('click',function(){var v=document.getElementById('viewer');v.textContent='';var f=document.createElement('iframe');f.src='../';f.title='Visor 3D UTT Parking v2';f.allow='fullscreen';v.appendChild(f);});
+</script>
+</body></html>
