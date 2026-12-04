@@ -1,0 +1,76 @@
+{
+ "_doc": "Tareas de prueba del equipo (SI Agents). Curated by hand from the Drive folder 'SI Agents – Tareas': the latest good run of each of Cielo's 7 exercises. Titles, short summaries, prompts and the anyone-with-link PDF URLs only; no emails, browser ids or student data.",
+ "updated": "2026-11-30",
+ "items": [
+  {
+   "id": "1plXzmyTvFC_WEJfFX-ZYBheh8fqk1n3j",
+   "ej": 1,
+   "title": "Ejercicio 2 asientos y balanza de comprobación",
+   "summary": "Asientos de diario, mayores y balanza de una empresa de nueva creación con IVA 16% y ventas mixtas.",
+   "prompt": "Resuelve este ejercicio de contabilidad paso a paso con asientos de diario, esquemas de mayor, balanza de comprobación y conclusiones. IVA 16% conforme a las NIF mexicanas.",
+   "date": "2026-11-30",
+   "dateLabel": "30 nov 2026",
+   "pdfUrl": "https://drive.google.com/file/d/1plXzmyTvFC_WEJfFX-ZYBheh8fqk1n3j/view?usp=sharing"
+  },
+  {
+   "id": "1CdGDTh9XKB6KVjwF8akj4wvpuxYPSbiU",
+   "ej": 2,
+   "title": "Eugene, SA de CV — registros de abril 2026",
+   "summary": "Diario, mayores, balanza e IVA a favor de Eugene, SA de CV al 30/04/2026.",
+   "prompt": "Resuelve este ejercicio de contabilidad paso a paso con asientos de diario, esquemas de mayor, balanza de comprobación y conclusiones. IVA 16% conforme a las NIF mexicanas.",
+   "date": "2026-11-30",
+   "dateLabel": "30 nov 2026",
+   "pdfUrl": "https://drive.google.com/file/d/1CdGDTh9XKB6KVjwF8akj4wvpuxYPSbiU/view?usp=sharing"
+  },
+  {
+   "id": "1GamI96LSzTfqZT6LH57RdnR-SY6fvIiH",
+   "ej": 3,
+   "title": "Examen 3 asientos, balanza e IVA 16%",
+   "summary": "Asientos, mayores, balanza de comprobación e IVA 16% del examen 3, con postulados NIF A-2.",
+   "prompt": "Resuelve este ejercicio de contabilidad paso a paso con asientos de diario, esquemas de mayor, balanza de comprobación y conclusiones. IVA 16% conforme a las NIF mexicanas. Al final enumera los postulados básicos de la contabilidad (NIF A-2).",
+   "date": "2026-11-30",
+   "dateLabel": "30 nov 2026",
+   "pdfUrl": "https://drive.google.com/file/d/1GamI96LSzTfqZT6LH57RdnR-SY6fvIiH/view?usp=sharing"
+  },
+  {
+   "id": "1PPM5orTdaXnyvt3Q5fWuOVO_olb0uekv",
+   "ej": 4,
+   "title": "Hotel La Selva, SA — ejercicio integrado",
+   "summary": "Asientos, IVA a favor y balanza de comprobación de Hotel La Selva, SA.",
+   "prompt": "Resuelve este ejercicio de contabilidad paso a paso: a) asientos contables (incluye el asiento de apertura), b) determinación del IVA por pagar o IVA a favor, c) balanza de comprobación, y conclusiones. IVA 16% conforme a las NIF mexicanas.",
+   "date": "2026-11-30",
+   "dateLabel": "30 nov 2026",
+   "pdfUrl": "https://drive.google.com/file/d/1PPM5orTdaXnyvt3Q5fWuOVO_olb0uekv/view?usp=sharing"
+  },
+  {
+   "id": "1FhjAyMCiGyqYQBfucE9vaPN77dctEu0b",
+   "ej": 5,
+   "title": "Guía contabilizadora",
+   "summary": "Guía de cargo, abono y significado del saldo de 41 cuentas, agrupadas por sección de los estados financieros.",
+   "prompt": "Completa esta guía contabilizadora: en una tabla, para cada cuenta indica cuándo se carga, cuándo se abona y qué representa su saldo en los estados financieros. Agrupa por sección (activo circulante, no circulante, pasivo, capital, ingresos, costos, gastos, otros).",
+   "date": "2026-11-30",
+   "dateLabel": "30 nov 2026",
+   "pdfUrl": "https://drive.google.com/file/d/1FhjAyMCiGyqYQBfucE9vaPN77dctEu0b/view?usp=sharing"
+  },
+  {
+   "id": "17qhqDBSLuydYej2NnuCogRkdW9B7Pkti",
+   "ej": 6,
+   "title": "COMPUTEC, SA de CV — Ejercicio 4 (abril)",
+   "summary": "Solución de COMPUTEC: diario, balanza cuadrada, ER y balance con IVA de flujo de efectivo.",
+   "prompt": "Resuelve este ejercicio de contabilidad paso a paso: 1) asientos de diario, 2) balanza de comprobación, 3) estado de resultados y balance general, con conclusiones. IVA 16% conforme a las NIF mexicanas.",
+   "date": "2026-11-30",
+   "dateLabel": "30 nov 2026",
+   "pdfUrl": "https://drive.google.com/file/d/17qhqDBSLuydYej2NnuCogRkdW9B7Pkti/view?usp=sharing"
+  },
+  {
+   "id": "1SOy_IxxMPU7Bk32PxfPDIh9kWKjixiSU",
+   "ej": 7,
+   "title": "Práctica 7 Shrek — Despacho 3 Contabilidad Creativa",
+   "summary": "Balanza, estado de resultados y situación financiera del cliente Burro con IVA de flujo de efectivo.",
+   "prompt": "Resuelve esta práctica como el Despacho 3 «Contabilidad Creativa» (cliente Burro): crea cuentas apegadas al Anexo 24 con saldos simulados de acuerdo con su naturaleza (con IVA cuando aplique), y presenta balanza de comprobación (saldos iniciales, movimientos y saldos finales), estado de resultados y estado de situación financiera que cuadren, con conclusiones.",
+   "date": "2026-11-30",
+   "dateLabel": "30 nov 2026",
+   "pdfUrl": "https://drive.google.com/file/d/1SOy_IxxMPU7Bk32PxfPDIh9kWKjixiSU/view?usp=sharing"
+  }
+ ]
+}

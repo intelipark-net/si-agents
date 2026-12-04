@@ -1,0 +1,36 @@
+{
+  "name": "SI Agents – Tareas",
+  "short_name": "SI Agents",
+  "description": "Tareas de Contaduría · UT Tulum",
+  "start_url": "/si-agents/preview-leyes-y84u/",
+  "scope": "/si-agents/preview-leyes-y84u/",
+  "display": "standalone",
+  "background_color": "#00112D",
+  "theme_color": "#00112D",
+  "icons": [
+    {
+      "src": "icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
