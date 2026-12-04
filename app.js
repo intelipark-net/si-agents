@@ -20,6 +20,11 @@
       menuTitle: 'Hojas de estilo',
       menuGuide: 'Cómo hacer una hoja de estilo',
       menuNiif: 'Normas NIIF',
+      menuLeyes: 'Leyes',
+      menuLeyesDoc: 'Leyes del contador',
+      menuLisr: 'LISR · Impuesto sobre la Renta',
+      menuLiva: 'LIVA · Impuesto al Valor Agregado',
+      menuLieps: 'LIEPS · Impuesto Especial (IEPS)',
       menuTemplate: 'Plantilla CSS',
       menuAppPalettes: 'Paletas de la app',
       menuPdfPalettes: 'Paletas del PDF',
@@ -114,6 +119,11 @@
       menuTitle: 'Style sheets',
       menuGuide: 'How to make a style sheet',
       menuNiif: 'IFRS standards (NIIF)',
+      menuLeyes: 'Laws',
+      menuLeyesDoc: 'Accountant laws (Mexico)',
+      menuLisr: 'LISR · Income Tax Law',
+      menuLiva: 'LIVA · Value Added Tax Law',
+      menuLieps: 'LIEPS · Excise Tax Law (IEPS)',
       menuTemplate: 'CSS template',
       menuAppPalettes: 'App palettes',
       menuPdfPalettes: 'PDF palettes',
@@ -1274,14 +1284,16 @@
     setBusy(true);
     // NIIF/IFRS: matching norms (normas/normas.json) go with the prompt so the homework cites the right standard
     var normsReady = window.SIANorms ? window.SIANorms.augment(prompt, lang()) : Promise.resolve({ prompt: prompt, codes: [] });
+    // Leyes: only an explicit LISR/LIVA/LIEPS, "ley" or "artículo N" question. A homework that merely mentions IVA is left unchanged.
+    var leyesReady = window.SIALeyes ? window.SIALeyes.augment(prompt, lang()) : Promise.resolve({ prompt: prompt, codes: [], block: '' });
     styleReady.then(function () {
-      return Promise.all([Promise.all(files.map(readFile)), prepareStyle(), normsReady]);
+      return Promise.all([Promise.all(files.map(readFile)), prepareStyle(), normsReady, leyesReady]);
     }).then(function (pair) {
       var payload = {
         browserId: browserId(),
         name: document.getElementById('sia-name').value.trim(),
         studentKey: studentKey(),
-        prompt: (pair[2] && pair[2].prompt) || prompt,
+        prompt: (window.SIALeyes && SIALeyes.stripInternalNotes ? SIALeyes.stripInternalNotes : function (s) { return s; })(((pair[2] && pair[2].prompt) || prompt) + (pair[3] && pair[3].block ? '\n\n' + pair[3].block : '')),
         lang: lang(),
         styleName: styleName || paletteLabel(),
         files: pair[0],
@@ -1323,7 +1335,7 @@
     } else if (ew) { ew.hidden = true; ew.removeAttribute('data-from-api'); }
     var name = res.name || t('namePh');
     document.getElementById('resultLede').textContent = t('resultLede', { name: name });
-    document.getElementById('resultTitle').textContent = res.title || '';
+    document.getElementById('resultTitle').textContent = (window.SIALeyes && SIALeyes.stripInternalNotes ? SIALeyes.stripInternalNotes(res.title || '') : (res.title || ''));
     var metaEl = document.getElementById('resultMeta');
     if (metaEl) { metaEl.textContent = ''; metaEl.hidden = true; }
     document.getElementById('resultName').textContent = name + ' · ' + (styleName || paletteLabel());

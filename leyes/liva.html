@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00112D">
+<title>Ley del Impuesto al Valor Agregado (LIVA) · SI Agents</title>
+<link rel="icon" href="../icons/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&family=Roboto+Flex:opsz,wght@8..144,300..700&display=swap">
+<link rel="stylesheet" href="leyes.css">
+</head>
+<body data-law="liva">
+<header class="top">
+  <a class="back" href="./" aria-label="Volver a Leyes del contador"><span aria-hidden="true">‹</span> Leyes</a>
+  <p class="wordmark"><span>SI</span> <span class="ag">Agents</span></p>
+</header>
+<main>
+  <section class="hero" aria-labelledby="t">
+    <p class="kicker">Leyes del contador · texto vigente</p>
+    <h1 id="t">Ley del Impuesto al Valor Agregado <em>(LIVA)</em></h1>
+    <p class="lede">Resumen de la ley y texto oficial con sus artículos tal como los publica la Cámara de Diputados. Busca por número de artículo o por palabra.</p>
+    <ul class="meta">
+      <li><strong>Fuente:</strong> Cámara de Diputados del H. Congreso de la Unión (Secretaría General, Secretaría de Servicios Parlamentarios).</li>
+      <li><strong>Última reforma publicada:</strong> DOF 12-11-2021 (según figura en el PDF).</li>
+      <li><strong>Publicación original:</strong> Diario Oficial de la Federación, 29 de diciembre de 1978.</li>
+      <li><strong>Contenido:</strong> 80 artículos (del 1 al 43, con los artículos con letra), 128 páginas en el PDF.</li>
+    </ul>
+    <div class="offl">
+      <a class="btn primary" href="pdf/LIVA.pdf" download>Descargar el PDF ↓</a>
+      <a class="btn ghost" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf" target="_blank" rel="noopener">PDF en diputados.gob.mx ↗</a>
+      <a class="btn ghost" href="https://www.diputados.gob.mx/LeyesBiblio/ref/liva.htm" target="_blank" rel="noopener">Ficha de la ley ↗</a>
+    </div>
+    <p class="credit">Compilación y documento: <strong>Valeria Jacqueline Vázquez Pacheco</strong>, estudiante de Contaduría, Universidad Tecnológica de Tulum.</p>
+    <ul class="toc" aria-label="Secciones de esta página"><li><a href="#resumen">Resumen</a></li><li><a href="#texto">Texto oficial</a></li><li><a href="#decretos">Transitorios y decretos</a></li></ul>
+  </section>
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="resumen" aria-labelledby="h-res">
+    <h2 id="h-res">Resumen</h2>
+    <div id="resumen-box"><p class="loading">Cargando el resumen…</p></div>
+  </section>
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="texto" aria-labelledby="h-txt">
+    <h2 id="h-txt">Texto oficial</h2>
+    <p class="lede">El texto y la numeración de los artículos son los del PDF oficial, sin cambios (solo se quitaron los encabezados y pies de página). Las notas de reformas del DOF se conservan en letra pequeña.</p>
+    <p id="loading" class="loading">Cargando el texto de la ley…</p>
+    <div id="tools" class="hide">
+      <form class="finder" role="search" action="javascript:void(0)">
+        <label class="search"><span aria-hidden="true">🔎</span>
+          <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Artículo (ej. 27, 113-E) o palabra" aria-label="Buscar en la ley">
+          <button type="button" class="x" id="qx" aria-label="Borrar búsqueda">×</button></label>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="results" class="hide"></div>
+      <div id="arts-wrap">
+        <details class="toc2"><summary>Índice (títulos y capítulos)</summary><ol id="toc-list"></ol></details>
+        <div id="arts"></div>
+      </div>
+    </div>
+  </section>
+  <div class="divider" aria-hidden="true"><i></i></div>
+  <section id="decretos" aria-labelledby="h-dec">
+    <h2 id="h-dec">Transitorios y decretos de reforma</h2>
+    <p class="lede">Las disposiciones de vigencia temporal y transitorias de la ley, los artículos transitorios del decreto que la expidió y los de cada decreto de reforma, como aparecen al final del PDF oficial.</p>
+    <div id="decs"></div>
+  </section>
+  <p class="disc">Este texto es una copia de la publicación de la Cámara de Diputados para consulta y estudio. Para efectos legales, consulta siempre el Diario Oficial de la Federación y la versión vigente en diputados.gob.mx.</p>
+  <footer><a class="back" href="../"><span aria-hidden="true">‹</span> Volver a SI Agents</a></footer>
+</main>
+<script src="ley.js" defer></script>
+</body>
+</html>

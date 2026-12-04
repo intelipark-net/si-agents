@@ -73,6 +73,66 @@
     return { laws: laws, arts: arts, overview: overview, rows: rows, needsLaw: needsLaw, any: !!(laws.length || overview || rows.length || (arts.length && !needsLaw)) };
   }
 
+  /* Attach law context only for an explicit statute/article question.
+     "IVA", "ISR" or "IEPS" inside a homework or a document is an amount, not that question.
+     Homework and document-generation flows never receive it. */
+  function explicitLaw(f) {
+    if (/\b(lisr|liva|lieps)\b/.test(f)) return true;
+    if (/\bleyes?\b/.test(f)) return true;
+    if (/\b(?:articulos?|arts?|articles?)\s*\d{1,3}\b/.test(f)) return true;
+    return false;
+  }
+  function isDocumentFlow(f) {
+    if (/\b(?:homework|computec)\b/.test(f)) return true;
+    if (/\b(?:asientos?|polizas?|balanza de comprobacion|libro diario|estado de resultados|estado de situacion financiera)\b/.test(f)) return true;
+    if (/\b(?:elabor\w*|gener\w*|resuelv\w*|contabiliz\w*|registr\w*|haz|hacer|hazme)\b/.test(f) &&
+        /\b(?:tarea|tareas|homework|asiento|asientos|poliza|polizas|balanza|documento|documentos|pdf|ejercicio|operacion|operaciones|diario)\b/.test(f)) return true;
+    return false;
+  }
+  function shouldAttach(text) {
+    var f = fold(text);
+    if (!f || isDocumentFlow(f)) return false;
+    return explicitLaw(f);
+  }
+  function mentionsNorms(text) {
+    return /\b(?:niif|nif|ifrs|nic|ias|ciniif|ifric)\b/.test(fold(text));
+  }
+  function stripInternalNotes(s) {
+    var t = String(s == null ? '' : s);
+    var note = 'se usaron solo art[ií]culos resumidos|se utilizaron (?:ú|u)nicamente art[ií]culos resumidos|only summarized articles were used';
+    t = t.replace(new RegExp('(\\n|\\r|^|\\s)(?:[\\[(])?(?:' + note + ')[^\\n.]*\\.?', 'gi'), function (m, lead) {
+      return lead === '\n' || lead === '\r' ? lead : (lead ? ' ' : '');
+    });
+    return t.replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').replace(/^\s+|\s+$/g, '');
+  }
+  // NIF/NIIF stays the first key when both apply: the backend keeps the first 7,500 characters of state.
+  function mergeState(state, leyesText, niifText) {
+    var src = state || {}, next = {}, nif = niifText || src.niif || src.nif || '';
+    if (nif) next.niif = stripInternalNotes(nif);
+    else if (src.normas) next.normas = src.normas;
+    if (leyesText) next.leyes = stripInternalNotes(leyesText);
+    Object.keys(src).forEach(function (k) {
+      if (k === 'niif' || k === 'nif' || k === 'normas' || k === 'leyes') return;
+      next[k] = src[k];
+    });
+    return next;
+  }
+  function prepareRequest(text, payload, leyesText, niifText) {
+    payload = payload || {};
+    if (!shouldAttach(text)) {
+      if (payload.state && Object.prototype.hasOwnProperty.call(payload.state, 'leyes')) {
+        var st = {};
+        Object.keys(payload.state).forEach(function (k) { if (k !== 'leyes') st[k] = payload.state[k]; });
+        payload.state = st;
+      }
+      if (payload.leyes) delete payload.leyes;
+      return payload;
+    }
+    var nif = niifText || (payload.state && (payload.state.niif || payload.state.nif)) || '';
+    payload.state = mergeState(payload.state, leyesText || '', nif);
+    return payload;
+  }
+
   /* ---------------------------------------------------------------- retrieval */
   var STOP = {}; ('de la el los las que en y a del un una por con para se al es o su sus lo como cual cuales cuanto cuanta que dice dicen segun ley articulo art arts articulos explica explicame dime dame sobre cuando quien quienes hay debe deben puede pueden tiene tienen mi me te le les este esta esto ese esa eso si no mas muy ya ser son fue ha han hace hacer hago hacemos tarea haz haga calcula elabora genera resumen resume impuesto impuestos isr iva ieps lisr liva lieps vigente texto').split(' ').forEach(function (w) { STOP[w] = 1; });
   function stem(t) { return t.length > 5 ? t.replace(/(es|s)$/, '') : (t.length > 4 ? t.replace(/s$/, '') : t); }
@@ -155,12 +215,16 @@
     });
   }
   function instruction(lang) {
-    return lang === 'en'
+    var ban = lang === 'en'
+      ? ' Do not write internal system notes in the answer or in the document.'
+      : ' No escribas notas internas del sistema en la respuesta ni en el documento.';
+    return (lang === 'en'
       ? 'Mexican accountant laws context from SI Agents. Answer using ONLY this context, citing the law and the article number (for example "art. 1 of the LIVA"); never invent articles, rates or figures; if it is not here, say so and offer to open the law page. For this question you may use up to 4 short sentences, in the language of the question. The official text prevails.'
-      : 'Contexto de leyes del contador en México de SI Agents. Responde usando SOLO este contexto y cita la ley y el número de artículo (por ejemplo «art. 1 de la LIVA»); no inventes artículos, tasas ni cifras; si no está aquí, dilo y ofrece abrir la página de la ley. Para esta consulta puedes usar hasta 4 oraciones cortas. El texto oficial prevalece.';
+      : 'Contexto de leyes del contador en México de SI Agents. Responde usando SOLO este contexto y cita la ley y el número de artículo (por ejemplo «art. 1 de la LIVA»); no inventes artículos, tasas ni cifras; si no está aquí, dilo y ofrece abrir la página de la ley. Para esta consulta puedes usar hasta 4 oraciones cortas. El texto oficial prevalece.') + ban;
   }
   // Panel: context for the agent call. Small enough to travel inside "state" (the backend keeps the first 7,500 characters).
   function panelContext(text, lang, budget) {
+    if (!shouldAttach(text)) return Promise.resolve(null);
     return gather(text, budget || 4300).then(function (g) {
       if (!g.text) return null;
       if (g.laws[0]) remember(g.laws[0]);
@@ -177,6 +241,7 @@
 
   /* ---------------------------------------------------------------- local answer (no tokens) */
   function fallbackAnswer(text, lang) {
+    if (!shouldAttach(text)) return Promise.resolve(null);
     var d = detect(text), en = lang === 'en';
     return gather(text, 100000).then(function (g) {
       if (d.needsLaw) return en ? 'Which law do you mean: LISR (income tax), LIVA (VAT) or LIEPS (excise tax)?' : '¿De qué ley hablas: de la LISR (impuesto sobre la renta), de la LIVA (IVA) o de la LIEPS (IEPS)?';
@@ -201,23 +266,22 @@
         if (best.length) return 'Según el resumen de la ' + NAMES[k] + ': ' + best.slice(0, 2).map(function (b) { return b[1].t + ' (art. ' + b[1].a.join(', ') + ')'; }).join(' ');
         return R.what + ' Pregúntame por un artículo, por ejemplo «¿qué dice el artículo 1 de la ' + NAMES[k] + '?».';
       });
-    });
+    }).then(function (a) { return typeof a === 'string' ? stripInternalNotes(a) : a; });
   }
 
   /* ---------------------------------------------------------------- homework prompt */
   function block(g, lang) {
     var head = lang === 'en'
-      ? '[Mexican tax-law context attached by SI Agents: summaries and current text of the LISR (income tax), LIVA (VAT) and LIEPS (excise tax) from the Cámara de Diputados, plus the document "Laws every accountant should know in Mexico" by Valeria Jacqueline Vázquez Pacheco (UT Tulum). Use it where it applies: cite the law and article number, do not invent articles or rates, and say so in notas if the exercise differs from the law. The official text prevails.]\n'
-      : '[Contexto legal adjunto por SI Agents: resúmenes y texto vigente de la LISR (impuesto sobre la renta), la LIVA (IVA) y la LIEPS (IEPS), de la Cámara de Diputados, y el documento “Leyes y normas que todo contador debe conocer en México” de Valeria Jacqueline Vázquez Pacheco (UT Tulum). Úsalo donde aplique: cita la ley y el número de artículo, no inventes artículos ni tasas y, si el ejercicio difiere de la ley, dilo en notas. El texto oficial prevalece.]\n';
-    return head + g.text;
+      ? '[Mexican tax-law context attached by SI Agents: summaries and current text of the LISR (income tax), LIVA (VAT) and LIEPS (excise tax) from the Cámara de Diputados, plus the document "Laws every accountant should know in Mexico" by Valeria Jacqueline Vázquez Pacheco (UT Tulum). Use it where it applies: cite the law and article number, do not invent articles or rates, and say so in notas if the exercise differs from the law. The official text prevails. Do not write internal system notes in the answer or in the document.]\n'
+      : '[Contexto legal adjunto por SI Agents: resúmenes y texto vigente de la LISR (impuesto sobre la renta), la LIVA (IVA) y la LIEPS (IEPS), de la Cámara de Diputados, y el documento “Leyes y normas que todo contador debe conocer en México” de Valeria Jacqueline Vázquez Pacheco (UT Tulum). Úsalo donde aplique: cita la ley y el número de artículo, no inventes artículos ni tasas y, si el ejercicio difiere de la ley, dilo en notas. El texto oficial prevalece. No escribas notas internas del sistema en la respuesta ni en el documento.]\n';
+    return stripInternalNotes(head + g.text);
   }
   function augment(prompt, lang) {
-    var p = String(prompt || '');
-    var d = detect(p);
-    if (!(d.laws.length || d.overview || d.rows.length || (d.arts.length && d.laws.length))) return Promise.resolve({ prompt: p, codes: [], block: '' });
+    var p = stripInternalNotes(String(prompt || ''));
+    if (!shouldAttach(p)) return Promise.resolve({ prompt: p, codes: [], block: '' });
     return gather(p, 9000).then(function (g) {
       if (!g.text) return { prompt: p, codes: [], block: '' };
-      var b = block(g, lang || 'es'), codes = g.laws.map(function (k) { return NAMES[k]; }).concat(g.used.slice(0, 5).map(function (x) { return NAMES[x.law] + ' art. ' + x.id; }));
+      var b = stripInternalNotes(block(g, lang || 'es')), codes = g.laws.map(function (k) { return NAMES[k]; }).concat(g.used.slice(0, 5).map(function (x) { return NAMES[x.law] + ' art. ' + x.id; }));
       if (!g.laws.length) codes = ['Leyes del contador'];
       var res = { prompt: p + '\n\n' + b, codes: codes, block: b };
       api.last = { at: Date.now(), kind: 'homework', codes: codes, chars: b.length, block: b };
@@ -230,8 +294,8 @@
   function hint() {
     var el = document.getElementById('leyesHint'), ta = document.getElementById('prompt');
     if (!el || !ta) return;
+    if (!ta.value.trim() || !shouldAttach(ta.value)) { el.hidden = true; return; }
     var d = detect(ta.value);
-    if (!ta.value.trim() || !(d.laws.length || d.overview || d.rows.length)) { el.hidden = true; return; }
     var en = /^en/i.test(document.documentElement.lang || '');
     var names = d.laws.length ? d.laws.map(function (k) { return NAMES[k]; }).join(', ') : (en ? 'Laws every accountant should know' : 'Leyes del contador');
     el.textContent = '';
@@ -246,7 +310,7 @@
     if (ta.value) hint();
   }
   function pagePath(v) { v = String(v || ''); var m = /^(lisr|liva|lieps)?(#.*)?$/.exec(v); return 'leyes/' + (m && m[1] ? m[1] + '.html' : '') + (m && m[2] ? m[2] : ''); }
-  var api = { detect: detect, gather: gather, panelContext: panelContext, fallbackAnswer: fallbackAnswer, augment: augment, hint: hint, pagePath: pagePath, load: loadMeta, loadLaw: loadLaw, instruction: instruction, last: null, names: NAMES };
+  var api = { detect: detect, gather: gather, panelContext: panelContext, fallbackAnswer: fallbackAnswer, augment: augment, hint: hint, pagePath: pagePath, load: loadMeta, loadLaw: loadLaw, instruction: instruction, last: null, names: NAMES, shouldAttach: shouldAttach, mentionsNorms: mentionsNorms, stripInternalNotes: stripInternalNotes, mergeState: mergeState, prepareRequest: prepareRequest };
   window.SIALeyes = api;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();
