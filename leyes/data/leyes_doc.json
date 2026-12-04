@@ -1,0 +1,134 @@
+{
+ "title": "Leyes y normas que todo contador debe conocer en México",
+ "author": "Valeria Jacqueline Vázquez Pacheco",
+ "role": "Estudiante de Contaduría, Universidad Tecnológica de Tulum",
+ "date": "4 de diciembre de 2026",
+ "intro": "Cuando empecé a estudiar Contaduría pensaba que existía una sola ley del contador, pero en México no es así. El trabajo del contador se apoya en un conjunto de leyes y normas que cubren impuestos, comercio, relaciones laborales, la propia profesión y la forma de presentar la información financiera. En este documento reúno las más importantes, agrupadas por tema, con una explicación sencilla de lo que regula cada una.",
+ "groups": [
+  {
+   "id": "fiscales",
+   "title": "Leyes fiscales",
+   "rows": [
+    [
+     "Código Fiscal de la Federación",
+     "Las reglas generales de los impuestos: obligaciones, plazos, multas, facturación CFDI y contabilidad electrónica."
+    ],
+    [
+     "Ley del Impuesto sobre la Renta",
+     "El impuesto sobre las ganancias de personas y empresas.",
+     "lisr"
+    ],
+    [
+     "Ley del IVA",
+     "El impuesto al valor agregado, con tasa general del 16 % y tasa 0 % para ciertos bienes y servicios.",
+     "liva"
+    ],
+    [
+     "Ley del IEPS",
+     "El impuesto especial a productos como gasolinas, alcohol, tabaco y refrescos.",
+     "lieps"
+    ],
+    [
+     "Ley Federal de Derechos",
+     "Los pagos que se hacen por servicios que presta el gobierno."
+    ],
+    [
+     "Ley de Ingresos de la Federación",
+     "Se publica cada año y establece cuánto y de dónde recauda el gobierno."
+    ],
+    [
+     "Ley del Servicio de Administración Tributaria",
+     "La organización y funciones del SAT."
+    ],
+    [
+     "Resolución Miscelánea Fiscal",
+     "Reglas que complementan a las leyes fiscales y se actualizan cada año."
+    ]
+   ]
+  },
+  {
+   "id": "mercantiles",
+   "title": "Leyes mercantiles",
+   "rows": [
+    [
+     "Código de Comercio",
+     "La actividad de los comerciantes, incluida su obligación de llevar contabilidad."
+    ],
+    [
+     "Ley General de Sociedades Mercantiles",
+     "Cómo se forman y operan las empresas, como la S.A. y la S. de R.L., entre otras."
+    ],
+    [
+     "Ley General de Títulos y Operaciones de Crédito",
+     "Documentos como pagarés, cheques y letras de cambio."
+    ]
+   ]
+  },
+  {
+   "id": "laborales",
+   "title": "Leyes laborales y de seguridad social",
+   "rows": [
+    [
+     "Ley Federal del Trabajo",
+     "Salarios, aguinaldo, vacaciones, PTU y finiquitos."
+    ],
+    [
+     "Ley del Seguro Social",
+     "Las cuotas obrero-patronales que se pagan al IMSS."
+    ],
+    [
+     "Ley del INFONAVIT",
+     "Las aportaciones patronales para la vivienda de los trabajadores."
+    ]
+   ]
+  },
+  {
+   "id": "profesion",
+   "title": "Leyes de la profesión",
+   "rows": [
+    [
+     "Ley Reglamentaria del Artículo 5° Constitucional",
+     "El ejercicio de las profesiones y la obtención de la cédula profesional."
+    ],
+    [
+     "Código de Ética Profesional del IMCP",
+     "Los principios del contador: integridad, objetividad, confidencialidad y competencia profesional."
+    ]
+   ]
+  },
+  {
+   "id": "contables",
+   "title": "Normas contables",
+   "lede": "Estas normas no son leyes, pero en la práctica son obligatorias para el trabajo del contador.",
+   "rows": [
+    [
+     "NIF del CINIF",
+     "Cómo se registra y presenta la información financiera en México."
+    ],
+    [
+     "NIIF / IFRS",
+     "Las normas internacionales de información financiera, obligatorias para las empresas que cotizan en bolsa."
+    ],
+    [
+     "Normas Internacionales de Auditoría",
+     "Cómo debe trabajar el contador cuando realiza una auditoría."
+    ]
+   ]
+  },
+  {
+   "id": "otras",
+   "title": "Otras leyes importantes",
+   "rows": [
+    [
+     "Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita",
+     "Es la ley antilavado, que obliga a identificar y reportar ciertas operaciones."
+    ],
+    [
+     "Ley Federal de Protección de Datos Personales en Posesión de los Particulares",
+     "El cuidado y uso correcto de los datos personales de clientes y trabajadores."
+    ]
+   ]
+  }
+ ],
+ "closing": "Conocer estas leyes y normas es la base para hacer un trabajo contable correcto y responsable. Además, conviene revisarlas seguido, porque muchas cambian cada año."
+}

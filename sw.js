@@ -1,7 +1,7 @@
 /* SI Agents service worker (live root). Network-first for the app shell only.
    Only handles the root app files; the preview folders and utt-parking pass through untouched.
    Never caches the Apps Script API (script.google.com). */
-var CACHE = 'sia-live-v25-2';
+var CACHE = 'sia-live-v26-1';
 var SHELL = [
   '/si-agents/',
   '/si-agents/index.html',
@@ -16,6 +16,9 @@ var SHELL = [
   '/si-agents/agent-menu.json',
   '/si-agents/normas/niif-context.js',
   '/si-agents/normas/normas.json',
+  '/si-agents/leyes/leyes-context.js',
+  '/si-agents/leyes/data/resumen.json',
+  '/si-agents/leyes/data/leyes_doc.json',
   '/si-agents/manifest.webmanifest',
   '/si-agents/icons/favicon.ico',
   '/si-agents/icons/icon-180.png',
@@ -48,7 +51,7 @@ function isRootApp(path) {
   var rest = path.slice('/si-agents/'.length);
   if (rest === '' || rest.indexOf('/') === -1) return true;
   var top = rest.split('/')[0];
-  return top === '_agent' || top === 'estilos' || top === 'img' || top === 'icons' || top === 'normas';
+  return top === '_agent' || top === 'estilos' || top === 'img' || top === 'icons' || top === 'normas' || top === 'leyes';
 }
 
 function isApi(url) {

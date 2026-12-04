@@ -29,6 +29,7 @@
    "cambia la paleta a Caribe Turquesa",
    "mis tareas",
    "normas NIIF",
+   "leyes del contador",
    "genera la tarea",
    "comparte por WhatsApp",
    "¿cuántas tareas me quedan?",
@@ -43,6 +44,7 @@
    "switch the palette to Caribe Turquesa",
    "my homework",
    "IFRS standards",
+   "accountant laws",
    "generate the homework",
    "share on WhatsApp",
    "how many homework slots are left?",
@@ -139,6 +141,32 @@
    "action": {
     "type": "nav",
     "path": "normas/niif.html"
+   }
+  },
+  {
+   "id": "leyes",
+   "label": {
+    "en": "Accountant laws",
+    "es": "Leyes del contador"
+   },
+   "phrases": {
+    "en": [
+     "accountant laws",
+     "tax laws",
+     "open the accountant laws",
+     "show the accountant laws"
+    ],
+    "es": [
+     "leyes del contador",
+     "leyes",
+     "abre las leyes del contador",
+     "ver las leyes del contador",
+     "muestra las leyes del contador"
+    ]
+   },
+   "action": {
+    "type": "nav",
+    "path": "leyes/"
    }
   },
   {

@@ -47,8 +47,8 @@
       es: 'Normas NIIF: di “normas NIIF” y abro la página con las 62 normas vigentes, sus cambios 2025–2027 y 8 tareas de práctica. Si tu prompt menciona una NIIF o NIC (por ejemplo “arrendamiento con NIIF 16”), adjunto esa norma y su enlace oficial a la tarea.',
       en: 'IFRS standards: say “IFRS standards” and I open the page with the 62 standards in force, their 2025–2027 changes and 8 practice exercises. If your prompt mentions an IFRS or IAS (for example “lease under IFRS 16”), I attach that standard and its official link to the homework.' },
     { k: /ley|leyes|lisr|liva|ieps|isr|iva|impuesto|articulo|valeria|law|laws|tax|article/,
-      es: 'Leyes del contador: di “leyes del contador” y abro el documento de Valeria Jacqueline Vázquez Pacheco, o “LISR”, “LIVA” o “LIEPS” para abrir cada ley con su resumen y su texto por artículo. Pregúntame, por ejemplo, “¿qué dice el artículo 27 de la LISR?” o “¿cuál es la tasa general del IVA?”: te doy el resumen y cito el artículo. Si tu prompt menciona una de esas leyes o un artículo, adjunto el resumen y los artículos a la tarea.',
-      en: 'Accountant laws: say “accountant laws” and I open the document by Valeria Jacqueline Vázquez Pacheco, or “LISR”, “LIVA” or “LIEPS” to open each law with its summary and article-by-article text. Ask me, for example, “what does article 27 of the LISR say?” or “what is the general VAT rate?”: I give the summary and cite the article. If your prompt mentions one of those laws or an article, I attach the summary and the articles to the homework.' },
+      es: 'Leyes del contador: di “leyes del contador” y abro el documento de Valeria Jacqueline Vázquez Pacheco, o “LISR”, “LIVA” o “LIEPS” para abrir cada ley con su resumen y su texto por artículo. Pregúntame, por ejemplo, “¿qué dice el artículo 27 de la LISR?” o “¿cuál es la tasa general de la LIVA?”: te doy el resumen y cito el artículo. El contexto legal se adjunta solo cuando preguntas por la LISR, la LIVA, la LIEPS, una ley o un artículo; una tarea que solo menciona IVA no lo lleva.',
+      en: 'Accountant laws: say “accountant laws” and I open the document by Valeria Jacqueline Vázquez Pacheco, or “LISR”, “LIVA” or “LIEPS” to open each law with its summary and article-by-article text. Ask me, for example, “what does article 27 of the LISR say?” or “what is the general LIVA rate?”: I give the summary and cite the article. Law context is attached only when you ask about the LISR, LIVA, LIEPS, a law or an article; homework that only mentions VAT does not get it.' },
     { k: /nombre|name|anonim|anonym/,
       es: 'Nombre: di “mi nombre es …”. Si no pones nombre, la tarea sale como anónima; di “sin nombre” para borrarlo.',
       en: 'Name: say “my name is …”. Without a name the PDF is anonymous; say “no name” to clear it.' },
@@ -327,12 +327,26 @@
     if (/\?\s*$/.test(prefix)) return null;
     return prefix + ' ' + tr('¿Quieres que abra ' + c.offer.es + '?', 'Want me to open ' + c.offer.en + '?');
   }
-  // the agent call, enriched with the retrieved law context (state.leyes goes first: the backend keeps the first 7,500 characters of state)
+  function cleanOut(s) {
+    if (s == null || s === '') return s;
+    return window.SIALeyes && SIALeyes.stripInternalNotes ? SIALeyes.stripInternalNotes(s) : s;
+  }
+  // Law context only for an explicit statute/article question, never for homework or a document.
+  // When NIF/NIIF context also applies it stays the first key of state (the backend keeps the first 7,500 characters).
   function withLeyes(text, payload) {
-    var L2 = window.SIALeyes; if (!L2) return Promise.resolve({ payload: payload, c: null });
-    return L2.panelContext(text, L(), 4300).catch(function () { return null; }).then(function (c) {
+    var L2 = window.SIALeyes;
+    if (!L2 || !L2.shouldAttach(text)) {
+      if (L2 && L2.prepareRequest) L2.prepareRequest(text, payload, '', '');
+      return Promise.resolve({ payload: payload, c: null });
+    }
+    var nifP = Promise.resolve('');
+    if (L2.mentionsNorms(text) && window.SIANorms && SIANorms.augment) {
+      nifP = SIANorms.augment(text, L()).then(function (n) { return (n && n.block) || ''; }).catch(function () { return ''; });
+    }
+    return Promise.all([L2.panelContext(text, L(), 4300).catch(function () { return null; }), nifP]).then(function (pair) {
+      var c = pair[0];
       if (c) {
-        payload.state = Object.assign({ leyes: c.instruccion + '\n' + c.contexto }, payload.state || {});
+        L2.prepareRequest(text, payload, c.instruccion + '\n' + c.contexto, pair[1]);
         payload.leyes = { open: c.open, laws: c.laws, articles: c.arts.map(function (x) { return x.law + ':' + x.id; }) };
       }
       return { payload: payload, c: c };
@@ -340,10 +354,11 @@
   }
   // backend down or limit reached: answer from the loaded summary / article text (0 tokens)
   function leyesLocal(text) {
-    var L2 = window.SIALeyes; if (!L2) return Promise.resolve(null);
+    var L2 = window.SIALeyes; if (!L2 || !L2.shouldAttach(text)) return Promise.resolve(null);
     return L2.panelContext(text, L(), 4300).catch(function () { return null; }).then(function (c) {
       return L2.fallbackAnswer(text, L()).then(function (a) {
         if (!a) return null;
+        a = cleanOut(a);
         if (c && c.offer) { pendingOffer = { type: 'open_ley', value: c.offer.value }; a += ' ' + tr('¿Quieres que abra ' + c.offer.es + '?', 'Want me to open ' + c.offer.en + '?'); }
         return a;
       });
@@ -513,14 +528,14 @@
     }).then(function (j) {
       var acts2 = Array.isArray(j.actions) ? j.actions : [];
       if (j.offer_action) pendingOffer = { type: j.offer_action, value: j.offer_value };
-      var prefix = String(j.reply || '');
-      var lo = leyesOffer(j, acts2, prefix); if (lo) prefix = lo;
+      var prefix = cleanOut(String(j.reply || ''));
+      var lo = leyesOffer(j, acts2, prefix); if (lo) prefix = cleanOut(lo);
       if (j.offer_action && prefix && prefix.indexOf('quieres que lo haga') < 0 && prefix.toLowerCase().indexOf('want me to') < 0) {
         prefix += ' ' + tr('¿Quieres que lo haga por ti?', 'Want me to do it for you?');
       }
       return runActions(acts2, prefix).then(function (out) {
         var used = Number(j.usage && j.usage.total) || 0;
-        return respond({ ok: true, reply: out || helpOverview(), tokens_used: used, tokens_left: BIG, cap: BIG, source: 'grok' });
+        return respond({ ok: true, reply: cleanOut(out || helpOverview()), tokens_used: used, tokens_left: BIG, cap: BIG, source: 'grok' });
       });
     }).catch(function (e) {
       return leyesLocal(text).then(function (la) {
@@ -754,12 +769,12 @@
       if (wait) wait.remove();
       var acts2 = Array.isArray(j.actions) ? j.actions : [];
       if (j.offer_action) pendingOffer = { type: j.offer_action, value: j.offer_value };
-      var prefix = String(j.reply || '');
-      var lo = leyesOffer(j, acts2, prefix); if (lo) prefix = lo;
+      var prefix = cleanOut(String(j.reply || ''));
+      var lo = leyesOffer(j, acts2, prefix); if (lo) prefix = cleanOut(lo);
       if (j.offer_action && prefix && !/\?\s*$/.test(prefix)) prefix += ' ' + tr('¿Quieres que lo haga por ti?', 'Want me to do it for you?');
       return runActions(acts2, prefix).then(function (out) {
         turnBusy = false;
-        out = out || prefix || tr('¿Me lo dices de otra forma?', 'Could you say it another way?');
+        out = cleanOut(out || prefix || tr('¿Me lo dices de otra forma?', 'Could you say it another way?'));
         bubble('a', out); pushHist('assistant', out);
         window.dispatchEvent(new CustomEvent('sia:reply', { detail: { text: out, source: 'grok', actions: acts2.map(function (a) { return a.type; }) } }));
         return speak(out, { first: j.audio ? { audio: j.audio, mime: j.audioMime, text: j.audioText } : null });
