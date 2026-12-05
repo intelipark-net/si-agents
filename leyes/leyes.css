@@ -132,3 +132,5 @@ mark{background:rgba(254,206,97,.35);color:inherit;border-radius:3px;padding:0 1
 .loading{padding:16px;border-radius:14px;background:var(--card);border:1px dashed var(--line);color:var(--muted);text-align:center}
 .disc{font-size:13.5px;color:var(--muted)}
 .hide{display:none!important}
+
+.arts.src{white-space:normal;overflow-wrap:anywhere}

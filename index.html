@@ -45,18 +45,21 @@
     <div class="style-menu-back" id="styleMenuBack" hidden></div>
     <div class="style-menu" id="styleMenu" role="dialog" aria-modal="true" aria-labelledby="styleMenuTitle" hidden>
       <div class="style-menu-head">
-        <h2 id="styleMenuTitle" data-i18n="menuTitle">Hojas de estilo</h2>
+        <h2 id="styleMenuTitle" data-i18n="menuTitle">Menú</h2>
         <button type="button" class="style-menu-x" id="styleMenuClose" aria-label="Cerrar" data-i18n-aria="menuClose"><span aria-hidden="true">×</span></button>
       </div>
       <div class="style-menu-body">
+        <h3 class="style-menu-h" id="menuStylesTitle" data-i18n="menuStyleSheets">Hojas de estilo</h3>
         <a class="style-menu-link" href="estilos/guia_hoja_de_estilo.html" target="_blank" rel="noopener" data-i18n="menuGuide">Cómo hacer una hoja de estilo</a>
+        <a class="style-menu-link" href="estilos/plantilla_hoja_de_estilo.css" download="plantilla_hoja_de_estilo.css" data-i18n="menuTemplate">Plantilla CSS</a>
+        <h3 class="style-menu-h" id="menuNormasTitle" data-i18n="menuNormas">Normas</h3>
         <a class="style-menu-link niif-link" id="menuNiif" href="normas/niif.html" target="_blank" rel="noopener" data-i18n="menuNiif">Normas NIIF</a>
         <h3 class="style-menu-h" id="menuLeyesTitle" data-i18n="menuLeyes">Leyes</h3>
         <a class="style-menu-link leyes-link" id="menuLeyesDoc" href="leyes/" target="_blank" rel="noopener" data-i18n="menuLeyesDoc">Leyes del contador</a>
         <a class="style-menu-link leyes-link" id="menuLisr" href="leyes/lisr.html" target="_blank" rel="noopener" data-i18n="menuLisr">LISR · Impuesto sobre la Renta</a>
         <a class="style-menu-link leyes-link" id="menuLiva" href="leyes/liva.html" target="_blank" rel="noopener" data-i18n="menuLiva">LIVA · Impuesto al Valor Agregado</a>
         <a class="style-menu-link leyes-link" id="menuLieps" href="leyes/lieps.html" target="_blank" rel="noopener" data-i18n="menuLieps">LIEPS · Impuesto Especial (IEPS)</a>
-        <a class="style-menu-link" href="estilos/plantilla_hoja_de_estilo.css" download="plantilla_hoja_de_estilo.css" data-i18n="menuTemplate">Plantilla CSS</a>
+        <a class="style-menu-link leyes-link" id="menuAnexo24" href="leyes/anexo24.html" target="_blank" rel="noopener" data-i18n="menuAnexo24">Anexo 24 · Contabilidad electrónica</a>
         <h3 class="style-menu-h" id="appPalettesTitle" data-i18n="menuAppPalettes">Paletas de la app</h3>
         <div class="app-palettes" id="paletteBox" tabindex="-1" aria-labelledby="appPalettesTitle">
           <p class="hint" data-i18n="palHint">Elige la paleta por defecto o pídele al agente que cree una.</p>
@@ -285,6 +288,8 @@
   <button type="button" id="siaRefresh" data-agent-refresh hidden></button>
   <script src="normas/niif-context.js" defer></script>
   <script src="leyes/leyes-context.js" defer></script>
+  <script src="leyes/anexo24-context.js" defer></script>
+  <script src="panel/docs-context.js" defer></script>
   <script src="app.js" defer></script>
   <script src="sia-voice.js" defer></script>
   <script src="sia-agent.js" defer></script>

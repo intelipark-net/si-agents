@@ -19,7 +19,9 @@
       var ul = el('ul');
       g.items.forEach(function (it) {
         var li = el('li'); li.appendChild(document.createTextNode(it.t + ' '));
-        var sp = el('span', 'arts'); sp.appendChild(document.createTextNode('('));
+        var sp = el('span', 'arts');
+        if (!it.a.length) { sp.className = 'arts src'; sp.appendChild(document.createTextNode('(' + (it.src || '') + ')')); li.appendChild(sp); ul.appendChild(li); return; }
+        sp.appendChild(document.createTextNode('('));
         it.a.forEach(function (a, i) {
           if (i) sp.appendChild(document.createTextNode(', '));
           var l = el('a', null, 'art. ' + a); l.href = '#' + aid(a); sp.appendChild(l);
@@ -47,7 +49,7 @@
       if (k === 'n') { body.appendChild(el('p', 'ann', t)); return; }
       if (k === 't') { body.appendChild(el('pre', 'tb', t)); return; }
       if (k === 'i') {
-        var p = el('p', 'gap'); p.appendChild(document.createTextNode('En este punto el PDF oficial muestra una tabla o fórmula que no está en el texto. Consúltala en la '));
+        var p = el('p', 'gap'); p.appendChild(document.createTextNode(b[2] ? 'Imagen del PDF oficial: ' + b[2] + ' Original en la ' : 'En este punto el PDF oficial muestra una tabla o fórmula que no está en el texto. Consúltala en la '));
         var a = el('a', null, 'página ' + t + ' del PDF'); a.href = D.pdf + '#page=' + t; a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a); p.appendChild(document.createTextNode('.'));
         body.appendChild(p); return;
       }
@@ -55,7 +57,7 @@
       body.appendChild(el('p', cls, t));
     });
   }
-  function artText(a) { return a[3].filter(function (b) { return b[0] === 'p' || b[0] === 't'; }).map(function (b) { return b[1]; }).join('\n'); }
+  function artText(a) { return a[3].filter(function (b) { return b[0] === 'p' || b[0] === 't' || (b[0] === 'i' && b[2]); }).map(function (b) { return b[0] === 'i' ? b[2] : b[1]; }).join('\n'); }
   function fillArticle(d) {
     if (d.getAttribute('data-f')) return; d.setAttribute('data-f', '1');
     var a = D.arts[+d.getAttribute('data-i')], body = el('div', 'abody');
@@ -186,13 +188,23 @@
     if (t.tagName === 'DETAILS') { t.open = true; fillArticle(t.classList.contains('dec') ? t : t); }
     var q = $('q'); if (q && q.value) { q.value = ''; search(''); }
     t.classList.add('hit'); setTimeout(function () { t.classList.remove('hit'); }, 2600);
-    setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 30);
+    align(t);
   }
+  // the anchor lands right under the sticky bar (its height changes on phones) and stays there while the summary and fonts load
+  var alignT = null, alignUntil = 0;
+  function stickyOffset() {
+    var tp = document.querySelector('.top'), f = document.querySelector('.finder'), h = tp ? tp.getBoundingClientRect().height : 0;
+    if (f && f.offsetParent !== null && getComputedStyle(f).position === 'sticky') h += f.getBoundingClientRect().height;
+    return Math.round(h + 8);
+  }
+  function alignNow() { if (!alignT || Date.now() > alignUntil) return; var y = alignT.getBoundingClientRect().top + window.pageYOffset - stickyOffset(); window.scrollTo(0, Math.max(0, Math.round(y))); }
+  function align(t) { alignT = t; alignUntil = Date.now() + 2500; [30, 250, 700, 1500, 2400].forEach(function (ms) { setTimeout(alignNow, ms); }); }
+  ['touchstart', 'wheel', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { alignUntil = 0; }, { passive: true }); });
   window.addEventListener('hashchange', function () { if (D) go(location.hash); });
 
   function init() {
     fetch('data/resumen.json').then(function (r) { return r.json(); }).then(function (j) {
-      R = j.laws[LAW]; if (R) renderResumen(R);
+      R = j.laws[LAW]; if (R) { renderResumen(R); alignNow(); }
     }).catch(function () { $('resumen-box').textContent = 'No se pudo cargar el resumen.'; });
     fetch('data/' + LAW + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       D = j; render(); $('loading').classList.add('hide'); $('tools').classList.remove('hide');

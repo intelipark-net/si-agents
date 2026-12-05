@@ -137,7 +137,7 @@
   var STOP = {}; ('de la el los las que en y a del un una por con para se al es o su sus lo como cual cuales cuanto cuanta que dice dicen segun ley articulo art arts articulos explica explicame dime dame sobre cuando quien quienes hay debe deben puede pueden tiene tienen mi me te le les este esta esto ese esa eso si no mas muy ya ser son fue ha han hace hacer hago hacemos tarea haz haga calcula elabora genera resumen resume impuesto impuestos isr iva ieps lisr liva lieps vigente texto').split(' ').forEach(function (w) { STOP[w] = 1; });
   function stem(t) { return t.length > 5 ? t.replace(/(es|s)$/, '') : (t.length > 4 ? t.replace(/s$/, '') : t); }
   function tokens(text) { var seen = {}, out = []; fold(text).split(' ').forEach(function (t) { if (t.length > 2 && !STOP[t] && !/^\d+$/.test(t)) { t = stem(t); if (!seen[t]) { seen[t] = 1; out.push(t); } } }); return out.slice(0, 10); }
-  function artText(a) { return a[3].filter(function (b) { return b[0] === 'p' || b[0] === 't'; }).map(function (b) { return b[1]; }).join('\n'); }
+  function artText(a) { return a[3].filter(function (b) { return b[0] === 'p' || b[0] === 't' || (b[0] === 'i' && b[2]); }).map(function (b) { return b[0] === 'i' ? '[Imagen del PDF oficial, p. ' + b[1] + ': ' + b[2] + ']' : b[1]; }).join('\n'); }
   function sectionPath(J, a) {
     var s = a[2], parts = []; if (s == null || s < 0) return '';
     var lvl = J.secs[s][0]; parts.unshift(J.secs[s][1] + (J.secs[s][2] ? ' ' + J.secs[s][2].charAt(0) + J.secs[s][2].slice(1).toLowerCase() : ''));
@@ -159,10 +159,41 @@
     out.sort(function (x, y) { return y[0] - x[0]; });
     return out;
   }
+  // a long article that does not fit: its opening, then the paragraphs that answer the question (or the fraction asked for), then an index of
+  // its fractions; omitted parts are marked […]. Order = importance, so if the backend slices, the index goes first, never the answer.
+  var ROM = { i: 1, v: 5, x: 10, l: 50 };
+  function romanVal(r) { r = r.toLowerCase(); var s = 0; for (var i = 0; i < r.length; i++) { var v = ROM[r[i]], nx = ROM[r[i + 1]] || 0; s += v < nx ? -v : v; } return s; }
+  function fitArticle(a, tk, text, cap, link) {
+    var ps = a[3].filter(function (b) { return b[0] === 'p' || b[0] === 't' || (b[0] === 'i' && b[2]); }).map(function (b) { return (b[0] === 'i' ? '[Imagen del PDF, p. ' + b[1] + ': ' + b[2] + ']' : b[0] === 't' ? b[1].replace(/ {2,}/g, '  ') : b[1]).replace(/[ \t]+/g, ' ').trim(); });
+    var full = ps.join('\n'); if (full.length <= cap) return full;
+    var fr = [], cur = -1; ps.forEach(function (p, i) { var m = /^([IVXL]+)\.\s/.exec(p); if (m) { cur = fr.length; fr.push({ r: m[1], v: romanVal(m[1]), i: i, ps: [i] }); } else if (cur >= 0) fr[cur].ps.push(i); });
+    var f = fold(text), mm = /fraccion(?:es)?\s+([ivxl]+|\d{1,2})\b/.exec(f), askF = mm ? (/^\d/.test(mm[1]) ? +mm[1] : romanVal(mm[1])) : 0;
+    var note = '[Artículo largo (' + full.length + ' caracteres): van su inicio, los párrafos que responden la pregunta y el índice de fracciones; […] = texto omitido. Completo en ' + link + '.]';
+    var keep = {}, left = cap - note.length - 40;
+    function take(i, max) { if (keep[i] || left < 120) return; var s = ps[i].length > max ? excerpt(ps[i], max) : ps[i]; if (s.length > left) s = excerpt(s, left); keep[i] = s; left -= s.length + 6; }
+    take(0, 600);
+    var outline = fr.length > 2 ? 'Índice de fracciones: ' + fr.map(function (x) { return x.r + '. ' + excerpt(ps[x.i].replace(/^[IVXL]+\.\s*/, ''), 70); }).join(' | ') : '';
+    if (outline.length > cap * 0.35) outline = excerpt(outline, Math.floor(cap * 0.35));
+    left -= outline.length;
+    var target = askF ? fr.filter(function (x) { return x.v === askF; })[0] : null;
+    if (target) target.ps.forEach(function (i) { take(i, 1600); });
+    var tq = tk.filter(function (t) { return !/^(fracc|artic|ley|lisr|liva|lieps|dice|dic|pide|pid|que)/.test(t); });
+    var sc = ps.map(function (p, i) { var q = fold(p), h = 0; tq.forEach(function (t) { if (q.indexOf(t) >= 0) h++; }); return [h, i]; }).filter(function (x) { return x[0] > 0; });
+    sc.sort(function (x, y) { return y[0] - x[0] || x[1] - y[1]; });
+    sc.forEach(function (x) { take(x[1], 900); });
+    if (!target && !sc.length) { var stopAt = left - 1300; for (var i = 1; i < ps.length && left > 150 && left > stopAt; i++) take(i, 500); }
+    var out = [], last = -1;
+    Object.keys(keep).map(Number).sort(function (x, y) { return x - y; }).forEach(function (i) { if (i > last + 1) out.push('[…]'); out.push(keep[i]); last = i; });
+    if (last < ps.length - 1) out.push('[…]');
+    return note + '\n' + out.join('\n') + (outline ? '\n' + outline : '');
+  }
   function excerpt(t, n) { t = t.replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t; }
+  var FRONTERA = "IVA EN LA FRONTERA (no viene de la LIVA): la tasa de 8 % es un estímulo fiscal de los Decretos de estímulos fiscales región fronteriza norte (DOF 31-12-2018) y región fronteriza sur (DOF 30-12-2020), prorrogados hasta el 31 de diciembre de 2026 (DOF 31-12-2025). Es un crédito de 50 % sobre la tasa de 16 % de la LIVA (art. 1), solo para ventas, servicios y arrendamientos hechos en establecimientos dentro de la región, con entrega o servicio en ella, y con aviso al SAT. En Quintana Roo aplica en Othón P. Blanco (Chetumal); no en Cancún ni en Tulum, donde se usa 16 %.";
+  var FRONT_RE = /\b(fronter\w*|8 ?%|8 por ciento|ocho por ciento|chetumal|othon p\.? blanco|tijuana|ciudad juarez|reynosa|nogales|tapachula|estimulo fiscal)/;
+  function refOf(it) { return it.a && it.a.length ? '(art. ' + it.a.join(', ') + ')' : '(' + (it.src || 'fuera de la ley') + ')'; }
   function summaryLines(R, max, per) {
     var out = [];
-    R.groups.forEach(function (g) { g.items.forEach(function (it) { out.push('- ' + excerpt(it.t, per) + ' (art. ' + it.a.join(', ') + ')'); }); });
+    R.groups.forEach(function (g) { g.items.forEach(function (it) { out.push('- ' + excerpt(it.t, per) + ' ' + refOf(it)); }); });
     return out.slice(0, max);
   }
   function overviewText(doc, per) {
@@ -192,9 +223,18 @@
           var lines = [];
           lines.push(NAMES[k] + ' — ' + FULL[k] + '. Última reforma publicada DOF ' + J.reform + (J.extra ? '; ' + J.extra : '') + '. ' + J.arts.length + ' artículos (1 al ' + R.last + ').');
           lines.push('RESUMEN ' + NAMES[k] + ': ' + R.what);
+          if (k === 'liva' && FRONT_RE.test(fold(text))) lines.splice(1, 0, FRONTERA);
           var ranked = rank(J, R, tk, want), picks = [];
-          want.forEach(function (id) { var a = J.byId[fold(id)]; if (a) picks.push(a); });
-          ranked.forEach(function (p) { if (picks.length < 4 && picks.indexOf(p[1]) < 0) picks.push(p[1]); });
+          var head0 = lines.splice(1, 1)[0];   // the asked article goes BEFORE the summary
+          if (want.length) {
+            var wA = J.byId[fold(want[0])], capA = Math.floor(share * (want.length > 1 ? 0.5 : 0.7)) - 120;
+            var bodyA = fitArticle(wA, tk, text, capA, 'leyes/' + k + '.html#a' + wA[0]);
+            lines.push('ARTÍCULO ' + wA[0] + ' de la ' + NAMES[k] + ' (' + sectionPath(J, wA) + '): ' + bodyA);
+            used.push({ law: k, id: wA[0] });
+          }
+          lines.push(head0);
+          want.slice(1).forEach(function (id) { var a = J.byId[fold(id)]; if (a) picks.push(a); });
+          ranked.forEach(function (p) { if (picks.length < 4 && picks.indexOf(p[1]) < 0 && (!want.length || p[1] !== J.byId[fold(want[0])])) picks.push(p[1]); });
           // summary lines first (compact when articles are requested)
           var sumMax = want.length ? 5 : 12, sumPer = want.length ? 170 : 230;
           var sumBudget = Math.floor(share * (want.length ? 0.28 : 0.5)), sl = summaryLines(R, sumMax, sumPer), acc = 0;
@@ -204,7 +244,7 @@
           picks.forEach(function (a, i) {
             if (rest < 200) return;
             var cap = want.indexOf(a[0]) >= 0 ? Math.min(rest, want.length > 1 ? 1800 : 2600) : Math.min(rest, 1100);
-            var body = excerpt(artText(a), cap);
+            var body = want.indexOf(a[0]) >= 0 ? fitArticle(a, tk, text, cap, 'leyes/' + k + '.html#a' + a[0]) : excerpt(artText(a), cap);
             lines.push('ARTÍCULO ' + a[0] + ' de la ' + NAMES[k] + ' (' + sectionPath(J, a) + '): ' + body);
             rest -= body.length + 80; used.push({ law: k, id: a[0] });
           });
@@ -219,8 +259,8 @@
       ? ' Do not write internal system notes in the answer or in the document.'
       : ' No escribas notas internas del sistema en la respuesta ni en el documento.';
     return (lang === 'en'
-      ? 'Mexican accountant laws context from SI Agents. Answer using ONLY this context, citing the law and the article number (for example "art. 1 of the LIVA"); never invent articles, rates or figures; if it is not here, say so and offer to open the law page. For this question you may use up to 4 short sentences, in the language of the question. The official text prevails.'
-      : 'Contexto de leyes del contador en México de SI Agents. Responde usando SOLO este contexto y cita la ley y el número de artículo (por ejemplo «art. 1 de la LIVA»); no inventes artículos, tasas ni cifras; si no está aquí, dilo y ofrece abrir la página de la ley. Para esta consulta puedes usar hasta 4 oraciones cortas. El texto oficial prevalece.') + ban;
+      ? 'Mexican accountant laws context from SI Agents. Answer using ONLY this context, citing the law and the article number (for example "art. 1 of the LIVA"); never invent articles, rates or figures; if it is not here, say so and offer to open the law page. If an article comes as an excerpt ("[…]"), do not say the text is cut: answer from what is there, cite the fraction or paragraph, and offer to open the full article. For this question you may use up to 4 short sentences, in the language of the question. The official text prevails.'
+      : 'Contexto de leyes del contador en México de SI Agents. Responde usando SOLO este contexto y cita la ley y el número de artículo (por ejemplo «art. 1 de la LIVA»); no inventes artículos, tasas ni cifras; si no está aquí, dilo y ofrece abrir la página de la ley. Si un artículo viene como extracto («[…]»), no digas que el texto se corta: responde con lo que hay, di cuál fracción o párrafo citas y ofrece abrir el artículo completo. Para esta consulta puedes usar hasta 4 oraciones cortas. El texto oficial prevalece.') + ban;
   }
   // Panel: context for the agent call. Small enough to travel inside "state" (the backend keeps the first 7,500 characters).
   function panelContext(text, lang, budget) {
@@ -254,6 +294,7 @@
         }
         var J = data.laws[k], R = data.res.laws[k];
         remember(k);
+        if (k === 'liva' && FRONT_RE.test(fold(text)) && !d.arts.length) return FRONTERA.replace(/^IVA EN LA FRONTERA \(no viene de la LIVA\): /, 'Ojo: el 8 % no viene de la LIVA. ');
         var want = d.arts.filter(function (id) { return J.byId[fold(id)]; });
         if (d.arts.length && !want.length) return 'No encuentro el artículo ' + d.arts[0] + ' en la ' + NAMES[k] + ' (va del 1 al ' + R.last + '). ¿Quieres que abra la ley?';
         if (want.length) {
@@ -263,7 +304,7 @@
         var tk = tokens(text), best = [];
         R.groups.forEach(function (gp) { gp.items.forEach(function (it) { var f = fold(it.t), h = 0; tk.forEach(function (t) { if (f.indexOf(t) >= 0) h++; }); var bg = 0; for (var q = 0; q + 1 < tk.length; q++) if (f.indexOf(tk[q] + ' ' + tk[q + 1]) >= 0) bg = 3; if (h) best.push([h + bg, it]); }); });
         best.sort(function (x, y) { return y[0] - x[0]; });
-        if (best.length) return 'Según el resumen de la ' + NAMES[k] + ': ' + best.slice(0, 2).map(function (b) { return b[1].t + ' (art. ' + b[1].a.join(', ') + ')'; }).join(' ');
+        if (best.length) return 'Según el resumen de la ' + NAMES[k] + ': ' + best.slice(0, 2).map(function (b) { return b[1].t + ' ' + refOf(b[1]); }).join(' ');
         return R.what + ' Pregúntame por un artículo, por ejemplo «¿qué dice el artículo 1 de la ' + NAMES[k] + '?».';
       });
     }).then(function (a) { return typeof a === 'string' ? stripInternalNotes(a) : a; });
