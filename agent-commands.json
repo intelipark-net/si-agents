@@ -30,6 +30,7 @@
    "mis tareas",
    "normas NIIF",
    "leyes del contador",
+   "¿qué documentos conoces?",
    "genera la tarea",
    "comparte por WhatsApp",
    "¿cuántas tareas me quedan?",
@@ -45,6 +46,7 @@
    "my homework",
    "IFRS standards",
    "accountant laws",
+   "what documents do you know?",
    "generate the homework",
    "share on WhatsApp",
    "how many homework slots are left?",
@@ -167,6 +169,28 @@
    "action": {
     "type": "nav",
     "path": "leyes/"
+   }
+  },
+  {
+   "id": "guia-estilo",
+   "label": {
+    "en": "Style sheet guide",
+    "es": "Guía de hoja de estilo"
+   },
+   "phrases": {
+    "en": [
+     "style sheet guide",
+     "open the style sheet guide"
+    ],
+    "es": [
+     "guía de hoja de estilo",
+     "abre la guía de hoja de estilo",
+     "cómo hacer una hoja de estilo"
+    ]
+   },
+   "action": {
+    "type": "nav",
+    "path": "estilos/guia_hoja_de_estilo.html"
    }
   },
   {

@@ -46,6 +46,9 @@
     { k: /niif|ifrs|\bnic\b|\bias\b|norma|standard|ciniif|ifric/,
       es: 'Normas NIIF: di “normas NIIF” y abro la página con las 62 normas vigentes, sus cambios 2025–2027 y 8 tareas de práctica. Si tu prompt menciona una NIIF o NIC (por ejemplo “arrendamiento con NIIF 16”), adjunto esa norma y su enlace oficial a la tarea.',
       en: 'IFRS standards: say “IFRS standards” and I open the page with the 62 standards in force, their 2025–2027 changes and 8 practice exercises. If your prompt mentions an IFRS or IAS (for example “lease under IFRS 16”), I attach that standard and its official link to the homework.' },
+    { k: /documento|documentos|menu|conoces|sabes|aprender|aprendes|que hay|catalogo|knowledge|documents/,
+      es: 'Conozco todo lo del menú ☰ y te lo explico con tus palabras, escrito o con voz: 1) Leyes del contador (el documento de Valeria) y el texto completo, con resumen y búsqueda por artículo, de la LISR, la LIVA y la LIEPS; 2) Normas NIIF: 62 normas, novedades 2025–2029, México y 8 tareas; 3) la guía para hacer tu hoja de estilo; 4) la plantilla CSS; 5) las paletas de la app y del PDF. Pregúntame lo que quieras, aunque no recuerdes el nombre exacto: te digo la sección, te doy el enlace y, si quieres, te lo abro. Di “¿qué documentos conoces?” para oír esta lista.',
+      en: 'I know everything in the ☰ menu and explain it in your own words, typed or spoken: accountant laws (LISR, LIVA, LIEPS with article-by-article text), IFRS standards (NIIF), the style-sheet guide, the CSS template and the palettes. Ask me anything and I point to the section, give the link and offer to open it.' },
     { k: /ley|leyes|lisr|liva|ieps|isr|iva|impuesto|articulo|valeria|law|laws|tax|article/,
       es: 'Leyes del contador: di “leyes del contador” y abro el documento de Valeria Jacqueline Vázquez Pacheco, o “LISR”, “LIVA” o “LIEPS” para abrir cada ley con su resumen y su texto por artículo. Pregúntame, por ejemplo, “¿qué dice el artículo 27 de la LISR?” o “¿cuál es la tasa general de la LIVA?”: te doy el resumen y cito el artículo. El contexto legal se adjunta solo cuando preguntas por la LISR, la LIVA, la LIEPS, una ley o un artículo; una tarea que solo menciona IVA no lo lleva.',
       en: 'Accountant laws: say “accountant laws” and I open the document by Valeria Jacqueline Vázquez Pacheco, or “LISR”, “LIVA” or “LIEPS” to open each law with its summary and article-by-article text. Ask me, for example, “what does article 27 of the LISR say?” or “what is the general LIVA rate?”: I give the summary and cite the article. Law context is attached only when you ask about the LISR, LIVA, LIEPS, a law or an article; homework that only mentions VAT does not get it.' },
@@ -72,7 +75,7 @@
       en: 'Voice: opening the panel starts listening; tap the mic to speak again. Say “stop” to quiet me or use the speaker button to mute.' }
   ];
   function helpOverview() {
-    return tr('Puedo manejar toda la app. Prueba: “subir archivos”, “escribe el prompt: …”, “mi nombre es …”, “cambia la paleta a Caribe Turquesa”, “crea una paleta con fondo verde más oscuro y botones dorados”, “mis tareas”, “normas NIIF”, “leyes del contador”, “¿qué dice el artículo 27 de la LISR?”, “genera la tarea”, “comparte por WhatsApp”, “cambia a inglés”, “¿cuántas tareas me quedan?”. Pregúntame “¿cómo …?” sobre cualquier paso.',
+    return tr('Puedo manejar toda la app. Prueba: “subir archivos”, “escribe el prompt: …”, “mi nombre es …”, “cambia la paleta a Caribe Turquesa”, “crea una paleta con fondo verde más oscuro y botones dorados”, “mis tareas”, “normas NIIF”, “leyes del contador”, “¿qué dice el artículo 27 de la LISR?”, “la guía de hoja de estilo”, “¿qué documentos conoces?”, “genera la tarea”, “comparte por WhatsApp”, “cambia a inglés”, “¿cuántas tareas me quedan?”. Pregúntame “¿cómo …?” sobre cualquier paso.',
       'I can run the whole app. Try: “upload files”, “set the prompt to: …”, “my name is …”, “switch the palette to Caribe Turquesa”, “create a palette with a darker green background and gold buttons”, “my homework”, “IFRS standards”, “accountant laws”, “what does article 27 of the LISR say?”, “generate the homework”, “share on WhatsApp”, “switch to Spanish”, “how many are left?”. Ask me “how do I …?” about any step.');
   }
   function helpFor(f) {
@@ -217,6 +220,14 @@
         return LN ? (lm[2] ? tr('Abro el artículo ' + lm[2] + ' de la ' + LN + '.', 'Opening article ' + lm[2] + ' of the ' + LN + '.') : tr('Abro la ' + LN + ' con su resumen.', 'Opening the ' + LN + ' with its summary.'))
           : tr('Abro las leyes del contador.', 'Opening the accountant laws.');
       }
+      case 'open_doc': {
+        var dv = String(v || '');
+        if (!/^(normas\/niif\.html|estilos\/[\w.\-]+\.(?:html|css|md)|leyes\/(?:lisr|liva|lieps|anexo24)?(?:\.html)?)(?:[?#][^\s]*)?$/.test(dv)) return tr('No pude abrir ese documento.', 'I could not open that document.');
+        var dname = (window.SIADocs && SIADocs.labelFor(dv)) || tr('el documento', 'the document');
+        if (/\.css$/.test(dv)) { setTimeout(function () { var al = document.createElement('a'); al.href = dv; al.download = dv.split('/').pop(); document.body.appendChild(al); al.click(); al.remove(); }, 400); return tr('Te descargo ' + dname + '.', 'Downloading ' + dname + '.'); }
+        setTimeout(function () { location.assign(dv); }, 700);   // misma pestaña, como open_niif
+        return tr('Abro ' + dname + '.', 'Opening ' + dname + '.');
+      }
       case 'show_main': s.show('main'); return tr('Listo, estás en Nueva tarea.', 'Done, you are on New homework.');
       case 'open_pdf': { var r = s.lastResult(); if (r && r.pdfUrl) { var w = window.open(r.pdfUrl, '_blank'); if (w) try { w.opener = null; } catch (e) { } return !w ? tr('Toca “Descargar PDF” para abrirlo.', 'Tap “Download PDF” to open it.') : tr('Abrí el PDF en otra pestaña.', 'Opened the PDF in a new tab.'); } return tr('Todavía no hay un PDF en esta sesión. Di “mis tareas” para ver los anteriores.', 'No PDF in this session yet. Say “my homework” to see earlier ones.'); }
       case 'generate': {
@@ -302,8 +313,8 @@
 
   /* ---------------------------------------------------------------- local parser: es-MX + English, flexible phrasing */
   /* Local parser: ONLY exact short commands (and deterministic attach-by-name/URL). Everything else goes to Grok with history + state. */
-  var YES = /^(si|sí|yes|ok|okay|dale|va|sale|hazlo|hazlo tu|hazlo tú|por favor|porfa|please|do it|go ahead|claro|adelante|si porfa|si por favor)$/;
-  var DISMISS = /^(no|nel|luego|ahora no|not now|no thanks|no gracias|despues|later|dejarla asi|keep mine)$/;
+  var YES = /^(si|sí|yes|ok|okay|dale|va|sale|hazlo|hazlo tu|hazlo tú|por favor|porfa|please|do it|go ahead|claro|adelante|si porfa|si por favor|abrelo|abrela|si abrelo|si abrela|si claro|si dale|si quiero|quiero|aja|simon|por supuesto|claro que si|si eso|eso|ok dale|si por favor abrelo)$/;
+  var DISMISS = /^(no|nel|luego|ahora no|not now|no thanks|no gracias|despues|later|dejarla asi|keep mine|mejor no|no quiero|no por ahora|no hace falta)$/;
   // "normas NIIF", "NIIF", "abre las normas", "IFRS standards", "NIIF 16", "NIC 40" -> the norms page (optional code = search)
   var NIIF_CMD = /^(?:(?:abre|abrir|ver|muestra|muestrame|ensename|open|show)(?: me)? )?(?:las |los |the )?(?:normas (?:niif|ifrs|internacionales)|normas niif ifrs|(niif|ifrs|nic|ias)(?: standards)?|normas|ifrs standards)(?: (s ?[12]|\d{1,2}))?$/;
   // "leyes del contador", "LISR", "abre la LIVA", "abre el artículo 27 de la LISR" -> the laws pages (an exact command; questions go to Grok with the law context)
@@ -320,46 +331,41 @@
     if (open && d.laws.length && !d.arts.length && /^(?:la |el |the )?(?:ley|lisr|isr|liva|iva|lieps|ieps)/.test(body) && body.split(' ').length <= 8) return [{ type: 'open_ley', value: d.laws[0] }];
     return null;
   }
-  // after a law answer: offer to open the page at that article ("yes" runs open_ley); returns the reply with the question, or null
+  // after an answer about a document: offer to open it at that section/article ("yes" runs the action); returns the reply with the question, or null
   function leyesOffer(j, acts, prefix) {
     var c = j && j._leyes; if (!c || !c.offer || j.offer_action || (acts && acts.length) || !prefix) return null;
-    pendingOffer = { type: 'open_ley', value: c.offer.value };
+    pendingOffer = { type: c.offer.type || 'open_ley', value: c.offer.value };
     if (/\?\s*$/.test(prefix)) return null;
-    return prefix + ' ' + tr('¿Quieres que abra ' + c.offer.es + '?', 'Want me to open ' + c.offer.en + '?');
+    return prefix + ' ' + (c.offer.ask || tr('¿Quieres que lo abra?', 'Want me to open it?'));
   }
-  function cleanOut(s) {
-    if (s == null || s === '') return s;
-    return window.SIALeyes && SIALeyes.stripInternalNotes ? SIALeyes.stripInternalNotes(s) : s;
-  }
-  // Law context only for an explicit statute/article question, never for homework or a document.
-  // When NIF/NIIF context also applies it stays the first key of state (the backend keeps the first 7,500 characters).
+  // the agent call, enriched with the retrieved document context (state.leyes / state.docs go first: the backend keeps the first 7,500 characters of state)
   function withLeyes(text, payload) {
-    var L2 = window.SIALeyes;
-    if (!L2 || !L2.shouldAttach(text)) {
-      if (L2 && L2.prepareRequest) L2.prepareRequest(text, payload, '', '');
-      return Promise.resolve({ payload: payload, c: null });
-    }
-    var nifP = Promise.resolve('');
-    if (L2.mentionsNorms(text) && window.SIANorms && SIANorms.augment) {
-      nifP = SIANorms.augment(text, L()).then(function (n) { return (n && n.block) || ''; }).catch(function () { return ''; });
-    }
-    return Promise.all([L2.panelContext(text, L(), 4300).catch(function () { return null; }), nifP]).then(function (pair) {
-      var c = pair[0];
-      if (c) {
-        L2.prepareRequest(text, payload, c.instruccion + '\n' + c.contexto, pair[1]);
-        payload.leyes = { open: c.open, laws: c.laws, articles: c.arts.map(function (x) { return x.law + ':' + x.id; }) };
+    var D2 = window.SIADocs; if (!D2) return Promise.resolve({ payload: payload, c: null });
+    return D2.panelContext(text, L(), 4300).catch(function () { return null; }).then(function (c) {
+      if (c && c.stateKeys) {
+        payload.state = Object.assign({}, c.stateKeys, payload.state || {});
+        payload.leyes = { docs: c.docs, laws: c.laws || [], articles: (c.arts || []).map(function (x) { return x.law + ':' + x.id; }) };
       }
       return { payload: payload, c: c };
     });
   }
-  // backend down or limit reached: answer from the loaded summary / article text (0 tokens)
+  // a vague question gets one short clarifying question; the catalogue is answered locally (0 tokens)
+  function localReply(w) { var c = w && w.c; return c && (c.clarify || c.direct) ? { ok: true, reply: c.clarify ? c.clarify.question : c.direct, actions: [], _leyes: c } : null; }
+  // pending clarification: the next message picks one of the options; returns { ask, reply } (reply = answer on the spot)
+  function clarifyStep(text) {
+    var D2 = window.SIADocs, rc = D2 ? D2.resolveClarify(text) : null;
+    if (!rc) return { ask: text };
+    if (rc.cancel) return { ask: text, reply: tr('De acuerdo, aquí estoy cuando quieras.', 'All right, I am here when you want.') };
+    if (rc.again) return { ask: text, reply: rc.again };
+    return { ask: rc.text || text, resolved: true };
+  }
+  // backend down or limit reached: answer from the loaded text of the documents (0 tokens), always in Spanish unless the UI is English
   function leyesLocal(text) {
-    var L2 = window.SIALeyes; if (!L2 || !L2.shouldAttach(text)) return Promise.resolve(null);
-    return L2.panelContext(text, L(), 4300).catch(function () { return null; }).then(function (c) {
-      return L2.fallbackAnswer(text, L()).then(function (a) {
-        if (!a) return null;
-        a = cleanOut(a);
-        if (c && c.offer) { pendingOffer = { type: 'open_ley', value: c.offer.value }; a += ' ' + tr('¿Quieres que abra ' + c.offer.es + '?', 'Want me to open ' + c.offer.en + '?'); }
+    var D2 = window.SIADocs; if (!D2) return Promise.resolve(null);
+    return D2.fallbackAnswer(text, L()).then(function (a) {
+      if (!a) return null;
+      return D2.panelContext(text, L(), 3000).catch(function () { return null; }).then(function (c) {
+        if (c && c.offer) { pendingOffer = { type: c.offer.type || 'open_ley', value: c.offer.value }; a += ' ' + (c.offer.ask || tr('¿Quieres que lo abra?', 'Want me to open it?')); }
         return a;
       });
     }).catch(function () { return null; });
@@ -378,8 +384,10 @@
     if (/^(cierra|cierra el panel|cerrar|close|close the panel)$/.test(f)) return [{ type: 'close_panel' }];
     if (/^(silencio|callate|calla|deja de hablar|stop|be quiet|shut up)$/.test(f)) return [{ type: 'stop_speech' }];
     if (/^(mis tareas|ver mis tareas|my homework)$/.test(f)) return [{ type: 'open_list' }];
-    var lc = leyCmd(f, t); if (lc) return lc;
-    var nm = NIIF_CMD.exec(f); if (nm) return [{ type: 'open_niif', value: nm[2] ? ((/^(nic|ias)$/.test(nm[1]) ? 'NIC ' : 'NIIF ') + nm[2].replace(/\s+/g, '').toUpperCase()) : '' }];
+    var nf = window.SIADocs ? SIADocs.normalize(t) : f;   // misma normalización para voz y texto (siglas deletreadas, números con palabras, faltas)
+    var lc = leyCmd(f, t) || (nf !== f ? leyCmd(nf, t) : null); if (lc) return lc;
+    var dcm = window.SIADocs ? SIADocs.openCmd(nf) : null; if (dcm) return [dcm];
+    var nm = NIIF_CMD.exec(f) || NIIF_CMD.exec(nf.replace(/^((?:abre |abrir |ver |muestra |muestrame |ensename )?)(?:las |los )?nif( |$)/, '$1niif$2')); if (nm) return [{ type: 'open_niif', value: nm[2] ? ((/^(nic|ias)$/.test(nm[1]) ? 'NIC ' : 'NIIF ') + nm[2].replace(/\s+/g, '').toUpperCase()) : '' }];
     if (/^(nueva tarea|new homework)$/.test(f)) return [{ type: 'show_main' }];
     if (/^(pega|pegar|paste|pegalo|pega el archivo|pega la captura|paste it)$/.test(f)) return [{ type: 'paste_files' }];
     if (/^(sube archivos?|subir archivos?|elegir archivo|elige archivo|choose file|upload( a)? file)$/.test(f)) return [{ type: 'open_file_picker' }];
@@ -514,8 +522,10 @@
     var text = String(req && req.text || '');
     if (!SIA()) return Promise.resolve(respond({ ok: false, error: 'app_not_ready' }));
     if (isIxNameQ(text)) return Promise.resolve(respond({ ok: true, reply: ixAjawText(ixLang(text)), tokens_used: 0, tokens_left: BIG, cap: BIG, source: 'local' }));
+    var cs = clarifyStep(text), ask = cs.ask;
+    if (cs.reply) return Promise.resolve(respond({ ok: true, reply: cs.reply, tokens_used: 0, tokens_left: BIG, cap: BIG, source: 'local' }));
     var acts = null;
-    try { acts = localParse(text); } catch (e) { acts = null; }
+    try { acts = cs.resolved ? null : localParse(text); } catch (e) { acts = null; }
     if (acts) {   // synchronous first step (inside the user's gesture, so the file picker / WhatsApp may open)
       return runActions(acts).then(function (out) {
         return respond({ ok: true, reply: out || helpOverview(), tokens_used: 0, tokens_left: BIG, cap: BIG, source: 'local' });
@@ -523,8 +533,8 @@
     }
     // Grok through the backend
     var s = SIA();
-    return withLeyes(text, { text: text.slice(0, 800), lang: L(), browserId: s.browserId(), state: snapshot(), history: history.slice(-10) }).then(function (w) {
-      return s.api('agent', w.payload).then(function (j) { j._leyes = w.c; return j; });
+    return withLeyes(ask, { text: (window.SIADocs ? SIADocs.condense(ask, 800) : ask.slice(0, 800)), lang: L(), browserId: s.browserId(), state: snapshot(), history: history.slice(-10) }).then(function (w) {
+      return localReply(w) || s.api('agent', w.payload).then(function (j) { j._leyes = w.c; return j; });
     }).then(function (j) {
       var acts2 = Array.isArray(j.actions) ? j.actions : [];
       if (j.offer_action) pendingOffer = { type: j.offer_action, value: j.offer_value };
@@ -538,7 +548,7 @@
         return respond({ ok: true, reply: cleanOut(out || helpOverview()), tokens_used: used, tokens_left: BIG, cap: BIG, source: 'grok' });
       });
     }).catch(function (e) {
-      return leyesLocal(text).then(function (la) {
+      return leyesLocal(ask).then(function (la) {
         if (la) return respond({ ok: true, reply: la, tokens_used: 0, tokens_left: BIG, cap: BIG, source: 'local-leyes' });
         return handleFail(text, e);
       });
@@ -757,14 +767,16 @@
     var s = SIA(), hist = history.slice(-10);
     pushHist('user', text);
     if (isIxNameQ(text)) return sayIxAjaw(text);   // meaning of the name Ix Ajaw: sourced answer, 0 tokens
-    var acts = null; try { acts = localParse(text); } catch (e) { acts = null; }
+    var cs = clarifyStep(text), ask = cs.ask;
+    if (cs.reply) { say(cs.reply); return Promise.resolve(); }
+    var acts = null; try { acts = cs.resolved ? null : localParse(text); } catch (e) { acts = null; }
     if (acts) {   // synchronous first step, still inside the user's gesture (file picker / WhatsApp may open)
       return runActions(acts).then(function (out) { if (out) say(out); });
     }
     var wait = bubble('a', tr('Pensando…', 'Thinking…')); if (wait) wait.classList.add('lea-thinking');
     turnBusy = true;
-    return withLeyes(text, { text: text.slice(0, 800), lang: L(), browserId: s.browserId(), state: snapshot(), history: hist, tts: voiceOn() }).then(function (w) {
-      return s.api('agent', w.payload).then(function (j) { j._leyes = w.c; return j; });
+    return withLeyes(ask, { text: (window.SIADocs ? SIADocs.condense(ask, 800) : ask.slice(0, 800)), lang: L(), browserId: s.browserId(), state: snapshot(), history: hist, tts: voiceOn() }).then(function (w) {
+      return localReply(w) || s.api('agent', w.payload).then(function (j) { j._leyes = w.c; return j; });
     }).then(function (j) {
       if (wait) wait.remove();
       var acts2 = Array.isArray(j.actions) ? j.actions : [];
@@ -780,7 +792,7 @@
         return speak(out, { first: j.audio ? { audio: j.audio, mime: j.audioMime, text: j.audioText } : null });
       });
     }).catch(function (e) {
-      return leyesLocal(text).then(function (la) {
+      return leyesLocal(ask).then(function (la) {
         turnBusy = false;
         if (wait) wait.remove();
         if (la) {   // the law question is answered from the loaded text even when the backend is down or the daily limit is reached

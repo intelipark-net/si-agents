@@ -17,7 +17,9 @@
       styleGuide: 'Cómo hacer tu hoja de estilo',
       menuLabel: 'Menú',
       menuClose: 'Cerrar',
-      menuTitle: 'Hojas de estilo',
+      menuTitle: 'Menú',
+      menuStyleSheets: 'Hojas de estilo',
+      menuNormas: 'Normas',
       menuGuide: 'Cómo hacer una hoja de estilo',
       menuNiif: 'Normas NIIF',
       menuLeyes: 'Leyes',
@@ -25,6 +27,7 @@
       menuLisr: 'LISR · Impuesto sobre la Renta',
       menuLiva: 'LIVA · Impuesto al Valor Agregado',
       menuLieps: 'LIEPS · Impuesto Especial (IEPS)',
+      menuAnexo24: 'Anexo 24 · Contabilidad electrónica',
       menuTemplate: 'Plantilla CSS',
       menuAppPalettes: 'Paletas de la app',
       menuPdfPalettes: 'Paletas del PDF',
@@ -116,7 +119,9 @@
       styleGuide: 'How to make your style sheet',
       menuLabel: 'Menu',
       menuClose: 'Close',
-      menuTitle: 'Style sheets',
+      menuTitle: 'Menu',
+      menuStyleSheets: 'Style sheets',
+      menuNormas: 'Standards',
       menuGuide: 'How to make a style sheet',
       menuNiif: 'IFRS standards (NIIF)',
       menuLeyes: 'Laws',
@@ -124,6 +129,7 @@
       menuLisr: 'LISR · Income Tax Law',
       menuLiva: 'LIVA · Value Added Tax Law',
       menuLieps: 'LIEPS · Excise Tax Law (IEPS)',
+      menuAnexo24: 'Annex 24 · Electronic accounting',
       menuTemplate: 'CSS template',
       menuAppPalettes: 'App palettes',
       menuPdfPalettes: 'PDF palettes',
@@ -1286,14 +1292,16 @@
     var normsReady = window.SIANorms ? window.SIANorms.augment(prompt, lang()) : Promise.resolve({ prompt: prompt, codes: [] });
     // Leyes: only an explicit LISR/LIVA/LIEPS, "ley" or "artículo N" question. A homework that merely mentions IVA is left unchanged.
     var leyesReady = window.SIALeyes ? window.SIALeyes.augment(prompt, lang()) : Promise.resolve({ prompt: prompt, codes: [], block: '' });
+    // Anexo 24 (código agrupador SAT): only when the prompt asks for the código agrupador / contabilidad electrónica / Anexo 24; it goes after the NIF block
+    var anexoReady = window.SIAAnexo24 ? window.SIAAnexo24.augment(prompt, lang()) : Promise.resolve({ prompt: prompt, block: '' });
     styleReady.then(function () {
-      return Promise.all([Promise.all(files.map(readFile)), prepareStyle(), normsReady, leyesReady]);
+      return Promise.all([Promise.all(files.map(readFile)), prepareStyle(), normsReady, leyesReady, anexoReady]);
     }).then(function (pair) {
       var payload = {
         browserId: browserId(),
         name: document.getElementById('sia-name').value.trim(),
         studentKey: studentKey(),
-        prompt: (window.SIALeyes && SIALeyes.stripInternalNotes ? SIALeyes.stripInternalNotes : function (s) { return s; })(((pair[2] && pair[2].prompt) || prompt) + (pair[3] && pair[3].block ? '\n\n' + pair[3].block : '')),
+        prompt: (window.SIALeyes && SIALeyes.stripInternalNotes ? SIALeyes.stripInternalNotes : function (s) { return s; })(((pair[2] && pair[2].prompt) || prompt) + (pair[3] && pair[3].block ? '\n\n' + pair[3].block : '') + (pair[4] && pair[4].block ? '\n\n' + pair[4].block : '')),
         lang: lang(),
         styleName: styleName || paletteLabel(),
         files: pair[0],
