@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Inria+Serif:wght@700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,600&display=swap");
+.rp-page{margin:0;background:#163A5F;color:#fff;font:16px/1.4 "Roboto Flex",Roboto,sans-serif}
+.rp-page a{color:#61CE70}
+.rp-back{display:inline-block;margin:16px 16px 0;color:#fff;font-weight:600;text-decoration:none}
+.rp-card{max-width:420px;margin:12px auto 32px;padding:8px 16px 24px}
+.rp-card h1,.rp-read h2{font-family:"Inria Serif",Georgia,serif;font-weight:700;margin:0 0 8px}
+.rp-lead,.rp-src,.rp-caution{color:#d7e3ee}
+.rp-field{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.rp-field input,.rp-field select{min-height:44px;border:0;border-radius:10px;padding:0 12px;font:16px/1 "Roboto Flex",sans-serif}
+.rp-read{margin-top:16px;padding:12px;border-radius:14px;background:#fff;color:#163A5F}
+.rp-read a,.rp-read .rp-est{color:#163A5F}
+.rp-card>.rp-est,.ps-raceflag .rp-est{color:#fff}
+.rp-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.rp-flag{display:flex;gap:8px;align-items:flex-start;font-weight:600}
+.ps-raceflag{margin:12px 0;padding:12px;border-radius:12px;background:#10283f;color:#fff}
+.ps-raceflag .rp-caution{margin:8px 0;font-size:14px}
+.ps-raceflag .rp-est{margin:8px 0 0;color:#fff}
+html:not([lang="es"]) body.rp-page .es,html:not([lang="es"]) .ps-raceflag .es,html:not([lang="es"]) .vo2-on-runner .es{display:none}
+html[lang="es"] body.rp-page .en,html[lang="es"] .ps-raceflag .en,html[lang="es"] .vo2-on-runner .en{display:none}
+html[lang="es"] body.rp-page .es,html[lang="es"] .ps-raceflag .es,html[lang="es"] .vo2-on-runner .es{display:inline}
+.rp-chart{display:block;width:100%;height:auto;background:#fff;border-radius:12px;margin-top:12px}
+.rp-chart .line{fill:none;stroke:#163A5F;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.rp-chart .dot{fill:#61CE70;stroke:#0d2238;stroke-width:1.5}
+.rp-chart line.friend{stroke:#163A5F;stroke-width:1.5;stroke-dasharray:5 4}
+.rp-chart text.friend{fill:#163A5F;font-size:11px;font-weight:700}
+.rp-chart line.hunt{stroke:#8a5a12;stroke-width:1.5;stroke-dasharray:2 4}
+.rp-chart text.hunt{fill:#8a5a12;font-size:11px;font-weight:700}
+.rp-chart .axis{fill:#54595F;font-size:11px}
+.rp-page .pct{margin-top:18px}
+.rp-page .pct h2{font-size:22px;color:#fff}
+.rp-page .pct-wrap{overflow-x:auto;max-width:100%;background:#fff;color:#163A5F;border-radius:12px;margin:0 0 12px}
+.rp-page .pct-wrap table{border-collapse:separate;border-spacing:0;min-width:720px;font-size:13px;font-variant-numeric:tabular-nums}
+.rp-page .pct-wrap caption{caption-side:top;text-align:left;font-family:"Inria Serif",Georgia,serif;font-weight:700;font-size:18px;padding:8px}
+.rp-page .pct-wrap th,.rp-page .pct-wrap td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid rgba(22,58,95,.14);background:#fff;color:#163A5F}
+.rp-page .pct-wrap thead th{background:#163A5F;color:#fff}
+.rp-page .pct-wrap th:first-child{position:sticky;left:0;z-index:1;text-align:left}
+.rp-page .pct-wrap thead th:first-child{z-index:2;background:#163A5F}
+.rp-page .pct-wrap td.p95{background:rgba(97,206,112,.28)}
+.rp-page .pct-wrap thead th.p95{background:#4ea85c}
+.rp-page tr.band-me td{background:#e7f8ea;box-shadow:inset 0 0 0 2px #61CE70;padding-bottom:30px}
+.rp-page tr.band-me th{background:#1d4a28;color:#fff;padding-bottom:30px}
+.rp-page .pct-wrap.you-table{outline:3px solid #61CE70}
+.rp-page td.you-cell{position:relative}
+.rp-page .you-mark{position:absolute;z-index:4;top:auto;bottom:4px;transform:translate(-50%,0);padding:3px 7px;border-radius:8px;background:#0d2238;color:#fff;border:2px solid #61CE70;font:700 12px/1.2 "Roboto Flex",sans-serif;white-space:nowrap;pointer-events:none}
+.rp-empty,.rp-caution{color:#d7e3ee}
+.rp-read .rp-caution,.ps-raceflag .rp-caution{color:inherit}
+#lea-panel .vo2-on-runner{position:absolute;z-index:2;left:16px;right:auto;max-width:min(240px,calc(100% - 32px));display:block;padding:8px 12px 10px;border-radius:14px;background:#0d2238;color:#fff;text-decoration:none;border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45);text-shadow:0 1px 2px rgba(0,0,0,.65)}
+#lea-panel .vo2-on-runner b{display:block;font-family:"Inria Serif",Georgia,serif;font-size:26px;line-height:1.15;font-weight:700;color:#fff}
+#lea-panel .vo2-on-runner>span{display:block;margin-top:2px;font-size:14px;font-weight:600;color:#fff}
+html:not([lang="es"]) #lea-panel .vo2-on-runner .es{display:none}
+html[lang="es"] #lea-panel .vo2-on-runner .en{display:none}
+html[lang="es"] #lea-panel .vo2-on-runner .es{display:inline}
+#lea-panel .lea-head,#lea-panel .lea-meter,#lea-panel .lea-dock,#lea-panel .lea-listen,#lea-panel .lea-rec,#lea-panel .lea-note{position:relative;z-index:4}
+
+/* Compact profile form. Scoped to #rp-form so the proxy page, race flag, and panel badge keep their type. */
+#rp-form.rp-card{margin:4px auto 12px;padding:2px 10px 10px}
+#rp-form h1{font-size:20px;line-height:1.05;margin:0 0 2px}
+#rp-form .rp-lead{margin:0 0 4px;font-size:12px;line-height:1.25}
+#rp-form .rp-src{margin:2px 0 0;font-size:11px;line-height:1.3}
+#rp-form>p{margin:2px 0}
+#rp-form .rp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px;align-items:end}
+#rp-form .rp-field{gap:1px;margin:3px 0;min-width:0;position:relative}
+#rp-form .rp-field>span{font-size:11px;font-weight:600;line-height:1.1;white-space:nowrap}
+#rp-form .rp-field input:not([type="hidden"]),#rp-form .rp-field select{box-sizing:border-box;width:100%;min-height:32px;height:32px;border-radius:8px;padding:0 8px;font:16px/32px "Roboto Flex",Roboto,sans-serif;color:#163A5F;background:#fff}
+#rp-form .rp-combo{z-index:1}
+#rp-form .rp-combo:focus-within{z-index:8}
+#rp-form input.rp-combo-input{padding-right:18px;background-color:#fff;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23163A5F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 6px center;background-size:10px 6px;touch-action:manipulation}
+#rp-form .rp-combo-input::placeholder{color:#8aa0b3}
+#rp-form .rp-combo-list{position:absolute;z-index:9;left:0;right:0;top:calc(100% + 2px);max-height:160px;margin:0;padding:0;list-style:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff;color:#163A5F;border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+#rp-form .rp-combo-list[hidden]{display:none}
+#rp-form .rp-combo-list li{box-sizing:border-box;min-height:32px;padding:0 8px;font:16px/32px "Roboto Flex",Roboto,sans-serif;cursor:pointer;touch-action:manipulation}
+#rp-form .rp-combo-list li.is-on,#rp-form .rp-combo-list li:active{background:#e7f8ea}
+#rp-form .rp-read{margin-top:6px;padding:8px 10px;border-radius:12px}
+#rp-form .rp-read h2{font-size:16px;line-height:1.1;margin:0 0 2px}
+#rp-form .rp-read p{margin:3px 0}
+#rp-form .rp-link{min-height:28px;font-size:13px}
