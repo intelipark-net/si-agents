@@ -77,12 +77,15 @@
     summary h2 {
       margin: 0;
       line-height: 0;
+      min-width: 0;
+      max-width: calc(100% - 22px);
     }
     summary h2 img {
       display: block;
-      height: 72px;
       width: auto;
-      max-width: min(240px, 72vw);
+      height: auto;
+      max-height: 70px;
+      max-width: 100%;
     }
     .grid {
       display: grid;
@@ -441,7 +444,7 @@
       </div>
     </details>
     <details id="sb-mx" class="company" open>
-      <summary><h2><img src="assets/badge-sbmx.png" width="300" height="100" alt="S&amp;B Mx"></h2></summary>
+      <summary><h2><img src="assets/badge-sbmx.png" width="1493" height="200" alt="Scheidt &amp; Bachmann México + GoValidation"></h2></summary>
       <div class="grid">
       <article class="card">
         <img class="shot" src="assets/19.jpg" width="1152" height="864" alt="Sales funnel ending in a handshake">
