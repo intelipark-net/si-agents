@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'">
+  <title>Project Hub</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5c6774;
+      --line: #e3e7ee;
+      --bg: #f4f6f8;
+      --card: #fff;
+      --link: #1a4f8b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 2.4vw, 2.25rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .summary {
+      margin: 8px 0 0;
+      max-width: 42rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .company {
+      margin-top: 28px;
+    }
+    .company + .company {
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      list-style: none;
+      padding: 8px 2px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg);
+      margin-top: -4px;
+      flex: none;
+    }
+    details:not([open]) summary::after {
+      transform: rotate(-45deg);
+      margin-top: 2px;
+    }
+    summary:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    summary h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding: 4px 0 12px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+      box-shadow: 0 1px 2px rgba(20, 32, 48, 0.04);
+    }
+    .shot {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #e7ebf0;
+    }
+    .badge {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 1;
+      object-fit: contain;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      padding: 12px 14px 14px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2px 10px;
+    }
+    h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+      font-weight: 650;
+    }
+    .outputs {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .note {
+      margin: 0;
+      color: #3e4854;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+    .doc {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+      color: var(--link);
+      background: #f7f9fb;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .doc:hover {
+      border-color: #c5d0de;
+      background: #f2f6fb;
+    }
+    .doc:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+    }
+    .label {
+      font-weight: 650;
+      font-size: 0.92rem;
+      line-height: 1.3;
+    }
+    .site {
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    @media (max-width: 1080px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .wrap { padding: 24px 14px 56px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Project Hub</h1>
+      <p class="summary">Every active project, grouped by company. Each card opens that project's list of documents, with websites first.</p>
+    </header>
+    <details id="intelipark" class="company" open>
+      <summary><h2>Intelipark</h2></summary>
+      <div class="grid">
+      <article class="card">
+        <img class="shot" src="assets/01.jpg" width="1152" height="864" alt="3D render of the AI/SI Lab on the Torre A rooftop">
+        <img class="badge" src="assets/badge-intelipark.png" width="300" height="100" alt="Intelipark logo">
+        <div class="body">
+          <div class="row">
+            <h3>1. SI Code Lab</h3>
+            <p class="outputs">16 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=791554878">
+            <span class="label">SI Code Lab: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/02.jpg" width="1152" height="864" alt="SPIDI payments website homepage">
+        <img class="badge" src="assets/badge-intelipark.png" width="300" height="100" alt="Intelipark logo">
+        <div class="body">
+          <div class="row">
+            <h3>2. GoValidation Pay APIs</h3>
+            <p class="outputs">Website + 2 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=368815813">
+            <span class="label">GoValidation Pay APIs: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/03.jpg" width="1152" height="864" alt="GoValidator website: pay for parking in seconds">
+        <img class="badge" src="assets/badge-intelipark.png" width="300" height="100" alt="Intelipark logo">
+        <div class="body">
+          <div class="row">
+            <h3>3. GoValidation Vision</h3>
+            <p class="outputs">Websites + 3 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=259415517">
+            <span class="label">GoValidation Vision: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/04.jpg" width="1152" height="864" alt="V Ticket in-car screen showing a digital parking ticket">
+        <img class="badge" src="assets/badge-intelipark.png" width="300" height="100" alt="Intelipark logo">
+        <div class="body">
+          <div class="row">
+            <h3>4. Tesla V Ticket</h3>
+            <p class="outputs">Website + 9 more</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=9346974">
+            <span class="label">Tesla V Ticket: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      </div>
+    </details>
+    <details id="longevityexplorer" class="company" open>
+      <summary><h2>LongevityExplorer</h2></summary>
+      <div class="grid">
+      <article class="card">
+        <img class="shot" src="assets/05.jpg" width="1152" height="864" alt="Kaabin Gallery Hub website with jungle cabin photos">
+        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
+        <div class="body">
+          <div class="row">
+            <h3>5. Kaabin Hotel</h3>
+            <p class="outputs">12 websites + 58 documents</p>
+          </div>
+        <p class="note">Includes the Kaabin dirt roads. Geocell option A is with Quote Boss as SBQ-2026-010.</p>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=851142668">
+            <span class="label">Kaabin Hotel: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/06.jpg" width="1152" height="864" alt="Workshop carousel slide: Todo empezó mirando el cielo">
+        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
+        <div class="body">
+          <div class="row">
+            <h3>6. SI Agent WorkShop</h3>
+            <p class="outputs">4 items</p>
+          </div>
+        <p class="note">Website not published yet.</p>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=972183983">
+            <span class="label">SI Agent WorkShop: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/07.jpg" width="1152" height="864" alt="Cover of the Kaabin A1 inventory with a bedroom photo">
+        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
+        <div class="body">
+          <div class="row">
+            <h3>7. Pty Management</h3>
+            <p class="outputs">7 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=325266885">
+            <span class="label">Pty Management: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/08.jpg" width="1152" height="864" alt="Satellite dish on a roof beside an office">
+        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
+        <div class="body">
+          <div class="row">
+            <h3>8. Starlink for Business</h3>
+            <p class="outputs">1 document</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=1339377021">
+            <span class="label">Starlink for Business: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/09.jpg" width="1152" height="864" alt="GymBoss app home with Gym and PaceSetter">
+        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
+        <div class="body">
+          <div class="row">
+            <h3>9. GymBoss/PaceSetter</h3>
+            <p class="outputs">Website + 15 more</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=1932710757">
+            <span class="label">GymBoss/PaceSetter: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/10.jpg" width="1152" height="864" alt="Concierge Bot app screen with places to visit">
+        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
+        <div class="body">
+          <div class="row">
+            <h3>10. LE Roadmap</h3>
+            <p class="outputs">3 websites + 3 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=159956387">
+            <span class="label">LE Roadmap: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/11.jpg" width="1152" height="864" alt="Calm robot reflecting by a window at dusk">
+        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
+        <div class="body">
+          <div class="row">
+            <h3>11. Conscience Bot</h3>
+            <p class="outputs">No documents yet</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=1160529623">
+            <span class="label">Conscience Bot: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      </div>
+    </details>
+    <details id="parkingcorp" class="company" open>
+      <summary><h2>ParkingCorp</h2></summary>
+      <div class="grid">
+      <article class="card">
+        <img class="shot" src="assets/12.jpg" width="1152" height="864" alt="Pay Boss general usage metrics dashboard">
+        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
+        <div class="body">
+          <div class="row">
+            <h3>12. Pay Boss</h3>
+            <p class="outputs">10 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=536112779">
+            <span class="label">Pay Boss: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/13.jpg" width="1152" height="864" alt="Parking lot lit by LED light poles at dusk">
+        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
+        <div class="body">
+          <div class="row">
+            <h3>13. PC Illumination</h3>
+            <p class="outputs">2 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=886075197">
+            <span class="label">PC Illumination: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/14.jpg" width="1152" height="864" alt="Render of the Parking Corp lounge at Sambil La Candelaria">
+        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
+        <div class="body">
+          <div class="row">
+            <h3>14. Sambil La Candelaria</h3>
+            <p class="outputs">4 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=2120476876">
+            <span class="label">Sambil La Candelaria: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/15.jpg" width="1152" height="864" alt="Sambil Barcelona traffic study with interactive map">
+        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
+        <div class="body">
+          <div class="row">
+            <h3>15. Sambil Traffic</h3>
+            <p class="outputs">Websites + 21 more</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=1089759557">
+            <span class="label">Sambil Traffic: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/16.jpg" width="1152" height="864" alt="Org chart of person cards">
+        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
+        <div class="body">
+          <div class="row">
+            <h3>16. ParkingCorp Directory</h3>
+            <p class="outputs">1 document</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=352885927">
+            <span class="label">ParkingCorp Directory: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/17.jpg" width="1152" height="864" alt="SUNMI P3 MIX AutoPago tablet datasheet">
+        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
+        <div class="body">
+          <div class="row">
+            <h3>17. ParkingCorp Assets</h3>
+            <p class="outputs">7 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=1369197869">
+            <span class="label">ParkingCorp Assets: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/18.jpg" width="1152" height="864" alt="Cars parked on a gravel geocell grid">
+        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
+        <div class="body">
+          <div class="row">
+            <h3>18. Gravel Parking</h3>
+            <p class="outputs">3 documents</p>
+          </div>
+        <p class="note">New parking areas at Sambil San Cristóbal, split from Kaabin on Dec 8.</p>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=1681624456">
+            <span class="label">Gravel Parking: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      </div>
+    </details>
+    <details id="sb-mx" class="company" open>
+      <summary><h2>S&amp;B Mx</h2></summary>
+      <div class="grid">
+      <article class="card">
+        <img class="shot" src="assets/19.jpg" width="1152" height="864" alt="Sales funnel ending in a handshake">
+        <img class="badge" src="assets/badge-sbmx.png" width="300" height="100" alt="S&amp;B Mx logo">
+        <div class="body">
+          <div class="row">
+            <h3>19. S&amp;B Leads</h3>
+            <p class="outputs">2 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=2108957748">
+            <span class="label">S&amp;B Leads: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/20.jpg" width="1152" height="864" alt="Quote page with equipment photos: pay station, barrier, camera">
+        <img class="badge" src="assets/badge-sbmx.png" width="300" height="100" alt="S&amp;B Mx logo">
+        <div class="body">
+          <div class="row">
+            <h3>20. S&amp;B Quotes</h3>
+            <p class="outputs">13 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=598552920">
+            <span class="label">S&amp;B Quotes: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/21.jpg" width="1152" height="864" alt="Paid parking lot in a Mexican colonial town">
+        <img class="badge" src="assets/badge-sbmx.png" width="300" height="100" alt="S&amp;B Mx logo">
+        <div class="body">
+          <div class="row">
+            <h3>21. Paid Parking Mx</h3>
+            <p class="outputs">8 documents</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=1059573133">
+            <span class="label">Paid Parking Mx: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/22.jpg" width="1152" height="864" alt="Bill to Bill service program web page">
+        <img class="badge" src="assets/badge-sbmx.png" width="300" height="100" alt="S&amp;B Mx logo">
+        <div class="body">
+          <div class="row">
+            <h3>22. Bill to Bill</h3>
+            <p class="outputs">Website + 9 more</p>
+          </div>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=1877412809">
+            <span class="label">Bill to Bill: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      </div>
+    </details>
+    <details id="general" class="company" open>
+      <summary><h2>General</h2></summary>
+      <div class="grid">
+      <article class="card">
+        <img class="shot" src="assets/23.jpg" width="1152" height="864" alt="Gavel, signed contract and pen">
+        <img class="badge" src="assets/badge-general.png" width="300" height="100" alt="General logo">
+        <div class="body">
+          <div class="row">
+            <h3>23. Legal Boss</h3>
+            <p class="outputs">Register + 15 legal documents</p>
+          </div>
+        <p class="note">NDAs, contracts, actas, a power of attorney and policies drafted here in 2026, plus a signed copy of one lease. Most files are private, so only their names show to others.</p>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=512979934">
+            <span class="label">Legal Boss: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      </div>
+    </details>
+  </main>
+</body>
+</html>
