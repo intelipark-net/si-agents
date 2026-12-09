@@ -203,8 +203,45 @@
       box-shadow: none;
     }
     summary h2 img.logo-boost {
-      max-height: 84px;
+      max-height: 96px;
       max-width: 100%;
+    }
+    summary h2.sb-lockup {
+      display: flex;
+      flex-flow: row wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+    summary h2.sb-lockup img.sb-mark,
+    summary h2.sb-lockup img.gv-mark {
+      max-height: none;
+      max-width: 100%;
+    }
+    summary h2.sb-lockup img.sb-mark {
+      width: min(440px, 100%);
+      height: auto;
+    }
+    summary h2.sb-lockup img.gv-mark {
+      width: auto;
+      height: 60px;
+    }
+    @media (max-width: 599px) {
+      summary h2.sb-lockup {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        width: calc(100% - 22px);
+      }
+      summary h2.sb-lockup img.sb-mark {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+      summary h2.sb-lockup img.gv-mark {
+        width: auto;
+        height: 60px;
+        max-width: 100%;
+      }
     }
     summary h2 img.logo-dark { display: none; }
     html[data-theme="dark"] summary h2 img.logo-light { display: none; }
@@ -573,7 +610,7 @@
       </div>
     </details>
     <details id="sb-mx" class="company" open>
-      <summary><h2><img class="logo-light" src="assets/badge_sbmx.png" width="973" height="200" alt="Scheidt &amp; Bachmann México + GoValidation"><img class="logo-dark" src="assets/badge_sbmx_dark.png" width="973" height="200" alt="Scheidt &amp; Bachmann México + GoValidation"></h2></summary>
+      <summary><h2 class="sb-lockup"><img class="logo-light sb-mark" src="assets/badge_sb.png" width="836" height="103" alt="Scheidt &amp; Bachmann México + GoValidation"><img class="logo-dark sb-mark" src="assets/badge_sb_dark.png" width="836" height="103" alt="Scheidt &amp; Bachmann México + GoValidation"><img class="logo-light gv-mark" src="assets/badge_gv.png" width="313" height="81" alt=""><img class="logo-dark gv-mark" src="assets/badge_gv_dark.png" width="313" height="81" alt=""></h2></summary>
       <div class="grid">
       <article class="card">
         <img class="shot" src="assets/19.jpg" width="1152" height="864" alt="Sales funnel ending in a handshake">
