@@ -64,12 +64,10 @@
       border-right: 2px solid var(--muted);
       border-bottom: 2px solid var(--muted);
       transform: rotate(45deg);
-      margin-top: -4px;
       flex: none;
     }
     details:not([open]) summary::after {
       transform: rotate(-45deg);
-      margin-top: 2px;
     }
     summary:focus-visible {
       outline: 2px solid var(--link);
@@ -78,8 +76,13 @@
     }
     summary h2 {
       margin: 0;
-      font-size: 1.35rem;
-      letter-spacing: -0.01em;
+      line-height: 0;
+    }
+    summary h2 img {
+      display: block;
+      height: 72px;
+      width: auto;
+      max-width: min(240px, 72vw);
     }
     .grid {
       display: grid;
@@ -104,15 +107,6 @@
       aspect-ratio: 4 / 3;
       object-fit: cover;
       background: #e7ebf0;
-    }
-    .badge {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 3 / 1;
-      object-fit: contain;
-      background: #fff;
-      border-bottom: 1px solid var(--line);
     }
     .body {
       display: flex;
@@ -195,11 +189,10 @@
       <p class="summary">Every active project, grouped by company. Each card opens that project's list of documents, with websites first.</p>
     </header>
     <details id="intelipark" class="company" open>
-      <summary><h2>Intelipark</h2></summary>
+      <summary><h2><img src="assets/badge-intelipark.png" width="300" height="100" alt="Intelipark"></h2></summary>
       <div class="grid">
       <article class="card">
         <img class="shot" src="assets/01.jpg" width="1152" height="864" alt="3D render of the AI/SI Lab on the Torre A rooftop">
-        <img class="badge" src="assets/badge-intelipark.png" width="300" height="100" alt="Intelipark logo">
         <div class="body">
           <div class="row">
             <h3>1. SI Code Lab</h3>
@@ -213,7 +206,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/02.jpg" width="1152" height="864" alt="SPIDI payments website homepage">
-        <img class="badge" src="assets/badge-intelipark.png" width="300" height="100" alt="Intelipark logo">
         <div class="body">
           <div class="row">
             <h3>2. GoValidation Pay APIs</h3>
@@ -227,7 +219,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/03.jpg" width="1152" height="864" alt="GoValidator website: pay for parking in seconds">
-        <img class="badge" src="assets/badge-intelipark.png" width="300" height="100" alt="Intelipark logo">
         <div class="body">
           <div class="row">
             <h3>3. GoValidation Vision</h3>
@@ -241,7 +232,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/04.jpg" width="1152" height="864" alt="V Ticket in-car screen showing a digital parking ticket">
-        <img class="badge" src="assets/badge-intelipark.png" width="300" height="100" alt="Intelipark logo">
         <div class="body">
           <div class="row">
             <h3>4. Tesla V Ticket</h3>
@@ -256,11 +246,10 @@
       </div>
     </details>
     <details id="longevityexplorer" class="company" open>
-      <summary><h2>LongevityExplorer</h2></summary>
+      <summary><h2><img src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer"></h2></summary>
       <div class="grid">
       <article class="card">
         <img class="shot" src="assets/05.jpg" width="1152" height="864" alt="Kaabin Gallery Hub website with jungle cabin photos">
-        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
         <div class="body">
           <div class="row">
             <h3>5. Kaabin Hotel</h3>
@@ -275,7 +264,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/06.jpg" width="1152" height="864" alt="Workshop carousel slide: Todo empezó mirando el cielo">
-        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
         <div class="body">
           <div class="row">
             <h3>6. SI Agent WorkShop</h3>
@@ -290,7 +278,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/07.jpg" width="1152" height="864" alt="Cover of the Kaabin A1 inventory with a bedroom photo">
-        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
         <div class="body">
           <div class="row">
             <h3>7. Pty Management</h3>
@@ -304,7 +291,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/08.jpg" width="1152" height="864" alt="Satellite dish on a roof beside an office">
-        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
         <div class="body">
           <div class="row">
             <h3>8. Starlink for Business</h3>
@@ -318,7 +304,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/09.jpg" width="1152" height="864" alt="GymBoss app home with Gym and PaceSetter">
-        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
         <div class="body">
           <div class="row">
             <h3>9. GymBoss/PaceSetter</h3>
@@ -332,7 +317,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/10.jpg" width="1152" height="864" alt="Concierge Bot app screen with places to visit">
-        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
         <div class="body">
           <div class="row">
             <h3>10. LE Roadmap</h3>
@@ -346,7 +330,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/11.jpg" width="1152" height="864" alt="Calm robot reflecting by a window at dusk">
-        <img class="badge" src="assets/badge-le.png" width="300" height="100" alt="LongevityExplorer logo">
         <div class="body">
           <div class="row">
             <h3>11. Conscience Bot</h3>
@@ -361,11 +344,10 @@
       </div>
     </details>
     <details id="parkingcorp" class="company" open>
-      <summary><h2>ParkingCorp</h2></summary>
+      <summary><h2><img src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp"></h2></summary>
       <div class="grid">
       <article class="card">
         <img class="shot" src="assets/12.jpg" width="1152" height="864" alt="Pay Boss general usage metrics dashboard">
-        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
         <div class="body">
           <div class="row">
             <h3>12. Pay Boss</h3>
@@ -379,7 +361,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/13.jpg" width="1152" height="864" alt="Parking lot lit by LED light poles at dusk">
-        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
         <div class="body">
           <div class="row">
             <h3>13. PC Illumination</h3>
@@ -393,7 +374,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/14.jpg" width="1152" height="864" alt="Render of the Parking Corp lounge at Sambil La Candelaria">
-        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
         <div class="body">
           <div class="row">
             <h3>14. Sambil La Candelaria</h3>
@@ -407,7 +387,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/15.jpg" width="1152" height="864" alt="Sambil Barcelona traffic study with interactive map">
-        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
         <div class="body">
           <div class="row">
             <h3>15. Sambil Traffic</h3>
@@ -421,7 +400,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/16.jpg" width="1152" height="864" alt="Org chart of person cards">
-        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
         <div class="body">
           <div class="row">
             <h3>16. ParkingCorp Directory</h3>
@@ -435,7 +413,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/17.jpg" width="1152" height="864" alt="SUNMI P3 MIX AutoPago tablet datasheet">
-        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
         <div class="body">
           <div class="row">
             <h3>17. ParkingCorp Assets</h3>
@@ -449,7 +426,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/18.jpg" width="1152" height="864" alt="Cars parked on a gravel geocell grid">
-        <img class="badge" src="assets/badge-parkingcorp.png" width="300" height="100" alt="ParkingCorp logo">
         <div class="body">
           <div class="row">
             <h3>18. Gravel Parking</h3>
@@ -465,11 +441,10 @@
       </div>
     </details>
     <details id="sb-mx" class="company" open>
-      <summary><h2>S&amp;B Mx</h2></summary>
+      <summary><h2><img src="assets/badge-sbmx.png" width="300" height="100" alt="S&amp;B Mx"></h2></summary>
       <div class="grid">
       <article class="card">
         <img class="shot" src="assets/19.jpg" width="1152" height="864" alt="Sales funnel ending in a handshake">
-        <img class="badge" src="assets/badge-sbmx.png" width="300" height="100" alt="S&amp;B Mx logo">
         <div class="body">
           <div class="row">
             <h3>19. S&amp;B Leads</h3>
@@ -483,7 +458,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/20.jpg" width="1152" height="864" alt="Quote page with equipment photos: pay station, barrier, camera">
-        <img class="badge" src="assets/badge-sbmx.png" width="300" height="100" alt="S&amp;B Mx logo">
         <div class="body">
           <div class="row">
             <h3>20. S&amp;B Quotes</h3>
@@ -497,7 +471,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/21.jpg" width="1152" height="864" alt="Paid parking lot in a Mexican colonial town">
-        <img class="badge" src="assets/badge-sbmx.png" width="300" height="100" alt="S&amp;B Mx logo">
         <div class="body">
           <div class="row">
             <h3>21. Paid Parking Mx</h3>
@@ -511,7 +484,6 @@
       </article>
       <article class="card">
         <img class="shot" src="assets/22.jpg" width="1152" height="864" alt="Bill to Bill service program web page">
-        <img class="badge" src="assets/badge-sbmx.png" width="300" height="100" alt="S&amp;B Mx logo">
         <div class="body">
           <div class="row">
             <h3>22. Bill to Bill</h3>
@@ -526,11 +498,10 @@
       </div>
     </details>
     <details id="general" class="company" open>
-      <summary><h2>General</h2></summary>
+      <summary><h2><img src="assets/badge-general.png" width="300" height="100" alt="General"></h2></summary>
       <div class="grid">
       <article class="card">
         <img class="shot" src="assets/23.jpg" width="1152" height="864" alt="Gavel, signed contract and pen">
-        <img class="badge" src="assets/badge-general.png" width="300" height="100" alt="General logo">
         <div class="body">
           <div class="row">
             <h3>23. Legal Boss</h3>
