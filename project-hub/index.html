@@ -194,8 +194,9 @@
       display: block;
       width: auto;
       height: auto;
+      /* Fit inside LongevityExplorer's box: 60px tall, 291.9px wide. */
       max-height: 60px;
-      max-width: 100%;
+      max-width: min(calc(60px * 973 / 200), 100%);
       background: none;
       border: 0;
       padding: 0;
