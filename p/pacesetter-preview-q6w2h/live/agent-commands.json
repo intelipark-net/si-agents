@@ -1,0 +1,215 @@
+{
+ "_doc": "RunningMan agent panel commands for PaceSetter. Navigation matches on the device and costs 0 tokens. Own sections first, then the LE-suite apps in a fixed order (menuApps false, so the order does not depend on menu.json). agentBackend answers 'ask' for any app; notes ('agent_note') are only accepted by the backend for Marketing Boss today, so no notesEndpoint here. No keys or secrets here.",
+ "version": 1,
+ "app": "pacesetter",
+ "base": "/si-agents/p/pacesetter-preview-q6w2h/live/",
+ "agentName": "RunningMan",
+ "autoListen": true,
+ "saveVoice": true,
+ "tokenCap": 10000,
+ "agentBackend": "https://script.google.com/macros/s/AKfycbyuOITb5j_wwuzJAykWPoaOgh3BaIIFeUMrMlR55DI-R78xEOxA3FZ5doOYdtzcc3W_8Q/exec",
+ "panelBg": "runner",
+ "menuApps": false,
+ "launcher": "off",
+ "suggest": {
+  "en": [
+   "list commands",
+   "open gymboss",
+   "open the gallery",
+   "open menu"
+  ],
+  "es": [
+   "lista de comandos",
+   "abrir gymboss",
+   "abrir la galería",
+   "abrir menú"
+  ]
+ },
+ "edgeSwipe": false,
+ "yieldTo": "body.agent-open",
+ "micBusy": "#mic.listening, #agent-mic.listening, #mic-dot:not([hidden])[data-mic=\"on\"], #mic-dot:not([hidden])[data-mic=\"listening\"], #mic-dot:not([hidden])[data-mic=\"busy\"]",
+ "micBusyName": {
+  "en": "PaceSetter voice",
+  "es": "La voz de PaceSetter"
+ },
+ "_pacesetter": "PaceSetter owns the right-edge swipe and Alt+A for its own agent; RunningMan opens from the grip, the launcher or Ctrl/Cmd+K and never auto-starts the mic while PaceSetter's voice holds it.",
+ "commands": [
+  {
+   "id": "suite:gallery-hub",
+   "label": {
+    "en": "Gallery Hub",
+    "es": "Hub de galerías"
+   },
+   "phrases": {
+    "en": [
+     "gallery hub",
+     "open the gallery hub",
+     "kaabin galleries"
+    ],
+    "es": [
+     "hub de galerías",
+     "hub de galerias",
+     "abrir el hub de galerías"
+    ]
+   },
+   "action": {
+    "type": "nav",
+    "path": "/p/kaabin-gallery-hub/"
+   },
+   "group": "app"
+  },
+  {
+   "id": "suite:ranking",
+   "label": {
+    "en": "Ranking Hub",
+    "es": "Hub de Ranking"
+   },
+   "phrases": {
+    "en": [
+     "ranking hub",
+     "ranking",
+     "open ranking",
+     "market ranking"
+    ],
+    "es": [
+     "hub de ranking",
+     "ranking",
+     "abrir ranking"
+    ]
+   },
+   "action": {
+    "type": "nav",
+    "path": "/p/kaabin-a1-lkex58gsao60/ranking/"
+   },
+   "group": "app"
+  },
+  {
+   "id": "suite:experience-hub",
+   "label": {
+    "en": "Experience Hub",
+    "es": "Hub de experiencias"
+   },
+   "phrases": {
+    "en": [
+     "experience hub",
+     "experiences hub",
+     "open the experience hub"
+    ],
+    "es": [
+     "hub de experiencias",
+     "abrir el hub de experiencias"
+    ]
+   },
+   "action": {
+    "type": "nav",
+    "path": "/p/kaabin-experience-hub/"
+   },
+   "group": "app"
+  },
+  {
+   "id": "suite:concierge",
+   "label": {
+    "en": "Concierge Bot",
+    "es": "Concierge Bot"
+   },
+   "phrases": {
+    "en": [
+     "concierge",
+     "concierge bot",
+     "open concierge"
+    ],
+    "es": [
+     "concierge",
+     "conserje",
+     "abrir concierge"
+    ]
+   },
+   "action": {
+    "type": "nav",
+    "path": "/p/concierge-bot/"
+   },
+   "group": "app"
+  },
+  {
+   "id": "suite:gymboss",
+   "label": {
+    "en": "GymBoss",
+    "es": "GymBoss"
+   },
+   "phrases": {
+    "en": [
+     "gymboss",
+     "gym boss",
+     "open gymboss",
+     "gym"
+    ],
+    "es": [
+     "gymboss",
+     "gym boss",
+     "abrir gymboss",
+     "gimnasio"
+    ]
+   },
+   "action": {
+    "type": "nav",
+    "path": "/p/gymboss/"
+   },
+   "group": "app"
+  },
+  {
+   "id": "suite:pacesetter",
+   "label": {
+    "en": "PaceSetter (in GymBoss)",
+    "es": "PaceSetter (en GymBoss)"
+   },
+   "phrases": {
+    "en": [
+     "pacesetter",
+     "pace setter",
+     "open pacesetter",
+     "running pace"
+    ],
+    "es": [
+     "pacesetter",
+     "pace setter",
+     "abrir pacesetter",
+     "ritmo de carrera"
+    ]
+   },
+   "action": {
+    "type": "nav",
+    "path": "/p/gymboss/pacesetter/"
+   },
+   "group": "app"
+  },
+  {
+   "id": "suite:marketing-boss",
+   "label": {
+    "en": "Marketing Boss",
+    "es": "Marketing Boss"
+   },
+   "phrases": {
+    "en": [
+     "marketing boss",
+     "marketing",
+     "open marketing boss"
+    ],
+    "es": [
+     "marketing boss",
+     "marketing",
+     "abrir marketing boss"
+    ]
+   },
+   "action": {
+    "type": "nav",
+    "path": "/p/marketing-boss/"
+   },
+   "group": "app"
+  }
+ ],
+ "localClip": true,
+ "panelBgImg": {
+  "mobile": "img/athlete-mobile.webp",
+  "desktop": "img/athlete-desktop-fade.webp"
+ }
+}

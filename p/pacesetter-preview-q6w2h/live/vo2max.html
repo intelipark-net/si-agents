@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why running load matters for longevity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,400;0,700;1,400&family=Roboto+Flex:opsz,wght@8..144,300..700&display=swap">
+<style>
+:root{--navy:#163A5F;--blue:#6EC1E4;--green:#61CE70;--orange:#DE643B;--text:#32373c;--muted:#54595F;--line:rgba(22,58,95,.14);--serif:"Inria Serif",Georgia,serif;--sans:"Roboto Flex",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:#fff;color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55}
+a{color:var(--navy)}
+h1,h2{font-family:var(--serif);color:var(--navy);font-weight:700;line-height:1.15;margin:0 0 12px}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#163A5F;color:#fff}
+.bar a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:700}
+.bar .step{margin-left:auto;font-variant-numeric:tabular-nums}
+main{max-width:720px;margin:0 auto;padding:18px 16px 96px}
+.screen{display:none}
+.screen.on{display:block}
+.kicker{color:var(--orange);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px;margin:0 0 6px}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:1.15em}
+li{margin:0 0 10px}
+.flag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.02em;vertical-align:1px}
+.verified{background:#e7f8ea;color:#146c2e}
+.partly{background:#fff4d6;color:#7a5600}
+.unverified{background:#fde8e4;color:#8a2b16}
+.take{background:#f4f8fb;border-left:4px solid var(--navy);padding:10px 12px}
+figure{margin:14px 0}
+img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.nav button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 16px/1 var(--sans)}
+.nav button.primary{background:var(--navy);color:#fff}
+html[lang="es"] [data-lang="en"],html:not([lang="es"]) [data-lang="es"]{display:none!important}
+.pct h2{font-size:28px}
+.pct-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:0 0 14px}
+.pct-wrap table{border-collapse:separate;border-spacing:0;min-width:720px;width:max-content;font-size:14px;font-variant-numeric:tabular-nums}
+.pct-wrap caption{caption-side:top;text-align:left;font-family:var(--serif);font-weight:700;color:var(--navy);font-size:20px;padding:0 0 8px}
+.pct-wrap th,.pct-wrap td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);background:#fff}
+.pct-wrap thead th{background:#163A5F;color:#fff;font-weight:700}
+.pct-wrap th:first-child,.pct-wrap td:first-child{position:sticky;left:0;z-index:1;text-align:left;box-shadow:1px 0 0 var(--line)}
+.pct-wrap thead th:first-child{z-index:2;background:#163A5F;color:#fff}
+.pct-wrap td.p95{background:rgba(97,206,112,.28)}
+.pct-wrap thead th.p95{background:#4ea85c;color:#fff}
+.pct-note{font-size:15px;color:var(--muted)}
+tr.band-me th,tr.band-me td{box-shadow:inset 0 0 0 2px #61CE70;background:#e7f8ea;padding-bottom:30px}
+tr.band-me th{background:#1d4a28;color:#fff}
+.pct-wrap.you-table{outline:3px solid #61CE70;outline-offset:2px}
+td.you-cell{position:relative;overflow:visible}
+.you-mark{position:absolute;z-index:4;top:auto;bottom:4px;transform:translate(-50%,0);padding:3px 7px;border-radius:8px;background:#0d2238;color:#fff;border:2px solid #61CE70;font:700 12px/1.2 ui-sans-serif,system-ui,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+html:not([lang="es"]) .you-mark .es{display:none}
+html[lang="es"] .you-mark .en{display:none}
+.vdot{margin-top:22px}
+.vdot h2{font-size:26px}
+.vdot h3{font-family:var(--serif);color:var(--navy);font-size:20px;margin:18px 0 8px}
+.eq{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--green);background:#f4f8fb;color:var(--navy);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.eq sup{font-size:.72em;line-height:0}
+.vdot .fine{font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="./index.html">‹ PaceSetter</a>
+  <span class="step" id="step">1 / 5</span>
+</header>
+<main id="deck">
+  <section class="screen on" data-screen="1" data-lang="en">
+    <p class="kicker">About</p>
+    <h1>VO2max is one of the strongest predictors of lifespan</h1>
+    <p>VO2max (also called cardiorespiratory fitness, or CRF) is how much oxygen your body can use when you work hard. It is a measure of your aerobic engine: heart, lungs, blood and working muscle, especially the legs.</p>
+    <p>Large studies consistently find that higher CRF is associated with lower risk of death. That is an association, not proof that fitness alone causes a longer life, but the signal is strong and repeats across cohorts.</p>
+    <ul>
+      <li>In a Cleveland Clinic cohort of 122,007 adults, CRF was inversely associated with long-term all-cause mortality, with no observed upper limit of benefit. Compared with elite fitness, low fitness had an adjusted hazard ratio of 5.04. That gap was comparable to, or larger than, the associations for coronary artery disease, smoking and diabetes. The authors state clearly that this does not prove causation. <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2707428">Mandsager et al., JAMA Network Open, 2018</a> <span class="flag verified">Verified · association, not causation</span></li>
+      <li>A meta-analysis of 33 cohort studies (102,980 people for mortality) found that each 1-MET higher aerobic capacity — roughly a 1 km/h faster running or jogging speed — was associated with a 13% lower risk of all-cause death (RR 0.87) and a 15% lower risk of coronary or cardiovascular events (RR 0.85). <a href="https://jamanetwork.com/journals/jama/fullarticle/1108396">Kodama et al., JAMA, 2009</a> <span class="flag verified">Verified · association</span></li>
+      <li>The American Heart Association’s 2016 scientific statement makes the case for CRF as a clinical vital sign: low fitness is associated with high risk of cardiovascular disease and all-cause death, and CRF is a potentially stronger predictor of mortality than smoking, high blood pressure, high cholesterol or type 2 diabetes. Improvements in CRF are also associated with lower mortality risk. <a href="https://www.ahajournals.org/doi/full/10.1161/cir.0000000000000461">Ross, Blair et al., Circulation, 2016</a> <span class="flag verified">Verified</span></li>
+    </ul>
+    <p>Running is one practical way to raise that engine. In 55,137 adults followed for about 15 years, runners had 30% lower all-cause and 45% lower cardiovascular mortality than nonrunners, and even short, easy running (under 51 minutes a week, or slower than 6 mph) was associated with lower risk. Persistent runners had the largest benefit. This is still observational, and the cohort was mostly well-educated white adults, so it should not be over-generalized. <a href="https://www.jacc.org/doi/10.1016/j.jacc.2014.04.058">Lee et al., JACC, 2014</a> <span class="flag verified">Verified · observational</span></p>
+    <p class="take"><strong>Takeaway:</strong> protecting and building VO2max is one of the highest-leverage training goals for a long, capable life. The next screens explain why your legs matter, what “running load” means, and how PaceSetter helps you do the work on purpose.</p>
+  </section>
+  <section class="screen" data-screen="1" data-lang="es">
+    <p class="kicker">Acerca de</p>
+    <h1>El VO2máx es uno de los predictores más sólidos de la duración de la vida</h1>
+    <p>El VO2máx (también llamado aptitud cardiorrespiratoria, o CRF) es la cantidad de oxígeno que tu cuerpo puede usar cuando te exiges. Es el motor aeróbico: corazón, pulmones, sangre y músculo que trabaja, sobre todo el de las piernas.</p>
+    <p>Estudios grandes encuentran, de forma repetida, que una CRF más alta se asocia con menor riesgo de muerte. Eso es una asociación, no una prueba de que la condición física por sí sola cause una vida más larga, pero la señal es fuerte.</p>
+    <ul>
+      <li>En una cohorte de la Cleveland Clinic con 122,007 adultos, la CRF se asoció de forma inversa con la mortalidad a largo plazo, sin un techo claro de beneficio. Comparada con la condición élite, la condición baja tuvo un hazard ratio ajustado de 5.04. Esa diferencia fue comparable o mayor que las asociaciones de enfermedad coronaria, tabaquismo y diabetes. Los autores dejan claro que esto no demuestra causalidad. <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2707428">Mandsager et al., JAMA Network Open, 2018</a> <span class="flag verified">Verificado · asociación, no causalidad</span></li>
+      <li>Un metaanálisis de 33 estudios de cohorte (102,980 personas para mortalidad) halló que cada 1 MET más de capacidad aeróbica —más o menos 1 km/h más rápido al trotar o correr— se asoció con un 13% menos de riesgo de muerte por cualquier causa (RR 0.87) y un 15% menos de eventos coronarios o cardiovasculares (RR 0.85). <a href="https://jamanetwork.com/journals/jama/fullarticle/1108396">Kodama et al., JAMA, 2009</a> <span class="flag verified">Verificado · asociación</span></li>
+      <li>La declaración científica de 2016 de la American Heart Association propone la CRF como un signo vital clínico: la baja condición se asocia con alto riesgo de enfermedad cardiovascular y de muerte, y la CRF puede ser un predictor de mortalidad más potente que fumar, la presión alta, el colesterol alto o la diabetes tipo 2. Mejorar la CRF también se asocia con menor riesgo. <a href="https://www.ahajournals.org/doi/full/10.1161/cir.0000000000000461">Ross, Blair et al., Circulation, 2016</a> <span class="flag verified">Verificado</span></li>
+    </ul>
+    <p>Correr es una forma práctica de cuidar ese motor. En 55,137 adultos seguidos unos 15 años, quienes corrían tuvieron 30% menos mortalidad por cualquier causa y 45% menos mortalidad cardiovascular que quienes no corrían. Incluso correr poco y suave (menos de 51 minutos a la semana, o a menos de 6 mph) se asoció con menor riesgo. Sigue siendo evidencia observacional, y la cohorte era sobre todo de adultos blancos con alto nivel educativo. <a href="https://www.jacc.org/doi/10.1016/j.jacc.2014.04.058">Lee et al., JACC, 2014</a> <span class="flag verified">Verificado · observacional</span></p>
+    <p class="take"><strong>Idea central:</strong> proteger y subir el VO2máx es uno de los objetivos de entrenamiento con más impacto para una vida larga y capaz.</p>
+  </section>
+
+  <section class="screen" data-screen="2" data-lang="en">
+    <p class="kicker">About · 2</p>
+    <h1>What the infographic shows</h1>
+    <p>Source and credit: <a href="https://x.com/doctorinigo/status/2120251462949158973">Iñigo San Millán (@doctorinigo), 10 November 2026</a>. Four slides. Carlos confirmed permission to host them.</p>
+    <p>The post is not a VO2max paper. It is a case for the legs as a metabolic organ. Most of the oxygen you use on a run is burned in leg muscle mitochondria.</p>
+    <figure>
+      <img src="img/vo2max/slide1-metabolic-powerhouse.jpg?v=live2154" width="1536" height="1024" alt="Skeletal Muscle: A Metabolic Powerhouse. About 50 percent of skeletal muscle mass is in the legs.">
+      <figcaption>Slide 1. Credit <a href="https://x.com/doctorinigo/status/2120251462949158973">@doctorinigo</a>. “About 50% of muscle mass is in the legs” is a fair approximation. <a href="https://journals.physiology.org/doi/full/10.1152/jappl.2000.89.1.81">Janssen et al., J Appl Physiol, 2000</a> <span class="flag partly">Partly verified · full regional tables not opened</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/vo2max/slide2-metabolic-health.jpg?v=live2154" width="1536" height="1024" alt="Skeletal Muscle: A Central Regulator of Metabolic Health.">
+      <figcaption>Slide 2. Credit <a href="https://x.com/doctorinigo/status/2120251462949158973">@doctorinigo</a>. Muscle is a major site of insulin-stimulated glucose uptake. <a href="https://doi.org/10.2337/diab.30.12.1000">DeFronzo et al., Diabetes, 1981</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2811436/">DeFronzo and Tripathy, 2009</a> <span class="flag partly">Directionally verified · 1981 PDF not re-opened</span>. “Regulates longevity” is mechanistic language ahead of the evidence: links to lifespan are mostly associational.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/vo2max/slide3-mitochondrial-engine.jpg?v=live2154" width="1536" height="1024" alt="The Mitochondrial Engine in Skeletal Muscle.">
+      <figcaption>Slide 3. Credit <a href="https://x.com/doctorinigo/status/2120251462949158973">@doctorinigo</a>. Mitochondria using oxygen and fuels to make ATP is basic muscle physiology, also summarized by the <a href="https://www.ahajournals.org/doi/full/10.1161/cir.0000000000000461">AHA 2016 statement</a> <span class="flag verified">Verified</span>.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/vo2max/slide4-leg-strength.jpg?v=live2154" width="1536" height="1024" alt="Leg Strength and Longevity. The slide cites Spósito 2022 and Ruiz BMJ 2012.">
+      <figcaption>Slide 4. Credit <a href="https://x.com/doctorinigo/status/2120251462949158973">@doctorinigo</a>. The 2022 paper is <strong>Spositon</strong> et al. (the slide spells it Spósito): 153 people with COPD, quadriceps weakness associated with higher 4-year mortality. <a href="https://doi.org/10.1016/j.rehab.2021.101587">Spositon et al., Ann Phys Rehabil Med, 2022</a> <span class="flag verified">Verified only in a COPD cohort</span>. The slide’s “Ruiz et al., BMJ 2012” is actually <strong>Ortega et al., BMJ 2012</strong>: 1,142,599 Swedish adolescent males, association with about 20–35% lower premature death, not causation and not a trial in older adults. <a href="https://www.bmj.com/content/345/bmj.e7279">Ortega et al., BMJ, 2012</a> <span class="flag unverified">Slide citation incorrect</span>. “Better functional independence as we age” is not shown by those two papers alone.</figcaption>
+    </figure>
+    <p class="take"><strong>Coach line:</strong> strong legs help. Metabolically active, oxygen-hungry legs help more. Running load is how you train that engine week after week.</p>
+    <section class="pct" id="vo2-pct">
+      <h2>VO2max by age: 50th to 95th percentile</h2>
+      <p>Values are mL/kg/min. The green column is the 95th percentile, the longevity target on this table.</p>
+      <div class="pct-wrap">
+        <table>
+          <caption>Men</caption>
+          <thead><tr><th>Age</th><th>p50</th><th>p55</th><th>p60</th><th>p65</th><th>p70</th><th>p75</th><th>p80</th><th>p85</th><th>p90</th><th class="p95">p95</th></tr></thead>
+          <tbody>
+            <tr><th>50–59</th><td>29.4</td><td>30.7</td><td>31.8</td><td>32.9</td><td>34.1</td><td>35.5</td><td>37.5</td><td>40.1</td><td>42.7</td><td class="p95">46.8</td></tr>
+            <tr><th>60–69</th><td>24.4</td><td>25.3</td><td>26.5</td><td>27.6</td><td>28.7</td><td>29.9</td><td>31.6</td><td>33.6</td><td>36.4</td><td class="p95">40.2</td></tr>
+            <tr><th>70–79</th><td>20.6</td><td>21.5</td><td>22.3</td><td>22.9</td><td>23.9</td><td>25.0</td><td>26.3</td><td>27.6</td><td>29.6</td><td class="p95">35.2</td></tr>
+            <tr><th>80–89</th><td>17.7</td><td>18.3</td><td>18.8</td><td>19.5</td><td>20.4</td><td>20.9</td><td>21.8</td><td>22.3</td><td>23.6</td><td class="p95">25.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pct-wrap">
+        <table>
+          <caption>Women</caption>
+          <thead><tr><th>Age</th><th>p50</th><th>p55</th><th>p60</th><th>p65</th><th>p70</th><th>p75</th><th>p80</th><th>p85</th><th>p90</th><th class="p95">p95</th></tr></thead>
+          <tbody>
+            <tr><th>50–59</th><td>23.1</td><td>23.7</td><td>24.7</td><td>25.5</td><td>26.4</td><td>27.3</td><td>28.4</td><td>30.0</td><td>31.8</td><td class="p95">35.3</td></tr>
+            <tr><th>60–69</th><td>19.4</td><td>20.1</td><td>20.8</td><td>21.6</td><td>22.2</td><td>23.1</td><td>24.1</td><td>25.5</td><td>27.3</td><td class="p95">29.7</td></tr>
+            <tr><th>70–79</th><td>17.1</td><td>17.7</td><td>18.2</td><td>18.8</td><td>19.2</td><td>20.0</td><td>20.6</td><td>21.4</td><td>22.8</td><td class="p95">24.2</td></tr>
+            <tr><th>80–89</th><td>15.1</td><td>15.3</td><td>15.5</td><td>15.8</td><td>16.6</td><td>17.2</td><td>18.0</td><td>18.5</td><td>19.9</td><td class="p95">20.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pct-note">Source: <a href="https://doi.org/10.1016/j.mayocp.2021.08.020">Kaminsky LA et al., Mayo Clin Proc 2022;97(2):285-293</a> (FRIEND registry, treadmill CPX, RER ≥ 1.10). Values computed from the <a href="https://github.com/JimPeterman/FRIENDanalysis">FRIEND reference code</a>.</p>
+      <p class="pct-note">The 80–89 band has a small sample, so treat those values as approximate.</p>
+    </section>
+    <section class="vdot" id="vdot-how">
+      <h2>How PaceSetter estimates your VO2max (Jack Daniels' VDOT)</h2>
+      <h3>What VO2max is.</h3>
+      <p>VO2max is the most oxygen your body can use per minute, per kilo of body weight (mL/kg/min). It's one of the strongest fitness markers linked to longevity. Labs measure it with a mask on a treadmill; PaceSetter estimates it from your runs.</p>
+      <h3>What VDOT is.</h3>
+      <p>Coach Jack Daniels and physiologist Jimmy Gilbert (<em>Oxygen Power</em>, 1979) built two equations from lab data on runners. Together they turn a race time into a "VDOT" number — a running-performance version of VO2max, on the same mL/kg/min scale.</p>
+      <h3>Step 1 — how much oxygen your pace costs.</h3>
+      <p>From your average speed v (meters per minute):</p>
+      <p class="eq">VO2 = −4.60 + 0.182258·v + 0.000104·v<sup>2</sup></p>
+      <h3>Step 2 — what fraction of your max you can hold for that long.</h3>
+      <p>Nobody can run at 100% of VO2max for long. For an all-out effort lasting t minutes:</p>
+      <p class="eq">%max = 0.8 + 0.1894393·e<sup>(−0.012778·t)</sup> + 0.2989558·e<sup>(−0.1932605·t)</sup></p>
+      <p>(About 100% for ~10 minutes, ~94% for 25 minutes, ~85% for a 2-hour effort.)</p>
+      <h3>Step 3 — divide.</h3>
+      <p class="eq">VDOT = VO2 ÷ %max</p>
+      <h3>Example.</h3>
+      <p>A 60-year-old man runs 3 km in 15:00 → v = 200 m/min → VO2 = 36.0 → %max at 15 min = 0.973 → <strong>VDOT ≈ 37.0</strong>. For a man aged 60–69 that's about the 91st percentile (FRIEND 2022), 3.2 below the 95th-percentile target of 40.2. Running it in about 14:00 instead gives ≈ 40.1, right at the target.</p>
+      <h3>Which runs count.</h3>
+      <p>PaceSetter uses your best qualifying effort in the last 8 weeks: at least 1,500 m and 6–240 minutes, steady pace, flat ground, no GPS jumps (any split faster than 7 m/s is rejected). Mark races or time trials with the race flag — VDOT assumes an all-out effort, so easy runs underestimate you. Each estimate gets a 0–100 confidence score.</p>
+      <h3>Accuracy and limits.</h3>
+      <ul>
+        <li>It's an estimate, not a lab test. VDOT measures running performance, so running economy, heat, hills and pacing all move it. Tulum heat slows pace and lowers the number.</li>
+        <li>The equations were built mostly on younger runners and are barely validated at ages 70–89.</li>
+        <li>Other formulas give different numbers for the same run (e.g. 2,400 m in 12 min: Cooper 42.4, VDOT 36.3). PaceSetter uses VDOT only and never picks the highest result.</li>
+        <li>One lab test (CPX) would let us calibrate VDOT to you personally.</li>
+      </ul>
+      <h3>Targets.</h3>
+      <p>Your percentile and gap come from the FRIEND 2022 treadmill norms (Kaminsky et al., Mayo Clin Proc 2022, <a href="https://doi.org/10.1016/j.mayocp.2021.08.020">https://doi.org/10.1016/j.mayocp.2021.08.020</a>), with the HUNT3 (Norway) stretch target shown as an estimate.</p>
+      <p class="fine"><em>Research estimate only, not medical advice. Adults 50+ should get medical clearance before any all-out run.</em></p>
+    </section>
+  </section>
+  <section class="screen" data-screen="2" data-lang="es">
+    <p class="kicker">Acerca de · 2</p>
+    <h1>Lo que muestra la infografía</h1>
+    <p>Fuente y crédito: <a href="https://x.com/doctorinigo/status/2120251462949158973">Iñigo San Millán (@doctorinigo), 10 de noviembre de 2026</a>. Cuatro láminas. Carlos confirmó el permiso para alojarlas.</p>
+    <p>La publicación no es un artículo de VO2máx. Es un argumento a favor de las piernas como órgano metabólico.</p>
+    <figure>
+      <img src="img/vo2max/slide1-metabolic-powerhouse.jpg?v=live2154" width="1536" height="1024" alt="Músculo esquelético: una central metabólica.">
+      <figcaption>Lámina 1. Crédito <a href="https://x.com/doctorinigo/status/2120251462949158973">@doctorinigo</a>. “Alrededor del 50%” es una aproximación. <a href="https://journals.physiology.org/doi/full/10.1152/jappl.2000.89.1.81">Janssen et al., 2000</a> <span class="flag partly">Parcialmente verificado</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/vo2max/slide2-metabolic-health.jpg?v=live2154" width="1536" height="1024" alt="El músculo esquelético como regulador de la salud metabólica.">
+      <figcaption>Lámina 2. Crédito <a href="https://x.com/doctorinigo/status/2120251462949158973">@doctorinigo</a>. El músculo es un sitio mayor de captación de glucosa. <a href="https://doi.org/10.2337/diab.30.12.1000">DeFronzo et al., 1981</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2811436/">DeFronzo y Tripathy, 2009</a> <span class="flag partly">Verificado en la dirección</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/vo2max/slide3-mitochondrial-engine.jpg?v=live2154" width="1536" height="1024" alt="El motor mitocondrial del músculo esquelético.">
+      <figcaption>Lámina 3. Crédito <a href="https://x.com/doctorinigo/status/2120251462949158973">@doctorinigo</a>. Fisiología básica, también en la <a href="https://www.ahajournals.org/doi/full/10.1161/cir.0000000000000461">declaración AHA 2016</a> <span class="flag verified">Verificado</span>.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/vo2max/slide4-leg-strength.jpg?v=live2154" width="1536" height="1024" alt="Fuerza de las piernas y longevidad. La lámina cita a Spósito 2022 y a Ruiz BMJ 2012.">
+      <figcaption>Lámina 4. Crédito <a href="https://x.com/doctorinigo/status/2120251462949158973">@doctorinigo</a>. El artículo de 2022 es de <strong>Spositon</strong> et al. (la lámina dice Spósito): 153 personas con EPOC. <a href="https://doi.org/10.1016/j.rehab.2021.101587">Spositon et al., 2022</a> <span class="flag verified">Verificado solo en EPOC</span>. “Ruiz et al., BMJ 2012” es en realidad <strong>Ortega et al., BMJ 2012</strong>: 1,142,599 adolescentes varones suecos; asociación de cerca de 20–35% menos muerte prematura, no causalidad y no un ensayo en adultos mayores. <a href="https://www.bmj.com/content/345/bmj.e7279">Ortega et al., BMJ, 2012</a> <span class="flag unverified">La cita de la lámina es incorrecta</span></figcaption>
+    </figure>
+    <p class="take"><strong>Línea de entrenador:</strong> unas piernas fuertes ayudan. Unas piernas metabólicamente activas ayudan más. La carga de carrera es cómo entrenas ese motor, semana tras semana.</p>
+    <section class="pct">
+      <h2>VO2max por edad: percentil 50 a 95</h2>
+      <p>Los valores están en mL/kg/min. La columna verde es el percentil 95, la meta de longevidad en esta tabla.</p>
+      <div class="pct-wrap">
+        <table>
+          <caption>Hombres</caption>
+          <thead><tr><th>Edad</th><th>p50</th><th>p55</th><th>p60</th><th>p65</th><th>p70</th><th>p75</th><th>p80</th><th>p85</th><th>p90</th><th class="p95">p95</th></tr></thead>
+          <tbody>
+            <tr><th>50–59</th><td>29.4</td><td>30.7</td><td>31.8</td><td>32.9</td><td>34.1</td><td>35.5</td><td>37.5</td><td>40.1</td><td>42.7</td><td class="p95">46.8</td></tr>
+            <tr><th>60–69</th><td>24.4</td><td>25.3</td><td>26.5</td><td>27.6</td><td>28.7</td><td>29.9</td><td>31.6</td><td>33.6</td><td>36.4</td><td class="p95">40.2</td></tr>
+            <tr><th>70–79</th><td>20.6</td><td>21.5</td><td>22.3</td><td>22.9</td><td>23.9</td><td>25.0</td><td>26.3</td><td>27.6</td><td>29.6</td><td class="p95">35.2</td></tr>
+            <tr><th>80–89</th><td>17.7</td><td>18.3</td><td>18.8</td><td>19.5</td><td>20.4</td><td>20.9</td><td>21.8</td><td>22.3</td><td>23.6</td><td class="p95">25.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pct-wrap">
+        <table>
+          <caption>Mujeres</caption>
+          <thead><tr><th>Edad</th><th>p50</th><th>p55</th><th>p60</th><th>p65</th><th>p70</th><th>p75</th><th>p80</th><th>p85</th><th>p90</th><th class="p95">p95</th></tr></thead>
+          <tbody>
+            <tr><th>50–59</th><td>23.1</td><td>23.7</td><td>24.7</td><td>25.5</td><td>26.4</td><td>27.3</td><td>28.4</td><td>30.0</td><td>31.8</td><td class="p95">35.3</td></tr>
+            <tr><th>60–69</th><td>19.4</td><td>20.1</td><td>20.8</td><td>21.6</td><td>22.2</td><td>23.1</td><td>24.1</td><td>25.5</td><td>27.3</td><td class="p95">29.7</td></tr>
+            <tr><th>70–79</th><td>17.1</td><td>17.7</td><td>18.2</td><td>18.8</td><td>19.2</td><td>20.0</td><td>20.6</td><td>21.4</td><td>22.8</td><td class="p95">24.2</td></tr>
+            <tr><th>80–89</th><td>15.1</td><td>15.3</td><td>15.5</td><td>15.8</td><td>16.6</td><td>17.2</td><td>18.0</td><td>18.5</td><td>19.9</td><td class="p95">20.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pct-note">Fuente: <a href="https://doi.org/10.1016/j.mayocp.2021.08.020">Kaminsky LA et al., Mayo Clin Proc 2022;97(2):285-293</a> (registro FRIEND, CPX en banda, RER ≥ 1.10). Valores calculados con el <a href="https://github.com/JimPeterman/FRIENDanalysis">código de referencia FRIEND</a>.</p>
+      <p class="pct-note">La banda 80–89 tiene una muestra pequeña, así que toma esos valores como aproximados.</p>
+    </section>
+    <section class="vdot" id="vdot-how-es">
+      <h2>Cómo PaceSetter estima tu VO2max (el VDOT de Jack Daniels)</h2>
+      <h3>Qué es el VO2max.</h3>
+      <p>El VO2max es el oxígeno máximo que tu cuerpo puede usar por minuto, por kilo de peso corporal (mL/kg/min). Es uno de los marcadores de condición física más ligados a la longevidad. En el laboratorio se mide con una mascarilla en una banda; PaceSetter lo estima a partir de tus carreras.</p>
+      <h3>Qué es el VDOT.</h3>
+      <p>El entrenador Jack Daniels y el fisiólogo Jimmy Gilbert (<em>Oxygen Power</em>, 1979) armaron dos ecuaciones con datos de laboratorio de corredores. Juntas convierten un tiempo de carrera en un número “VDOT”: una versión del VO2max basada en el rendimiento al correr, en la misma escala de mL/kg/min.</p>
+      <h3>Paso 1 — cuánto oxígeno cuesta tu ritmo.</h3>
+      <p>A partir de tu velocidad media v (metros por minuto):</p>
+      <p class="eq">VO2 = −4.60 + 0.182258·v + 0.000104·v<sup>2</sup></p>
+      <h3>Paso 2 — qué fracción de tu máximo puedes sostener durante ese tiempo.</h3>
+      <p>Nadie puede correr al 100% del VO2max durante mucho tiempo. Para un esfuerzo a tope que dura t minutos:</p>
+      <p class="eq">%max = 0.8 + 0.1894393·e<sup>(−0.012778·t)</sup> + 0.2989558·e<sup>(−0.1932605·t)</sup></p>
+      <p>(Cerca del 100% en unos 10 minutos, cerca del 94% en 25 minutos, cerca del 85% en un esfuerzo de 2 horas.)</p>
+      <h3>Paso 3 — divide.</h3>
+      <p class="eq">VDOT = VO2 ÷ %max</p>
+      <h3>Ejemplo.</h3>
+      <p>Un hombre de 60 años corre 3 km en 15:00 → v = 200 m/min → VO2 = 36.0 → %max a los 15 min = 0.973 → <strong>VDOT ≈ 37.0</strong>. Para un hombre de 60 a 69 años eso es cerca del percentil 91 (FRIEND 2022), 3.2 por debajo de la meta del percentil 95, que es 40.2. Correrlo en unos 14:00 da ≈ 40.1, justo en la meta.</p>
+      <h3>Qué carreras cuentan.</h3>
+      <p>PaceSetter usa tu mejor esfuerzo que califica en las últimas 8 semanas: al menos 1,500 m y de 6 a 240 minutos, ritmo estable, terreno plano, sin saltos de GPS (cualquier parcial más rápido que 7 m/s se rechaza). Marca las carreras o las pruebas de tiempo con la bandera de carrera: el VDOT supone un esfuerzo a tope, así que las carreras suaves te subestiman. Cada estimado recibe una puntuación de confianza de 0 a 100.</p>
+      <h3>Exactitud y límites.</h3>
+      <ul>
+        <li>Es un estimado, no una prueba de laboratorio. El VDOT mide el rendimiento al correr, así que la economía de carrera, el calor, las cuestas y el ritmo lo mueven. El calor de Tulum baja el ritmo y baja el número.</li>
+        <li>Las ecuaciones se construyeron sobre todo con corredores más jóvenes y están apenas validadas entre los 70 y los 89 años.</li>
+        <li>Otras fórmulas dan números distintos para la misma carrera (por ejemplo, 2,400 m en 12 min: Cooper 42.4, VDOT 36.3). PaceSetter usa solo el VDOT y nunca elige el resultado más alto.</li>
+        <li>Una prueba de laboratorio (CPX) permitiría calibrar el VDOT a tu persona.</li>
+      </ul>
+      <h3>Metas.</h3>
+      <p>Tu percentil y tu brecha salen de las normas de banda de FRIEND 2022 (Kaminsky et al., Mayo Clin Proc 2022, <a href="https://doi.org/10.1016/j.mayocp.2021.08.020">https://doi.org/10.1016/j.mayocp.2021.08.020</a>), y la meta de estiramiento de HUNT3 (Noruega) se muestra como un estimado.</p>
+      <p class="fine"><em>Solo un estimado de investigación, no un consejo médico. Los adultos de 50 años o más deben obtener autorización médica antes de cualquier carrera a tope.</em></p>
+    </section>
+  </section>
+
+  <section class="screen" data-screen="3" data-lang="en">
+    <p class="kicker">About · 3</p>
+    <h1>What “running load” means</h1>
+    <p>Running load is the work you give those leg muscles over a week: how far, how often, and how hard, plus how you recover.</p>
+    <ol>
+      <li><strong>Most of the week is easy volume.</strong> Conversational pace (often called zone 2): you can talk in full sentences. This is the base that builds mitochondrial and aerobic capacity in the legs without burying you.</li>
+      <li><strong>One hard session.</strong> A short, honest VO2max workout — in this plan, a Norwegian 4x4 (screen 5).</li>
+      <li><strong>Progress slowly.</strong> A common running guideline is to raise weekly volume by about 10% at a time. That is a general rule of thumb, not a law of physiology, and you should hold or cut back if you feel sharp pain, unusual fatigue, or you’re sleeping poorly. <a href="https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/how-can-i-become-a-better-runner-and-avoid-injury">Mayo Clinic Health System</a>; <a href="https://www.jospt.org/doi/10.2519/jospt.2014.0506">JOSPT Perspectives for Patients, 2014</a> <span class="flag unverified">Unverified at full text · guideline only</span></li>
+    </ol>
+    <p>Why the easy/hard split matters: CRF improves with regular aerobic work, and interval work at high intensity has been shown to raise VO2max more than the same total work done only easy, in supervised studies. Easy volume is still the bulk of the week. <a href="https://doi.org/10.1249/mss.0b013e3180304570">Helgerud et al., Med Sci Sports Exerc, 2007</a> <span class="flag verified">Verified</span>; <a href="https://jamanetwork.com/journals/jama/fullarticle/1108396">Kodama et al., 2009</a> <span class="flag verified">Verified</span>; <a href="https://www.jacc.org/doi/10.1016/j.jacc.2014.04.058">Lee et al., 2014</a> <span class="flag verified">Verified</span></p>
+    <p class="take">Load only works if the easy runs stay easy and the hard session stays controlled. That is a pacing problem. PaceSetter is built for that.</p>
+  </section>
+  <section class="screen" data-screen="3" data-lang="es">
+    <p class="kicker">Acerca de · 3</p>
+    <h1>Qué significa “carga de carrera”</h1>
+    <p>La carga de carrera es el trabajo que le das a esos músculos de las piernas en una semana: cuánto, qué tan seguido, qué tan fuerte, y cómo recuperas.</p>
+    <ol>
+      <li><strong>La mayor parte de la semana es volumen suave.</strong> Ritmo de conversación (zona 2): puedes hablar en frases completas.</li>
+      <li><strong>Una sesión fuerte.</strong> Un trabajo corto de VO2máx; en este plan, un 4x4 noruego (pantalla 5).</li>
+      <li><strong>Progresa despacio.</strong> Una guía habitual es subir el volumen semanal alrededor de un 10% cada vez. Es una regla general, no una ley, y conviene mantener o bajar si hay dolor agudo, fatiga rara o duermes mal. <a href="https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/how-can-i-become-a-better-runner-and-avoid-injury">Mayo Clinic Health System</a>; <a href="https://www.jospt.org/doi/10.2519/jospt.2014.0506">JOSPT, 2014</a> <span class="flag unverified">Texto completo no verificado · solo guía</span></li>
+    </ol>
+    <p>La CRF mejora con trabajo aeróbico regular, y en estudios supervisados los intervalos intensos han subido más el VO2máx que el mismo trabajo total hecho solo suave. <a href="https://doi.org/10.1249/mss.0b013e3180304570">Helgerud et al., 2007</a> <span class="flag verified">Verificado</span>; <a href="https://jamanetwork.com/journals/jama/fullarticle/1108396">Kodama et al., 2009</a> <span class="flag verified">Verificado</span>; <a href="https://www.jacc.org/doi/10.1016/j.jacc.2014.04.058">Lee et al., 2014</a> <span class="flag verified">Verificado</span></p>
+    <p class="take">La carga solo funciona si los días suaves se quedan suaves y la sesión fuerte se mantiene controlada. PaceSetter está hecho para eso.</p>
+  </section>
+
+  <section class="screen" data-screen="4" data-lang="en">
+    <p class="kicker">About · 4</p>
+    <h1>How PaceSetter helps</h1>
+    <p>PaceSetter does not measure laboratory VO2max. It helps you run the week you planned, at the paces you meant to run. <span class="flag verified">Verified on the live app, 10 Nov 2026</span></p>
+    <ul>
+      <li><strong>Target pacing.</strong> Set a target pace (allowed range 1:30 to 60:00 per km). A pace bar sits on the run screen.</li>
+      <li><strong>NOW and AVG.</strong> Current pace and average pace are the large numbers, so you can see if an easy run is drifting too fast.</li>
+      <li><strong>Live graphs.</strong> A live-graphs panel tracks the run as it unfolds.</li>
+      <li><strong>Race report.</strong> When a run finishes, PaceSetter keeps a report with the numbers, sharing, and a Cooldown guide button.</li>
+      <li><strong>Run log.</strong> Finished runs are stored with their numbers, so week-to-week load is visible.</li>
+    </ul>
+    <p class="take">Lock an easy target for zone-2 days and hold AVG there. On the 4x4 day, set a harder target for the four-minute repeats, then drop back for the easy recoveries.</p>
+  </section>
+  <section class="screen" data-screen="4" data-lang="es">
+    <p class="kicker">Acerca de · 4</p>
+    <h1>Cómo te ayuda PaceSetter</h1>
+    <p>PaceSetter no mide el VO2máx de laboratorio. Te ayuda a correr la semana que planeaste, en los ritmos que querías. <span class="flag verified">Verificado en la app en vivo, 10 nov 2026</span></p>
+    <ul>
+      <li><strong>Ritmo objetivo.</strong> De 1:30 a 60:00 por km, con una barra de ritmo en la pantalla.</li>
+      <li><strong>NOW y AVG.</strong> Ritmo actual y promedio, en números grandes.</li>
+      <li><strong>Gráficas en vivo.</strong> Un panel sigue la carrera mientras corre.</li>
+      <li><strong>Informe de carrera.</strong> Al terminar guarda los números, se puede compartir, e incluye la guía de enfriamiento.</li>
+      <li><strong>Registro de carreras.</strong> Las carreras terminadas quedan guardadas, para ver la carga de la semana.</li>
+    </ul>
+    <p class="take">En zona 2, fija un ritmo fácil y mantén el AVG ahí. El día de 4x4, sube el ritmo en los cuatro minutos y bájalo en las recuperaciones.</p>
+  </section>
+
+  <section class="screen" data-screen="5" data-lang="en">
+    <p class="kicker">About · 5</p>
+    <h1>A simple VO2max week, and stay safe</h1>
+    <p>A starting week, not a medical protocol and not a copy of any one trial’s full dose:</p>
+    <ul>
+      <li><strong>2 or 3 easy zone-2 runs.</strong> Conversational pace. Time on your legs matters more than speed.</li>
+      <li><strong>1 Norwegian 4x4 session.</strong> Warm up easy. Then 4 repeats of 4 minutes hard, with 3 minutes of easy jogging between them. Cool down easy. In the original protocols, “hard” was about 90–95% of maximum heart rate, and recovery about 70%.</li>
+    </ul>
+    <p>In healthy, moderately trained men, 4×4-minute running at 90–95% HRmax, three days a week for 8 weeks, raised VO2max by 7.2%. <a href="https://doi.org/10.1249/mss.0b013e3180304570">Helgerud et al., 2007</a> <span class="flag verified">Verified</span>. A related trial used the same pattern three times a week for 12 weeks in older patients with stable post-heart-attack heart failure under medical care. <a href="https://www.ahajournals.org/doi/full/10.1161/CIRCULATIONAHA.106.675041">Wisløff et al., Circulation, 2007</a> <span class="flag verified">Verified · supervised clinical dose</span>. One hard session a week plus easy volume is a lighter starting pattern, not a recreation of those trials.</p>
+    <h2>Safety</h2>
+    <ul>
+      <li>This is coaching, not a diagnosis or a prescription.</li>
+      <li>If you are an older adult, are new to hard intervals, or have a heart, lung or other chronic condition, get medical clearance before you start. <a href="https://www.ahajournals.org/doi/full/10.1161/cir.0000000000000461">Ross, Blair et al., Circulation, 2016</a> <span class="flag verified">Verified as a health marker, not a clearance to jump into hard work</span></li>
+      <li>Stop for chest pain, unusual shortness of breath, dizziness, fainting, or a racing heart that does not settle with easy walking.</li>
+      <li>In Mexico, call <strong>911</strong>. <a href="https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack">American Heart Association — heart attack warning signs</a> <span class="flag partly">Standard emergency guidance · page not re-opened in this pass</span></li>
+    </ul>
+    <p class="take">Build the easy days first. Add the 4x4 when the easy pace feels repeatable. <a href="./SOURCES.md">Full source log</a>.</p>
+  </section>
+  <section class="screen" data-screen="5" data-lang="es">
+    <p class="kicker">Acerca de · 5</p>
+    <h1>Una semana simple de VO2máx, y cuida la seguridad</h1>
+    <ul>
+      <li><strong>2 o 3 carreras suaves en zona 2.</strong> Ritmo de conversación.</li>
+      <li><strong>1 sesión de 4x4 noruego.</strong> Calienta suave. Luego 4 repeticiones de 4 minutos fuertes, con 3 minutos de trote fácil. Enfría suave. En los protocolos originales, “fuerte” era cerca del 90–95% de la frecuencia cardíaca máxima.</li>
+    </ul>
+    <p>En hombres sanos, 4×4 al 90–95% de la FCmáx, tres días por semana durante 8 semanas, subió el VO2máx un 7.2%. <a href="https://doi.org/10.1249/mss.0b013e3180304570">Helgerud et al., 2007</a> <span class="flag verified">Verificado</span>. Un ensayo relacionado usó el mismo patrón bajo cuidado médico en insuficiencia cardíaca. <a href="https://www.ahajournals.org/doi/full/10.1161/CIRCULATIONAHA.106.675041">Wisløff et al., Circulation, 2007</a> <span class="flag verified">Verificado · dosis supervisada</span>. Una sesión fuerte a la semana es un inicio más ligero, no una copia de esos ensayos.</p>
+    <h2>Seguridad</h2>
+    <ul>
+      <li>Esto es entrenamiento, no un diagnóstico ni una receta.</li>
+      <li>Si eres mayor, si empiezas con intervalos, o si tienes una condición del corazón, los pulmones u otra enfermedad crónica, pide autorización médica. <a href="https://www.ahajournals.org/doi/full/10.1161/cir.0000000000000461">Ross, Blair et al., Circulation, 2016</a></li>
+      <li>Para si hay dolor en el pecho, falta de aire inusual, mareo, desmayo, o un corazón disparado que no se calma al caminar.</li>
+      <li>En México, llama al <strong>911</strong>. <a href="https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack">American Heart Association</a> <span class="flag partly">Guía de emergencia habitual</span></li>
+    </ul>
+    <p class="take">Primero afirma los días suaves. <a href="./SOURCES.md">Registro completo de fuentes</a>.</p>
+  </section>
+</main>
+<nav class="nav">
+  <button type="button" id="back" data-en="Back" data-es="Atrás">Back</button>
+  <button type="button" id="next" class="primary" data-en="Next" data-es="Siguiente">Next</button>
+</nav>
+<script src="./vo2max-proxy.cjs?v=live2154"></script>
+<script src="./runner-profile.js?v=compact055a"></script>
+<script>
+(function () {
+  function lang() {
+    try {
+      var s = localStorage.getItem("ps.lang");
+      if (s === "es" || s === "en") return s;
+    } catch (e) {}
+    return /^es/i.test(document.documentElement.lang || navigator.language || "") ? "es" : "en";
+  }
+  var current = (location.hash === "#vo2-pct" || location.hash === "#vdot-how" || location.hash === "#vdot-how-es") ? 2 : 1;
+  function paint() {
+    var l = lang();
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-screen]").forEach(function (el) {
+      el.classList.toggle("on", el.getAttribute("data-screen") === String(current) && el.getAttribute("data-lang") === l);
+    });
+    document.getElementById("step").textContent = current + " / 5";
+    document.getElementById("back").textContent = l === "es" ? "Atrás" : "Back";
+    document.getElementById("next").textContent = current === 5 ? (l === "es" ? "Listo" : "Done") : (l === "es" ? "Siguiente" : "Next");
+    highlightBand();
+    var jump = location.hash === "#vdot-how" || location.hash === "#vdot-how-es"
+      ? document.getElementById(lang() === "es" ? "vdot-how-es" : "vdot-how")
+      : (location.hash === "#vo2-pct" ? document.getElementById("vo2-pct") : null);
+    if (jump && current === 2) jump.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
+  }
+  function highlightBand() {
+    if (window.RunnerProfile) window.RunnerProfile.markPercentileTables(document);
+  }
+  document.getElementById("back").addEventListener("click", function () {
+    if (current > 1) { current -= 1; paint(); } else history.back();
+  });
+  document.getElementById("next").addEventListener("click", function () {
+    if (current < 5) { current += 1; paint(); } else location.href = "./index.html";
+  });
+  paint();
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6771322c96e69d3',t:'MTc5Njg1MTQ0Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6771322c96e69d3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

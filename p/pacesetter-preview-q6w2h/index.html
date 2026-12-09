@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <script>(function(){try{var u=new URL(location.href),t=u.searchParams.get("token");if(t){localStorage.setItem("ps.backendToken",t);u.searchParams.delete("token");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}})()</script>
+    <base href="live/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PaceSetter" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>PaceSetter GPS lab</title>
+    <meta name="description" content="VO2 Max Training coach" />
+    <script src="../gpslab-core.js?v=ec762af7"></script>
+    <script src="../gpslab.js?v=ec762af7"></script>
+    <script src="./audio-isolate.js?v=v2157"></script>
+    <script src="./pace2143.js?v=v2157"></script>
+    <script src="./ready2154.js?v=v2157"></script>
+    <script type="module" crossorigin src="./assets/index-v2157.js?v=v2157"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-1w1ueKq8.css?v=v2157">
+    <link rel="stylesheet" href="./share2131.css?v=v2157">
+    <link rel="stylesheet" href="./cooldown-guide.css?v=v2157">
+  <style>.backgym{position:absolute;top:max(10px,env(safe-area-inset-top));left:14px;z-index:5;color:#9aa4ad;font:600 14px -apple-system,Helvetica,Arial,sans-serif;text-decoration:none;padding:6px 8px}.backgym:hover{color:#fff}</style><script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed")</script><style>.embed .backgym{display:none}</style><!--lea:begin--><link rel="stylesheet" href="../vac87e26a/_agent/agent.css?v=ac87e26a"><script src="../vac87e26a/_agent/agent.js?v=ac87e26a" defer data-app="pacesetter" data-commands="agent-commands.json?v=live2155" data-menu="_menu/menu.json"></script><!--lea:end--><style id="ps-config-style">
+.ps-config{position:fixed;inset:0;z-index:92;background:#000000b8;display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.ps-config[hidden]{display:none !important}
+.ps-config-card{width:min(100%,420px);max-height:min(78dvh,720px);display:flex;flex-direction:column;background:#12161a;color:#ffd400;border:2px solid #ffd400;border-radius:16px;box-shadow:0 12px 40px #000}
+.ps-config-head{display:flex;align-items:center;gap:8px;padding:12px 12px 8px}
+.ps-config-head h2{margin:0;flex:1;font-size:18px;letter-spacing:.02em;text-transform:none}
+.ps-config-head button{width:44px;height:44px;border-radius:12px;border:2px solid #000;background:#ffd400;color:#000;font-size:28px;font-weight:900;line-height:1}
+.ps-config-body{overflow:auto;padding:0 14px 8px;-webkit-overflow-scrolling:touch}
+.ps-config-body h3{margin:12px 0 4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.ps-config-row{margin:0 0 8px;font-size:14px;line-height:1.35;color:#ffe27a}
+.ps-config-row b{color:#fff}
+.ps-config-val{font-weight:800;color:#ffd400}
+.ps-config-desc{display:block;color:#d7cc8a;font-weight:500}
+.ps-config-actions{display:flex;gap:8px;padding:8px 12px 12px}
+.ps-config-actions button{flex:1;min-height:48px;border-radius:12px;border:2px solid #000;background:#ffd400;color:#000;font-size:16px;font-weight:900}
+</style>
+  <style id="ps-gear-fix">
+/* The enlarge-average control (the yellow ⤢) is pulled 31px above the AVG card,
+   into the same corner as the fixed settings gear. On a phone that covers the gear
+   after the layout settles. Keep the control inside the card so the gear stays visible and tappable. */
+#avg-enlarge{top:4px !important;right:8px !important}
+#settings-btn{z-index:80}
+</style>
+<style id="ps-notes-fix">.notice,.note-bar{pointer-events:none}.note-bar button{pointer-events:auto}#ps-ready{position:fixed;inset:0;z-index:220;background:rgba(22,58,95,.46);display:flex;align-items:flex-end;justify-content:center;padding:12px}#ps-ready[hidden]{display:none}.ps-ready-card{position:relative;width:min(100%,420px);background:#fff;color:#163A5F;border-radius:16px;padding:16px 16px 18px;font:16px/1.4 "Roboto Flex",Roboto,sans-serif}.ps-ready-card h1{margin:0 0 8px;font-family:"Inria Serif",Georgia,serif;font-size:28px}.ps-ready-card ol{list-style:none;margin:12px 0;padding:0}.ps-ready-card li{display:flex;align-items:center;gap:8px;min-height:44px;border-top:1px solid rgba(22,58,95,.12)}.ps-ready-card li b{flex:1}.ps-ready-card .st.ok{color:#1a7631}.ps-ready-card .st.skip{color:#7a5600}.ps-ready-card button{min-height:44px;border-radius:10px;border:2px solid #163A5F;background:#fff;color:#163A5F;font:700 15px/1 inherit;padding:0 12px}.ps-ready-card [data-anyway]{width:100%;margin-top:8px;background:#ffd400;border-color:#163A5F;color:#111}.ps-ready-x{position:absolute;top:6px;right:6px;width:36px;height:36px;min-height:36px;padding:0;border:0;background:transparent;color:#163A5F;font:700 26px/1 inherit;touch-action:manipulation}</style>
+</head>
+  <body>
+    <main id="app">
+      <a id="backgym" class="backgym" href="https://onvalidation.com/p/gymboss/">‹ GymBoss</a>
+      <canvas id="viz" class="viz" hidden aria-hidden="true"></canvas>
+      <div id="racebar" class="racebar">
+        <div class="race-line"><span id="race-km" class="race-km">0.00 / 3 km</span><span id="race-state" class="race-state">READY</span></div>
+        <div class="race-track" aria-hidden="true"><div id="race-fill" class="race-fill"></div></div>
+      </div>
+      <div id="kmbar" class="kmbar" role="img" aria-label="Distance" hidden>
+        <div class="kmbar-text" id="kmbar-text"></div>
+        <div class="kmbar-track" id="kmbar-track" aria-hidden="true"><div class="kmbar-fill" id="kmbar-fill"></div><span id="kmbar-mark" class="kmbar-mark" hidden><span id="kmbar-mark-m" class="kmbar-mark-m"></span></span></div>
+      </div>
+      <div class="stage" id="stage">
+      <section id="readout" class="readout" aria-live="off">
+        <div class="metric metric-now">
+          <div class="label" id="lbl-now" data-i18n="off">NOW</div>
+          <div id="pace-now" class="num">--:--</div>
+          <div id="pace-delta" class="delta"></div>
+        </div>
+        <div class="metric metric-avg">
+          <button id="avg-enlarge" class="avg-enlarge on" type="button" aria-label="Enlarge average" aria-pressed="true"><span aria-hidden="true">&#x2922;</span></button>
+          <button id="btn-view" class="avg-enlarge view-toggle" type="button" aria-controls="mapwrap" aria-label="Show the map" title="Map / Pace"><span aria-hidden="true"></span></button>
+          <div class="label" id="lbl-avg" data-i18n="off">AVG</div>
+          <div id="pace-avg" class="num">--:--</div>
+          <div id="pace-race" class="pace-race" hidden></div>
+        </div>
+      </section>
+      <div id="mapwrap" class="mapwrap">
+        <div id="pacebar" class="pacebar" data-noswipe>
+          <button id="pb-grip" class="pb-grip" type="button" aria-label="Move the pace bar up or down (drag, or use the arrow keys)"><i></i></button>
+          <div class="pb-track" data-neutral="1" role="img" aria-label="Pace bar: waiting for pace">
+            <div id="pb-fill" class="pb-fill"></div>
+            <span id="pb-tick" class="pb-tick" aria-hidden="true"></span>
+            <span id="pb-target" class="pb-target" aria-hidden="true">-:--</span>
+            <span id="pb-avg" class="pb-avg" aria-hidden="true">-:--</span>
+          </div>
+        </div>
+        <canvas id="map" class="map" data-noswipe aria-label="Map of your run. Drag to move, pinch to zoom."></canvas>
+        <div class="mapctl" data-noswipe>
+          <button id="map-sat" class="mc mc-sat" type="button" aria-pressed="false" aria-label="Normal map. Tap for satellite."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 9 9l4 6 2-3 6 6z" fill="currentColor"/><circle cx="17" cy="7" r="2.2" fill="currentColor"/></svg><span class="cap">SAT</span></button>
+          <button id="map-zin" class="mc mc-z" type="button" aria-label="Zoom in">+</button>
+          <button id="map-zout" class="mc mc-z" type="button" aria-label="Zoom out">&minus;</button>
+          <button id="map-mode" class="mc mc-mode" type="button" data-mode="north" aria-label="North up. Tap for direction of travel up."><svg class="rose" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 17 13H7z" fill="#ff453a"/><path d="M12 22 7 13h10z" fill="currentColor"/></svg><span class="cap">N-UP</span></button>
+          <button id="map-fit" class="mc mc-fit" type="button" aria-label="Show the whole route again" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+        </div>
+        <div id="map-notice" class="map-notice" role="status" hidden></div>
+        <button id="map-routeclose" class="map-routeclose" type="button" data-noswipe hidden>&#x2715; Last route</button>
+        <span id="map-badge" class="map-badge" role="status" hidden></span>
+        <div id="finish-chip" class="finish-chip" role="status" hidden></div>
+      </div>
+      </div>
+      <div id="tm-bar" class="tm-bar" hidden>
+        <button id="tm-minus" type="button" class="tm-btn" aria-label="Slower">&minus;</button>
+        <div class="tm-mid"><div class="tm-row"><output id="tm-speed" class="tm-speed" data-i18n="off" aria-live="off">--.-</output><span id="tm-unit" class="tm-unit" data-i18n="off">km/h</span><span id="tm-pace" class="tm-pace" data-i18n="off"></span></div>
+          <div class="tm-row2"><span id="tm-est" class="tm-est" data-i18n="off" hidden>estimated</span><span id="tm-src" class="tm-src" data-i18n="off"></span><button id="tm-auto" type="button" class="tm-auto" hidden data-i18n="off">&#8634; AUTO</button></div></div>
+        <button id="tm-plus" type="button" class="tm-btn" aria-label="Faster">+</button>
+      </div>
+      <div id="fs-bars-hint" class="fs-bars-hint" role="note" hidden><span id="fs-bars-text" class="fbh-t"></span><button id="fs-bars-x" class="fbh-x" type="button" aria-label="Dismiss this tip">&times;</button></div>
+      <div id="safety-banner" class="safety-banner" role="alert" aria-live="assertive" hidden></div>
+      <div id="ps-startfoot" class="ps-startfoot">
+      <div id="fs-hint" class="fs-hint" aria-hidden="true" hidden>Double-tap AVG to start</div>
+      <div id="credit" class="credit" hidden>Recording: John Harrison, CC BY-SA 4.0</div>
+      <div id="status" class="status" role="status">IDLE</div>
+      <div id="sysline" class="sysline">
+        <span id="up-text" class="up-text">All saved</span>
+        <button id="up-btn" class="up-btn" type="button" hidden>Send now</button>
+        <span id="off-badge" class="off-badge"></span>
+      </div>
+      <!-- v2.1.24 (pt1136u): the inline command box (text field, Enter = send) was removed; typing and Send live in the RunningMan swipe panel. -->
+      <!-- pt1139u: PaceSetter's own 🎤 mic is gone from the main screen; voice lives in the RunningMan panel (its mic) -->
+      <button id="music-hint" class="music-hint" type="button" hidden>&#9835; Tap to start music</button>
+      <button id="mic-hint" class="music-hint mic-hint" type="button" hidden></button>
+      <button id="sound-blocked" class="sound-blocked" type="button" hidden></button>
+      <button id="motion-chip" class="motion-chip" type="button" data-noswipe data-motion-ctl hidden><i class="live-dot live-dot-mv" aria-hidden="true"></i><b id="motion-chip-lab" data-i18n="off">CADENCE</b><span id="motion-chip-val" data-i18n="off"></span></button>
+      <div id="ctlrow" class="ctlrow">
+        <button id="btn-run" class="btn-run" type="button">&#9654; START</button>
+        <button id="btn-fs" class="btn-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+      </div>
+      <button id="fs-exit" class="fs-exit" type="button" aria-label="Exit full screen" title="Exit full screen" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </main>
+    <footer id="ps-outfoot" class="ps-outfoot">
+      <div class="ps-outby">GymBoss by LongevityAthlete</div>
+      <div id="app-ver" class="app-ver" aria-label="App version">GymBoss · PaceSetter v2.1.57 · build 20261114.2157</div>
+    </footer>
+    <button id="mic-dot" class="mic-dot" type="button" data-mic="ready" aria-label="Microphone" hidden>&#9679; MIC</button>
+    <section id="live-panel" class="live-panel" hidden aria-label="Live graphs" role="group">
+      <div class="live-labs" data-motion-ctl data-noswipe>
+        <div class="live-lab live-lab-br"><i class="live-dot live-dot-br" aria-hidden="true"></i><b id="live-br-lab"></b><span id="live-br-val"></span></div>
+        <button id="live-mv-btn" type="button" class="live-lab live-lab-mv live-mv-btn" data-noswipe data-motion-ctl><i class="live-dot live-dot-mv" aria-hidden="true"></i><b id="live-mv-lab"></b><span id="live-mv-val"></span></button>
+      </div>
+      <div class="live-plot"><canvas id="live-mv" class="live-cv" role="img"></canvas><canvas id="live-br" class="live-cv live-cv-line" role="img"></canvas></div>
+    </section>
+    <div id="race-ctl" class="race-ctl" role="dialog" aria-label="Race length" hidden>
+      <div class="rc-head"><span id="rc-title" class="rc-title">Race length</span><span id="rc-note" class="rc-note" aria-live="polite"></span></div>
+      <div class="rc-row">
+        <button id="rc-m5" class="rc-b" type="button">&minus;0.5</button><button id="rc-m1" class="rc-b rc-fine" type="button">&minus;0.1</button>
+        <output id="rc-val" class="rc-val" aria-live="polite">3 km</output>
+        <button id="rc-p1" class="rc-b rc-fine" type="button">+0.1</button><button id="rc-p5" class="rc-b" type="button">+0.5</button>
+      </div>
+      <button id="rc-done" class="rc-done" type="button">Done</button>
+    </div>
+    <button id="settings-btn" class="settings-btn" type="button" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-panel">&#9881;</button>
+    <section id="settings-panel" class="settings-panel" role="dialog" aria-label="Settings" hidden>
+      <h2 data-sec="race">Race</h2>
+      <div class="srow"><label class="sname" for="set-race">Race length</label><output id="set-race-val">3 km</output>
+        <input id="set-race" type="range" min="0.1" max="12" step="0.1" value="3" /></div>
+      <label class="srow srow-toggle"><span class="sname">No limit (run until you finish)</span>
+        <input id="set-race-nolimit" type="checkbox" /></label>
+      <p id="set-race-note" class="spreview" aria-live="polite"></p>
+      <div class="srow srow-pace"><label class="sname" for="set-pace">Target pace</label><output id="set-pace-val">5:30 /km</output>
+        <div class="pacefield"><button id="set-pace-minus" type="button" aria-label="5 seconds per kilometer faster">&minus;5 s</button><input id="set-pace" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="10" value="5:30" aria-label="Target pace, minutes and seconds per kilometer" /><button id="set-pace-plus" type="button" aria-label="5 seconds per kilometer slower">+5 s</button></div></div>
+      <p id="set-pace-limits" class="spreview small">Allowed: from 1:30 to 60:00 per km.</p>
+      <p id="set-pace-note" class="spreview small" aria-live="polite"></p>
+      <label class="srow srow-toggle"><span class="sname">Blink current pace</span>
+        <input id="set-blink" type="checkbox" checked /></label>
+      <label class="srow srow-toggle"><span class="sname">On-target cue</span>
+        <input id="set-ontarget-cue" type="checkbox" checked /></label>
+      <p class="spreview small">On by default. While your pace stays within 4 seconds per kilometre of the target, a short buzz (or a soft tick on iPhone) repeats about every 2 seconds. It stays quiet for the first 30 seconds and stops as soon as you leave that window.</p>
+      <h2 class="ssect" data-sec="look">Config</h2>
+      <div class="srow"><span class="sname" id="units-lbl">Pace and distance</span></div>
+      <div class="seg" id="units-seg" role="radiogroup" aria-labelledby="units-lbl">
+        <button type="button" role="radio" aria-checked="true" data-units="metric">Metric (min/km, km)</button>
+        <button type="button" role="radio" aria-checked="false" data-units="imperial">Imperial (min/mi, miles)</button>
+        <button type="button" role="radio" aria-checked="false" data-units="mph">Imperial speed (mph)</button>
+      </div>
+      <p id="units-note" class="spreview small" aria-live="polite">Metric is the default. Saved as your default. Say &ldquo;use miles&rdquo; or &ldquo;use kilometers&rdquo; any time.</p>
+      <div class="seg" id="lang-seg" role="radiogroup" aria-label="Language / Idioma">
+        <button type="button" role="radio" aria-checked="true" data-lang="auto">Auto (phone)</button>
+        <button type="button" role="radio" aria-checked="false" data-lang="en" data-i18n="off">English</button>
+        <button type="button" role="radio" aria-checked="false" data-lang="es" data-i18n="off">Español</button>
+      </div>
+      <p id="lang-note" class="spreview small" aria-live="polite">Auto follows your phone. Your choice here is saved. Commands work in English or Spanish.</p>
+      <h3 class="ssub">Number size and opacity</h3>
+      <div class="srow srow-avg"><label class="sname" for="set-avg">Average number size</label><output id="set-avg-val">82%</output>
+        <input id="set-avg" type="range" min="40" max="100" step="1" />
+        <div class="avg-default"><span id="set-avg-mark" class="avg-mark" aria-hidden="true"></span><span id="set-avg-default">Default: Fill width</span></div></div>
+      <div class="srow"><label class="sname" for="set-numop">Number opacity</label><output id="set-numop-val">80%</output>
+        <input id="set-numop" type="range" min="50" max="100" step="5" value="80" aria-valuetext="80%" /></div>
+      <p class="spreview small">How solid the big AVG and NOW digits are while the music visualizer (the lit score) runs behind them: lower = more of the lights show through, 100% = solid. Default 80%.</p>
+      <div class="seg" id="bg-seg" role="radiogroup" aria-label="Background colour"></div>
+      <p id="bg-note" class="spreview small" aria-live="polite">White is the default: the clearest in sun glare. Try Yellow, Sand or Sky blue if white is too bright.</p>
+      <label class="srow srow-toggle"><span class="sname" id="cap-name">Screenshots and music snippets</span><input id="set-capture" type="checkbox" checked /></label>
+      <div class="srow"><label class="sname" for="set-capture-m">Screenshot every</label><output id="set-capture-val">500 m</output>
+        <input id="set-capture-m" type="range" min="0" max="5" step="1" value="5" aria-valuetext="500 m" /></div>
+      <p id="cap-note" class="spreview small">On by default. A picture of the run screen is saved at the distance above (100–500 m, or Off). A few seconds of the song are saved each kilometre so a dropout can be heard later. Both stay on this phone with the run, are kept for 3 days after they upload, and go out with the data queue.</p>
+      <h2 class="ssect" data-sec="musicviz">Music</h2>
+      <label class="srow srow-toggle"><span class="sname">Music while running</span><input id="set-music-on" type="checkbox" checked /></label>
+      <div class="srow"><span class="sname" id="viz-label">Visualization</span></div>
+      <div class="seg" id="viz-seg" role="radiogroup" aria-labelledby="viz-label"></div>
+      <p id="viz-note" class="spreview small" aria-live="polite"></p>
+      <label class="srow srow-toggle"><span class="sname">Show note name</span><input id="set-viznote" type="checkbox" /></label>
+      <div class="srow"><span class="sname" id="parts-label">Parts shown on the sheet-music LEDs</span></div>
+      <div class="seg" id="parts-seg" role="radiogroup" aria-labelledby="parts-label"></div>
+      <ul id="parts-list" class="partslist" aria-label="Rows of the sheet-music LEDs"></ul>
+      <p id="parts-note" class="spreview small" aria-live="polite"></p>
+      <p id="set-music-note" class="spreview small" aria-live="polite">Music and the visualization are on by default. The music starts with your first tap (START, the screen or the mic).</p>
+      <h3 class="ssub">Music tempo</h3>
+      <label class="srow srow-toggle"><span class="sname">Tempo follows my pace</span><input id="set-tempo-follow" type="checkbox" /></label>
+      <p class="spreview small" id="set-tempo-note">Off in this preview. The song plays at its own tempo. Run-speed coupling stays at zero until the music chop is gone.</p>
+      <label class="srow"><span class="sname">On-target window</span><output id="set-onTarget-val">±2 s</output>
+        <input id="set-onTarget" type="range" min="1" max="5" step="0.5" /></label>
+      <label class="srow"><span class="sname">Slowdown per second of gap</span><output id="set-slow-val">0 %/s</output>
+        <input id="set-slow" type="range" min="0" max="5" step="0.1" /></label>
+      <label class="srow"><span class="sname">Slowest tempo (floor)</span><output id="set-floor-val">85%</output>
+        <input id="set-floor" type="range" min="40" max="90" step="1" /></label>
+      <p id="set-preview" class="spreview" aria-live="polite"></p>
+      <h3 class="ssub">Music tracks &amp; offline music</h3>
+      <p class="spreview small" id="set-tracks-intro">Pick the track that plays. Only the tracks you pick are downloaded (Vivaldi Winter comes with the app); downloaded tracks play offline.</p>
+      <ul id="set-tracks" class="tracklist" aria-label="Music tracks"></ul>
+      <p id="set-off-line" class="spreview" aria-live="polite"></p>
+      <div class="sactions"><button id="set-off-btn" type="button">Download music for offline</button></div>
+      <p id="set-off-credit" class="spreview small"></p>
+      <h2 class="ssect" data-sec="treadmill">Treadmill</h2>
+      <label class="srow srow-toggle"><span class="sname">Treadmill mode (no GPS, no map)</span><input id="set-tm" type="checkbox" /></label>
+      <p id="tm-mode-note" class="spreview small" aria-live="polite" hidden></p>
+      <p class="spreview small">Off by default. When on, location is never requested and there is no map; the pace comes from the belt speed you set, your step cadence or a Bluetooth treadmill. Reminders, targets and the run log work as usual.</p>
+      <div class="srow"><span class="sname" id="tm-src-lbl">Speed source</span></div>
+      <div class="seg" id="tm-src-seg" role="radiogroup" aria-labelledby="tm-src-lbl">
+        <button type="button" role="radio" aria-checked="true" data-tmsrc="manual">Manual</button>
+        <button type="button" role="radio" aria-checked="false" data-tmsrc="cadence">Cadence</button>
+        <button type="button" role="radio" aria-checked="false" data-tmsrc="bluetooth">Bluetooth (FTMS)</button>
+        <button type="button" role="radio" aria-checked="false" data-tmsrc="auto">Auto</button>
+      </div>
+      <p id="tm-src-note" class="spreview small" aria-live="polite"></p>
+      <p id="tm-bt-line" class="spreview" aria-live="polite"></p>
+      <div class="sactions"><button id="tm-bt-pair" type="button">Pair treadmill</button><button id="tm-bt-off" type="button" hidden>Disconnect</button></div>
+      <p id="tm-stride-line" class="spreview" aria-live="polite"></p>
+      <div class="sactions"><button id="tm-stride-reset" type="button" hidden>Reset stride</button></div>
+      <p id="tm-motion-line" class="spreview small" aria-live="polite" hidden></p>
+      <div class="sactions"><button id="tm-motion-enable" type="button" hidden>Enable motion sensor</button></div>
+      <p class="spreview small">Privacy: only the derived numbers (speed, cadence) are saved and uploaded with your run rows, never raw sensor data. Cadence speed is an estimate: it depends on calibrating your stride and on where the phone is carried (armband or pocket works best).</p>
+      <h2 class="ssect" data-sec="reminders">Reminders</h2>
+      <div class="srow"><label class="sname" for="set-remind">Distance reminders</label><output id="set-remind-val">every 500 m</output>
+        <input id="set-remind" type="range" min="0" max="5" step="1" value="4" aria-valuetext="every 500 m" /></div>
+      <p id="set-remind-note" class="spreview" aria-live="polite"></p>
+      <div class="sactions"><button id="set-remind-test" type="button">Hear a sample</button></div>
+      <div class="srow"><label class="sname" for="set-cd">Start countdown</label><output id="set-cd-val">3 s</output>
+        <input id="set-cd" type="range" min="0" max="15" step="1" value="3" aria-valuetext="3 s" /></div>
+      <label class="srow"><span class="sname">Countdown sound</span>
+        <select id="set-cd-snd"><option value="voice">Voice numbers</option><option value="beep">Beeps</option><option value="off">Silent</option></select></label>
+      <p class="spreview small">After START, a double-tap on AVG, or the voice command &ldquo;start&rdquo;, the ring waits while cadence and breathing are checked and switched on, then counts 3-2-1. The run starts when the ring finishes. Tap the ring to cancel.</p>
+      <h2 class="ssect" data-sec="autopause">Auto-pause</h2>
+      <label class="srow srow-toggle"><span class="sname">Pause when I stop, resume when I run</span>
+        <input id="set-ap" type="checkbox" /></label>
+      <label class="srow srow-toggle"><span class="sname">Use the motion sensor (steps)</span>
+        <input id="set-motion-on" type="checkbox" checked /></label>
+      <p id="set-motion-line" class="spreview" aria-live="polite">Motion sensor: off</p>
+      <canvas id="scope" class="scope" width="320" height="56" aria-label="Live accelerometer trace"></canvas>
+      <p class="spreview small">Privacy: only numbers derived from the sensor (step cadence and movement intensity) are saved and uploaded with your run rows; raw accelerometer data stays on the phone.</p>
+      <div class="sactions"><button id="set-motion-enable" type="button">Enable motion sensor</button></div>
+      <h2 class="ssect" data-sec="breath">Breathing (microphone)</h2>
+      <p class="spreview small" id="set-breath-why" hidden></p>
+      <p class="spreview small">On by default on outdoor runs with the phone speaker or wired earphones. Off by default on the treadmill and when Bluetooth earbuds are connected: an open microphone switches Bluetooth earbuds (AirPods, Powerbeats…) into call mode, which makes music sound thin or warbly and can make iPhone pause it. When on, the microphone listens (the phone asks permission when you tap START; if you say no, breathing columns stay blank and the run is unaffected) to your breathing while you run. Only breathing rate and intensity are saved: audio is never recorded or uploaded. A red MIC badge shows whenever it is open; it is closed while paused.</p>
+      <label class="srow srow-toggle"><span class="sname">Log my breathing</span>
+        <input id="set-breath" type="checkbox" checked /></label>
+      <p id="set-breath-line" class="spreview" aria-live="polite"></p>
+      <div id="breath-adv" hidden>
+        <div class="srow"><label class="sname" for="set-gain">Microphone gain</label><output id="set-gain-val">20 dB</output>
+          <input id="set-gain" type="range" min="0" max="40" step="1" /></div>
+        <label class="srow srow-toggle"><span class="sname">Auto gain</span><input id="set-gain-auto" type="checkbox" checked /></label>
+        <canvas id="bscope" class="scope" width="320" height="56" aria-label="Live breathing trace"></canvas>
+        <p id="set-breath-read" class="spreview" aria-live="off"></p>
+      </div>
+      <h2 class="ssect" data-sec="sound">Sound check</h2>
+      <p class="spreview small" id="snd-intro">If the music or the voice cues are silent on your phone: tap Test sound and read the lines below (Copy sends them to the clipboard so you can paste them to us).</p>
+      <div class="sactions"><button id="snd-test" type="button">Test sound</button><button id="snd-copy" type="button">Copy</button></div>
+      <p class="spreview small snd-hint" id="snd-hint"><strong>If you hear nothing: flip the silent switch off (orange showing = silent) and tap Test sound.</strong></p>
+      <pre id="snd-status" class="snd-status" aria-live="polite"></pre>
+      <h3 class="ssub">Music test</h3>
+      <p class="spreview small" id="mt-intro">Finds what makes the music choppy or silent. Saves your settings, then turns everything off (tempo locked at 100%, no visualization, no breathing mic, no voice cues, reminders or countdown, no motion sensor, Manual treadmill speed) and turns one thing back on per step. Run a minute or two per step and rate how the music sounds. Results go to your run notes.</p>
+      <div class="sactions"><button id="mt-start" type="button">Music test</button><button id="mt-restore" type="button" hidden>Restore my settings</button></div>
+      <div id="mt-panel" class="mtpanel" hidden>
+        <p id="mt-step" class="spreview" aria-live="polite"></p>
+        <p id="mt-how" class="spreview small"></p>
+        <p id="mt-auto" class="spreview small" aria-live="polite"></p>
+        <div class="sactions mt-rate" id="mt-rate">
+          <button type="button" data-rate="smooth">Smooth</button><button type="button" data-rate="choppy">Choppy</button>
+          <button type="button" data-rate="warbly">Warbly</button><button type="button" data-rate="silent">Silent</button>
+        </div>
+      </div>
+      <pre id="mt-results" class="snd-status" aria-live="polite" hidden></pre>
+      <h2 class="ssect" data-sec="data">Data</h2>
+      <div class="srow"><label class="sname" for="set-rowint">Data row interval</label><output id="set-rowint-val">every 1 s</output>
+        <input id="set-rowint" type="range" min="0" max="3" step="1" value="0" aria-valuetext="every 1 s" /></div>
+      <p id="set-rowint-note" class="spreview">One row of position, pace and distance every N seconds while running. Faster = more detail and more data; slower = fewer rows. Applies from the next row.</p>
+      <div class="sactions"><button id="set-up-send" type="button">Send now</button></div>
+      <p id="set-up-line" class="spreview" aria-live="polite">All saved</p>
+      <div id="sendlog-runs" class="sendlog-runs" aria-live="polite"></div>
+      <p id="sendlog-sum" class="spreview" aria-live="polite"></p>
+      <div id="sendlog-list" class="sendlog-wrap" role="region" aria-label="Data send log"></div>
+      <h3 class="ssub">Voice notes</h3>
+      <p class="spreview small" id="notes-intro">Notes are saved on the run: from this report, or from the RunningMan panel (“note …” or “take a note”). Nothing else you say while a note is recording is a command. Tap Save note to keep it, or it stops at 5 minutes.</p>
+      <div class="sactions"><button id="notes-copy" type="button">Copy all</button></div>
+      <ul id="notes-list" class="notes-list"></ul>
+      <h2 class="ssect" data-sec="runlog">Run log</h2>
+      <p id="runlog-sum" class="spreview small" aria-live="polite"></p>
+      <p id="runlog-audio" class="spreview small" aria-live="polite"></p>
+      <ul id="runlog-list" class="runlog-list"></ul>
+      <h2 class="ssect" data-sec="offmap">Offline map</h2>
+      <p id="set-map-line" class="spreview" aria-live="polite">No offline map saved.</p>
+      <canvas id="set-map-picker" class="mappick" aria-label="Choose the map area: drag to move, pinch or use the buttons to zoom" hidden></canvas>
+      <div id="set-map-zoom" class="sactions" hidden><button id="set-map-zout" type="button" aria-label="Zoom out">&minus;</button><button id="set-map-zin" type="button" aria-label="Zoom in">+</button><button id="set-map-whole" type="button">Whole Tulum area</button></div>
+      <p id="set-map-size" class="spreview" aria-live="polite" hidden></p>
+      <div id="set-map-prog" class="mapprog" role="progressbar" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+      <div class="sactions"><button id="set-map-pick" type="button">Choose area to download</button><button id="set-map-dl" type="button" hidden>Download</button><button id="set-map-redl" type="button" hidden>Re-download</button><button id="set-map-cancel" type="button" hidden>Cancel</button><button id="set-map-del" type="button" hidden>Delete</button></div>
+      <p id="set-map-note" class="spreview small">Whole Tulum area (Tulum town, hotel zone, Aldea Zama, La Veleta, Region 15, to Akumal) is about 2 MB. Saved on this phone; the run map never uses the network. Map data &copy; OpenStreetMap contributors (ODbL), Protomaps.</p>
+      <label class="srow srow-toggle"><span class="sname">Save route</span><input id="set-saveroute" type="checkbox" checked /></label>
+      <p id="set-route-line" class="spreview" aria-live="polite">No saved route yet.</p>
+      <div class="sactions"><button id="set-route-view" type="button" hidden>View last route</button><button id="set-route-gpx" type="button" hidden>Export GPX</button></div>
+      <p id="set-sat-note" class="spreview small">Save route (on by default) keeps each run's GPS track on this phone. On the run map: SAT = satellite (needs internet, never saved offline; the offline map is vector only), + / &minus; zoom, one finger moves, two fingers pinch, the compass button cycles north up / direction up / compass up. Satellite imagery: EOxCloudless Sentinel-2 (2016) by EOX IT Services GmbH, CC BY 4.0 (contains modified Copernicus Sentinel data 2016 &amp; 2017).</p>
+      <h2 class="ssect" data-sec="ai">AI agent</h2>
+      <label class="srow srow-select"><span class="sname">Account</span>
+        <select id="set-account"><option value="longevity">LongevityExplorer</option><option value="own">Your own agent</option></select></label>
+      <p id="set-ai-line" class="spreview set-ai-line"><span id="ai-src" title="Which reader answered the last command">AI: Local</span> &middot; <span id="ai-tokens" aria-label="Token usage">Tokens 0 / 100,000</span></p>
+      <p id="set-tokens-line" class="spreview" aria-live="polite"></p>
+      <div class="srow"><label class="sname" for="set-tokenlimit">Token limit (per month)</label><output id="set-tokenlimit-val">100,000</output>
+        <input id="set-tokenlimit" type="range" min="1000" max="100000" step="1000" />
+        <input id="set-tokenlimit-num" class="num-field" type="number" inputmode="numeric" min="1000" step="1000" aria-label="Token limit, exact number" />
+        <div id="set-tokenceil" class="avg-default"></div></div>
+      <div class="sactions"><button id="set-tokenreset" type="button">Reset counter</button></div>
+      <details id="set-own" class="own">
+        <summary>Your own agent (Grok Bot or any provider)</summary>
+        <label class="srow srow-select"><span class="sname">Type</span>
+          <select id="own-type"><option value="grokbot">Grok Bot (webhook)</option><option value="openai-compatible">OpenAI-compatible</option><option value="webhook">Generic webhook</option></select></label>
+        <label class="field"><span class="sname">URL (https)</span><input id="own-url" type="url" inputmode="url" autocomplete="off" placeholder="https://…" /></label>
+        <label class="field" id="own-model-row"><span class="sname">Model</span><input id="own-model" type="text" autocomplete="off" placeholder="e.g. gpt-4o-mini" /></label>
+        <label class="field"><span class="sname">Key (never shown or spoken)</span><input id="own-key" type="password" autocomplete="off" placeholder="" /></label>
+        <p id="own-status" class="spreview" aria-live="polite"></p>
+        <div class="sactions"><button id="own-save" type="button">Save</button><button id="own-forget" type="button">Forget</button></div>
+      </details>
+      <h2 class="ssect" data-sec="about">About</h2>
+      <a id="menu-vo2proxy" class="about-vo2 about-proxy" href="./vo2-proxy.html"><span class="en">VO2 Max Proxy</span><span class="es">Proxy VO2 Max</span></a>
+      <p id="about-ver" class="spreview about-ver"></p>
+      <a id="about-runner" class="about-vo2 about-runner" href="./runner.html"><span class="en">Runner profile</span><span class="es">Perfil de corredor</span></a>
+      <a id="about-vo2" class="about-vo2" href="./vo2max.html"><span class="en">Why running load matters for longevity</span><span class="es">Por qué la carga de carrera importa para la longevidad</span></a>
+      <a id="about-vdot" class="about-vo2" href="./vo2max.html#vdot-how"><span class="en">How PaceSetter estimates your VO2max (Jack Daniels' VDOT)</span><span class="es">Cómo PaceSetter estima tu VO2max (el VDOT de Jack Daniels)</span></a>
+      <style>
+        .about-vo2{display:flex;align-items:center;min-height:44px;margin:8px 0 4px;padding:10px 12px;border-radius:12px;border:2px solid #ffd400;background:transparent;color:#ffd400;font:700 15px/1.3 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;text-decoration:none}
+        .about-vo2 .es{display:none}
+        html[lang="es"] .about-vo2 .en{display:none}
+        html[lang="es"] .about-vo2 .es{display:inline}
+        .about-runner,.about-proxy{border-color:#61CE70;background:#163A5F;color:#fff}
+      </style>
+      <div class="sactions sfoot"><button id="set-reset" type="button">Reset to defaults</button><button id="set-close" type="button">Close</button></div>
+    </section>
+    <section id="ps-config-summary" class="ps-config" role="dialog" aria-modal="true" aria-labelledby="ps-config-title" hidden>
+      <div class="ps-config-card">
+        <div class="ps-config-head"><h2 id="ps-config-title">Current configuration</h2><button id="ps-config-x" type="button" aria-label="Close">×</button></div>
+        <div id="ps-config-body" class="ps-config-body"></div>
+        <div class="ps-config-actions"><button id="ps-config-read" type="button">Read aloud</button><button id="ps-config-close" type="button">Close</button></div>
+      </div>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <!-- v2.1.24 (pt1136u): the old built-in Agent panel (text box + Speak + Send) was removed; the swipe opens the RunningMan panel. -->
+    <div id="countdown" class="countdown" role="dialog" aria-label="Start countdown" data-n="3" hidden>
+      <button id="cd-ring" class="cd-ring" type="button" aria-label="Starting soon. Tap to cancel.">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle class="cd-track" cx="100" cy="100" r="88"></circle><circle id="cd-arc" class="cd-arc" cx="100" cy="100" r="88"></circle></svg>
+        <span id="cd-num" class="cd-num">3</span>
+      </button>
+      <p class="cd-sub">Starting&hellip; tap the ring to cancel</p>
+    </div>
+    <link rel="stylesheet" href="./runner-profile.css?v=compact055a">
+    <script src="./vo2max-proxy.js?v=v2157"></script>
+    <script src="./runner-profile.js?v=compact055a"></script>
+    <script src="./ontarget2155.js?v=v2157"></script>
+    <script src="./music2155.js?v=v2157"></script>
+    <script src="./racepace2155.js?v=v2157"></script>
+    <script type="module" src="./share2131.js?v=v2157"></script>
+  </body>
+</html>

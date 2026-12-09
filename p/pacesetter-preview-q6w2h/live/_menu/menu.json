@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "_doc": "Live floating menu. Seven items: Gallery Hub, Ranking Hub, Experience Hub, Concierge Bot, GymBoss, Marketing Boss, and LongevityExplorer. Kaabin Tower C, the A1 gallery, and the long-term gallery are cards on the Gallery Hub. Ranking Tulúm and Perks are reached from the Ranking Hub. Curated Cenote Trip and Yoga Experiences are cards on the Experience Hub.",
+  "profiles": {
+    "live": {
+      "base": "/",
+      "show_unreleased": false
+    }
+  },
+  "live_show_unreleased": false,
+  "title": {
+    "en": "Menu",
+    "es": "Menú"
+  },
+  "close": {
+    "en": "Close menu",
+    "es": "Cerrar menú"
+  },
+  "current": {
+    "en": "You are here",
+    "es": "Estás aquí"
+  },
+  "entries": [
+    {
+      "id": "gallery-hub",
+      "label": {
+        "en": "Gallery Hub",
+        "es": "Hub de galerías"
+      },
+      "live": "/p/kaabin-gallery-hub/",
+      "released": true
+    },
+    {
+      "id": "ranking-hub",
+      "label": {
+        "en": "Ranking Hub",
+        "es": "Hub de Ranking"
+      },
+      "live": "/p/kaabin-a1-lkex58gsao60/ranking/",
+      "released": true
+    },
+    {
+      "id": "experience-hub",
+      "label": {
+        "en": "Experience Hub",
+        "es": "Hub de experiencias"
+      },
+      "live": "/p/kaabin-experience-hub/",
+      "released": true
+    },
+    {
+      "id": "concierge-bot",
+      "label": {
+        "en": "Concierge Bot",
+        "es": "Concierge Bot"
+      },
+      "live": "/p/concierge-bot/",
+      "released": true
+    },
+    {
+      "id": "gymboss",
+      "label": {
+        "en": "GymBoss",
+        "es": "GymBoss"
+      },
+      "live": "/p/gymboss/",
+      "released": true
+    },
+    {
+      "id": "marketing-boss",
+      "label": {
+        "en": "Marketing Boss",
+        "es": "Marketing Boss"
+      },
+      "live": "/p/marketing-boss/",
+      "released": true
+    },
+    {
+      "id": "le-site",
+      "label": {
+        "en": "LongevityExplorer",
+        "es": "LongevityExplorer"
+      },
+      "live": "https://longevityexplorer.net/",
+      "external": true,
+      "released": true
+    }
+  ]
+}
