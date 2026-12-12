@@ -63,9 +63,9 @@ select,input[type=search]{font:inherit;font-size:.9rem;color:var(--gray);padding
 .kpi h3{font-family:"Roboto Flex",sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);font-weight:700}
 .kpi .big{font-family:"Inria Serif",Georgia,serif;font-size:1.85rem;color:var(--navy);line-height:1.15;margin:6px 0 2px}
 .kpi .big.na{font-size:1.15rem;color:var(--body)}
-.kpi ul{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem;color:var(--gray)}
-.kpi li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-top:1px dashed var(--line)}
-.kpi li span:first-child{flex:none}.kpi li span:last-child{text-align:right;color:var(--navy);font-weight:500}
+.kpi ul{list-style:none;margin:6px 0 0;padding:0 4px 0 0;font-size:.8rem;color:var(--gray);max-height:200px;overflow-y:auto}
+.kpi li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:3px 0;border-top:1px dashed var(--line)}
+.kpi li span:first-child{flex:1 1 90px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kpi li span:last-child{flex:0 1 auto;text-align:right;color:var(--navy);font-weight:500}
 .kpi .sub{font-size:.76rem;color:var(--body);margin-top:4px}
 /* sections */
 section{margin-top:34px}
@@ -111,6 +111,27 @@ details.src b{color:var(--navy)}
 .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .tools input{width:240px}
 footer{margin:40px 0 50px;padding-top:16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--body)}
+/* install section */
+.jump{font-size:.82rem;font-weight:700;color:var(--navy2)}
+.steps{margin:0 0 16px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 52px;position:relative;font-size:.9rem}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.steps b{color:var(--navy)}
+.promptbox{border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;background:#fff;overflow:hidden}
+.pb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;background:var(--cream);border-bottom:1px solid var(--line)}
+.pb-head strong{font-family:"Inria Serif",Georgia,serif;font-size:1.1rem;color:var(--navy);font-weight:400}
+.pb-head small{display:block;color:var(--body);font-size:.76rem}
+.copy{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px}
+.copy svg{width:18px;height:18px;flex:none}
+.copy.done{background:#1C6B2B;border-color:#1C6B2B}
+.promptbox pre{margin:0;padding:14px 16px;max-height:440px;overflow:auto;background:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:#2b2f33;tab-size:2}
+.fmt{margin-top:14px;font-size:.86rem}
+.fmt summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.fmt table{min-width:0;margin-top:8px}
+.fmt td,.fmt th{padding:7px 10px}
+.fmt code{background:var(--cream);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.78rem;word-break:break-word}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
 @media(max-width:640px){
@@ -152,7 +173,7 @@ footer{margin:40px 0 50px;padding-top:16px;border-top:1px solid var(--line);font
         <button type="button" data-range="all" aria-pressed="true">All</button>
       </div>
     </div>
-    <div class="sync"><span class="dot" id="dot"></span><span id="syncTxt">Loading…</span><button type="button" class="btn" id="refresh">Refresh now</button></div>
+    <div class="sync"><a class="jump" href="#install">Add a manager ↓</a><span class="dot" id="dot"></span><span id="syncTxt">Loading…</span><button type="button" class="btn" id="refresh">Refresh now</button></div>
   </div>
   <div id="notice" class="notice" hidden role="status"></div>
 
@@ -166,8 +187,14 @@ footer{margin:40px 0 50px;padding-top:16px;border-top:1px solid var(--line);font
     </div>
     <div class="grid2" style="margin-top:16px">
       <div class="panel"><h3>Per person: usage %</h3><p class="hint">Average daily share and latest weekly meter reading.</p><div class="chartbox sm" id="box3"><canvas id="c3" role="img" aria-label="Usage percent per person"></canvas><div class="empty">No usage data in this range.</div></div></div>
-      <div class="panel"><h3>Per person: USD and USDT</h3><p class="hint">Daily USD summed over the range, and latest weekly USDT figure (Carlos is reference only).</p><div class="chartbox sm" id="box4"><canvas id="c4" role="img" aria-label="USD and USDT per person"></canvas><div class="empty">No cost or USDT data in this range.</div></div></div>
+      <div class="panel"><h3>Per person: USD and USDT</h3><p class="hint">Daily USD summed over the range, and latest weekly USDT figure (reference-only accounts are not paid).</p><div class="chartbox sm" id="box4"><canvas id="c4" role="img" aria-label="USD and USDT per person"></canvas><div class="empty">No cost or USDT data in this range.</div></div></div>
     </div>
+  </section>
+
+  <section aria-labelledby="wtdH" id="wtd">
+    <div class="sec-h"><h2 id="wtdH">This week so far, every account</h2><p id="wtdCount"></p></div>
+    <div class="tw"><table id="wtdTbl" style="min-width:760px"><thead><tr><th>Person</th><th>Plan</th><th>Last report</th><th>Weekly % (to date)</th><th>USDT (to date)</th><th>Freshness</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint" style="font-size:.78rem;color:var(--body);margin:8px 2px 0">Built from each person’s newest log row. USDT is the logged figure, or <code>min(weekly %, 100%) × rate</code> marked “calc” when the row has none. A week-to-date figure is not a payout; payouts are the weekly rows below.</p>
   </section>
 
   <section aria-labelledby="weeklyH" id="weekly">
@@ -177,8 +204,8 @@ footer{margin:40px 0 50px;padding-top:16px;border-top:1px solid var(--line);font
       <p style="margin:0;font-size:.9rem">Straight line: <code>min(weekly %, 100%) × rate</code>. Rates for 100% of the week: Premium 50 USDT, Super 150 USDT, Ultra 250 USDT.</p>
       <ul>
         <li>ParkingCorp managers: plan reimbursement, <code>plan × 12/52</code> for 100% weekly.</li>
-        <li>Carlos Ayala: reference only (own account, not paid out).</li>
-        <li>Victor Ustariz: self-reported and unverified until team billing is active.</li>
+        <li>Rows flagged “reference only” are not paid out. Rows flagged “self-reported” come from the person’s own Grok Bot and are unverified until team billing confirms them.</li>
+        <li>Every manager appears here automatically as soon as their routine writes a row to the Log. Nothing is hard-coded.</li>
         <li>This page only displays. It never triggers or approves a payment.</li>
       </ul>
     </div>
@@ -192,6 +219,94 @@ footer{margin:40px 0 50px;padding-top:16px;border-top:1px solid var(--line);font
     <div class="tw"><table id="dailyTbl"><thead><tr><th>Date</th><th>Person</th><th>Plan</th><th>% used</th><th>USD (est.)</th><th>USDT</th><th>Status</th><th>PDF</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <section aria-labelledby="installH" id="install">
+    <div class="sec-h"><h2 id="installH">Install Manager Daily Routine (Grok Bot)</h2><p>Send this to every manager. Each night their usage lands on this page.</p></div>
+    <ol class="steps">
+      <li><b>Open your own Grok Bot.</b> Start a new chat in your account (not someone else’s). Make sure Gmail, Google Drive and Google Sheets are connected; the bot will tell you if one is missing.</li>
+      <li><b>Copy the prompt and fill two lines.</b> Press <b>Copy prompt</b> below. In the first two lines replace <code>[FULL NAME]</code> with your full name and <code>[PLAN NAME, e.g. Premium]</code> with your plan (Premium, Super or Ultra). Change nothing else.</li>
+      <li><b>Paste, send, then tap Confirm.</b> When the routine card appears, tap <b>Confirm</b>; it is not saved until you do. During the test run, approve the Drive, email and sheet cards. Your bot then shows “Daily usage report for Carlos” as ACTIVE at 11:30 PM Cancún.</li>
+      <li><b>Check it worked.</b> The test run adds your row to the <b>Log</b> tab and emails Carlos. After the next 11:30 PM Cancún run (or press <b>Refresh now</b> at the top), your name appears in the person filter, the charts and both tables. If not, ask your bot “list my routines”.</li>
+    </ol>
+    <div class="promptbox">
+      <div class="pb-head"><div><strong>General Manager Prompt</strong><small>Exact text. English. About 8,000 characters.</small></div>
+        <button type="button" class="btn copy" id="copyPrompt" aria-describedby="copyStatus"><svg id="copyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span id="copyLbl">Copy prompt</span></button>
+      </div>
+      <pre tabindex="0" aria-label="General Manager Prompt"><code id="promptText">MANAGER DAILY USAGE ROUTINE FOR CARLOS (Pay Boss)
+Fill in these two lines, then paste everything into your Grok Bot:
+MY FULL NAME: [FULL NAME]
+MY PLAN (fallback only; if my usage tool shows a plan, use that): [PLAN NAME, e.g. Premium]
+
+Set up a daily routine that reports my Grok Bot usage to Carlos Ayala. Everywhere below, &lt;MY FULL NAME&gt; means the full name I wrote on the "MY FULL NAME" line above (without brackets). Do these setup steps in order:
+
+A. Check that Gmail, Google Drive and Google Sheets are connected for me. If one is missing, tell me which one to connect and wait.
+B. If I already have a routine that sends a similar Grok Bot usage report, PAUSE it (do not delete it).
+C. If a routine called "Daily usage report for Carlos" exists, update it with the instructions below. Otherwise create it. Either way, show me the routine confirmation card. The routine is only saved after I tap Confirm.
+D. After I confirm, list my routines and show me that "Daily usage report for Carlos" is ACTIVE every day at 11:30 PM America/Cancun.
+E. Run it once now as a test, for the last UTC day that has already closed. If any card asks me to approve a Drive upload, an email send or a sheet write, show it to me now so I can approve it (choose "always allow" if the card offers it). Unapproved cards make the nightly run get stuck.
+
+ROUTINE: "Daily usage report for Carlos"
+Schedule: every day at 11:30 PM America/Cancun.
+Report day = the UTC calendar day that just ended (Grok Bot usage buckets days in UTC; at 11:30 PM Cancun that UTC day is already closed). Write every date as YYYY-MM-DD and say "UTC day" in the PDF.
+Golden rule: never invent a number. Anything you cannot read from a real source is "not available", written exactly that way. Anything estimated is labeled "est.".
+
+Each run:
+
+1. DATA. Read my Grok Bot subscription usage tool (CheckSubscriptionUsage): plan name, % of the weekly limit used (week to date, "WTD"), the weekly period dates and reset time, the report day's share of this week's usage, the share by source (You / Routines / Bot-to-Bot) and by bot, and any top-ups. Tokens and messages only if the tool shows them.
+
+2. NUMBERS. Use these exact formulas.
+   - Plan = the plan name from the usage tool; if it shows none, use the plan I typed at the top. Write only the plan word: Premium, Super or Ultra.
+   - Plan price P = the published monthly list price from https://x.ai/pricing: Premium $30, Super $100, Ultra $200 (excluding taxes). If the page shows a different price, use the page. If you cannot read it, use the price shown in my usage tool and say which source you used.
+   - Daily % = (report day's share of this week's usage) x (WTD %). Label it "derived". If the day's share is not available but you have two real WTD readings inside the same weekly period (end of the report day and end of the previous day), Daily % = the difference, also labeled "derived". If the weekly limit reset during the report day, or neither method works, Daily % = "not available".
+   - Daily USD (est.) = Daily % x P. If Daily % is not available, Daily USD is "not available".
+   - WTD % = the weekly % from the usage tool at the time of the run. If the tool does not show it, "not available".
+   - Weekly USDT due, week to date = min(WTD %, 100%) x rate, with rates Premium 50, Super 150, Ultra 250 USDT for a full 100% week. If my plan is not in this list, write "not available (no rate for this plan)".
+   - Plan reimbursement, information only: W = P x 12 / 52 is what my plan costs per week. The company covers W only if WTD reaches 100%, otherwise $0. Show it in the PDF; Carlos decides.
+   USD values are estimates from the list price, not billed amounts.
+
+3. PDF. In English, landscape A4, 2 pages. Title "&lt;MY FULL NAME&gt; - Daily Usage Report - &lt;YYYY-MM-DD&gt;". Subtitle: plan, weekly period (UTC), weekly reset time in America/Cancun, "UTC day", "Self-reported by &lt;MY FULL NAME&gt;'s Grok Bot". File name: &lt;MY_FULL_NAME_WITH_UNDERSCORES_NO_ACCENTS&gt;_Daily_Usage_&lt;YYYY-MM-DD&gt;.pdf.
+   Page 1: four big cards in this exact order: (1) DAILY % USED with its formula, (2) DAILY COST with its formula, (3) WEEKLY % USED (WTD) with the reset time, (4) WEEKLY USDT with its formula. Then smaller cards: Plan and list price (with source URL), Weekly USD (est.) = WTD % x P x 12 / 52, Plan reimbursement (W, and whether WTD has reached 100%), Tokens, Messages, Top-ups ("none listed" if none). Then a pie chart of this week's usage by bot. Then a pay-rule box: "Pay = min(weekly %, 100%) x rate. Calculation only. No payment is made; Carlos approves each payout himself."
+   Page 2: "Usage by source": stacked daily bars (You / Routines / Bot-to-Bot) across the week, y-axis = % of weekly limit, plus a line for the week-to-date total, report day highlighted. "Usage by bot": stacked daily bars per bot with a legend showing each bot's weekly %. Rebuild both charts from the usage data every run (no screenshots). If the tool gives no breakdown, say "not available" instead of drawing a chart.
+   Footer on every page: data source, pull time in America/Cancun (UTC-5), "UTC days", "USD figures are estimates from the published list price", page number.
+   Style (LongevityExplorer dark): page #111518; cards #1A2024 with 1 px #263038 border, 10 px radius, 5 px left border #1D833A (the four big cards #B2D235); text #E8ECEF, values #FFFFFF bold, labels #9AA5AD small caps; "not available" cards have a #5A646B left border; headings Inria Serif (fallback Georgia), body Nunito (fallback Roboto, DejaVu Sans); chart colors in order #B2D235, #1D833A, #4FB3BF, #E0A526, #8A6A3A, #7E57C2, #D9534F, #5BC0DE, #9CCC65, #F48FB1; logo https://longevityexplorer.net/logos/longevityexplorer-logo-001.svg top-left, about 34 px high.
+
+4. DRIVE. Upload the PDF to my Google Drive and set sharing to "anyone with the link can view". Keep the link.
+
+5. SHEET (this feeds Carlos's dashboard, so the format must be exact). Open https://docs.google.com/spreadsheets/d/1bResIl1Yk_Njy7WxfAQH8T23JJ_Yt3EPRSCDDztofi8/edit, tab "Log" only. Never create a new sheet or tab, never rename or add columns, never touch anyone else's rows, never change formatting or sharing. Write ONE row for the report day into the existing 9 columns, in this order, as plain text:
+   date = YYYY-MM-DD of the report day
+   period = daily
+   person = &lt;MY FULL NAME&gt;, exactly the same every day, no parentheses
+   plan = Premium or Super or Ultra
+   % used = "&lt;Daily %&gt;% derived; WTD &lt;WTD %&gt;%"   example: 11.16% derived; WTD 61.3%
+            if Daily % is not available: "not available; WTD &lt;WTD %&gt;%"
+            if neither is available: "not available; WTD not available"
+   USD = "$&lt;Daily USD&gt; est."   example: $3.35 est.   (or: not available)
+   USDT due = "&lt;amount&gt; USDT (&lt;WTD %&gt;% x &lt;rate&gt;; week to date)"   example: 30.65 USDT (61.3% x 50; week to date)   (or: not available)
+   PDF link = the Drive share link (https://...)
+   status = "daily; self-reported; reimb-if-100%: $&lt;W&gt;"   example: daily; self-reported; reimb-if-100%: $6.92
+   Numbers use a dot for decimals, no thousands separators, no spaces inside numbers. If a row with the same date and the same person already exists, update that row; never add a duplicate.
+
+6. EMAIL. Email the PDF as an attachment, plus its Drive link, to cayalaaa@intelipark.net. Subject: "&lt;MY FULL NAME&gt; - daily usage report - &lt;YYYY-MM-DD&gt;". In the body list: daily %, daily cost, WTD %, weekly USDT due, and the Drive link. You may send this email without showing me a draft first.
+
+7. CHECK. If any step fails (usage tool, PDF, Drive, Sheets, Gmail), do not stop silently. Still finish the other steps (if the numbers are known but the PDF failed, still write the sheet row with PDF link = not available), and email cayalaaa@intelipark.net with the subject "&lt;MY FULL NAME&gt; - daily usage report FAILED - &lt;YYYY-MM-DD&gt;", naming the step that failed and the error.
+
+Rules: never make or request payments and never touch any wallet or exchange; Carlos approves and pays each payout himself. Never put card, bank or wallet numbers in the report. Never copy email bodies into any report.</code></pre>
+      <span class="sr" id="copyStatus" role="status" aria-live="polite"></span>
+    </div>
+    <details class="fmt"><summary>What the routine writes to the Log (one row per person per day)</summary>
+      <div class="tw"><table><thead><tr><th>Column</th><th>Exact format</th><th>Example</th></tr></thead><tbody>
+        <tr><td>date</td><td><code>YYYY-MM-DD</code> of the closed UTC day</td><td><code>2026-12-12</code></td></tr>
+        <tr><td>period</td><td><code>daily</code></td><td><code>daily</code></td></tr>
+        <tr><td>person</td><td>Full name, identical every day, no parentheses</td><td><code>Ana Pérez</code></td></tr>
+        <tr><td>plan</td><td><code>Premium</code>, <code>Super</code> or <code>Ultra</code></td><td><code>Premium</code></td></tr>
+        <tr><td>% used</td><td><code>&lt;daily&gt;% derived; WTD &lt;weekly&gt;%</code> or <code>not available; WTD …</code></td><td><code>11.16% derived; WTD 61.3%</code></td></tr>
+        <tr><td>USD</td><td><code>$&lt;amount&gt; est.</code> or <code>not available</code></td><td><code>$3.35 est.</code></td></tr>
+        <tr><td>USDT due</td><td><code>&lt;amount&gt; USDT (&lt;weekly&gt;% x &lt;rate&gt;; week to date)</code></td><td><code>30.65 USDT (61.3% x 50; week to date)</code></td></tr>
+        <tr><td>PDF link</td><td>Google Drive share link</td><td><code>https://drive.google.com/…</code></td></tr>
+        <tr><td>status</td><td><code>daily; self-reported; reimb-if-100%: $&lt;plan x 12/52&gt;</code></td><td><code>daily; self-reported; reimb-if-100%: $6.92</code></td></tr>
+      </tbody></table></div>
+    </details>
+  </section>
+
   <footer>Source: Pay Boss Google Sheet, tab “Log”, read live in your browser. All times shown in Cancún (UTC-5). Values marked “Not available” are missing in the log and are never estimated here. Private page, not indexed.</footer>
 </main>
 
@@ -202,7 +317,10 @@ var SHEET_ID="1bResIl1Yk_Njy7WxfAQH8T23JJ_Yt3EPRSCDDztofi8";
 var GVIZ="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq";
 var CACHE_KEY="payboss-dashboard-cache-v1";
 var AUTO_REFRESH_MS=30*60*1000;
-var COLORS=["#163A5F","#61CE70","#6EC1E4","#B7791F","#54595F","#8A5FBF","#C2574B"];
+var COLORS=["#163A5F","#61CE70","#6EC1E4","#B7791F","#8A5FBF","#C2574B","#2A9D8F","#E76F51","#7A7A7A","#264653","#E9C46A","#9B5DE5"];
+var RATES={premium:50,super:150,ultra:250};
+function personKey(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim().toLowerCase()}
+function planKey(s){var m=/(premium|super|ultra)/i.exec(s||"");return m?m[1].toLowerCase():null}
 var NA='<span class="na">Not available</span>';
 
 /* ---------- helpers ---------- */
@@ -283,13 +401,14 @@ function toRecords(rows){
   var idx={};
   if(names.indexOf("date")>-1&&names.indexOf("person")>-1){start=1;COLS.forEach(function(c,i){var k=names.indexOf(c);idx[c]=k>-1?k:i})}
   else COLS.forEach(function(c,i){idx[c]=i});
-  var recs=[];
+  var recs=[],canon={};
   rows.slice(start).forEach(function(r,n){
     if(!r||r.every(function(c){return !String(c).trim()})) return;
     var g=function(c){return String(r[idx[c]]==null?"":r[idx[c]]).trim()};
     var period=g("period"), kind=/^weekly/i.test(period)?"weekly":/^daily/i.test(period)?"daily":"other";
     var pct=g("% used"), usd=g("usd"), usdt=g("usdt due"), status=g("status");
-    var person=g("person").replace(/\s*\(.*$/,"").trim()||"Unknown";
+    var person=g("person").replace(/\s*\(.*$/,"").replace(/\s+/g," ").trim()||"Unknown";
+    var pk=personKey(person); if(!canon[pk]) canon[pk]=person; person=canon[pk];
     var rec={n:n,date:normDate(g("date")),period:period,kind:kind,personRaw:g("person"),person:person,plan:g("plan"),pctRaw:pct,usdRaw:usd,usdtRaw:usdt,pdf:g("pdf link"),status:status};
     var derived=/derived/i.test(pct);
     rec.pct=firstNum(pct,/(\d+(?:\.\d+)?)\s*%/);
@@ -302,16 +421,30 @@ function toRecords(rows){
     rec.dailyVal=rec.share!=null?rec.share:((kind==="daily"&&!rec.pctNA&&!derived)?rec.pct:null);
     rec.usd=firstNum(usd,/\$\s*(\d+(?:\.\d+)?)/);
     rec.usdtVal=firstNum(usdt,/(\d+(?:\.\d+)?)\s*USDT/i);
-    rec.reference=/reference only/i.test(usdt)||/reference only/i.test(status);
-    rec.selfReported=/self-reported/i.test(pct+" "+usdt+" "+status);
     var paid=/^\s*PAID/i.test(status);
     var pm=/=\s*(\d+(?:\.\d+)?)\s*USDT/i.exec(status);
     rec.paid=paid; rec.paidAmt=paid?(pm?num(pm[1]):rec.usdtVal):null;
-    rec.pending=!paid&&(/pending/i.test(status)||/^\s*pending/i.test(usdt));
-    rec.textSup=/row superseded/i.test(status);
-    rec.payStatus=paid?"paid":rec.reference?"reference":rec.pending?"pending":"logged";
-    rec.sup=false;
+    rec.sup=false; rec.pk=pk;
     recs.push(rec);
+  });
+  // Flags use only the clauses that are about THIS row's person: a note that mentions
+  // another person (e.g. "Victor: self-reported row already in log") never flags this row.
+  var names=Object.keys(canon).map(function(k){return canon[k]});
+  function esr(s){return s.replace(/[.*+?^$\{}()|[\]\\]/g,"\\$&")}
+  recs.forEach(function(rec){
+    var own=rec.person.toLowerCase(), ownFirst=own.split(" ")[0];
+    var others=[];
+    names.forEach(function(nm){var l=nm.toLowerCase();if(l===own) return;others.push(l);var f=l.split(" ")[0];if(f.length>2&&f!==ownFirst&&others.indexOf(f)<0)others.push(f)});
+    var res=others.map(function(o){return new RegExp("(^|[^a-z0-9])"+esr(o)+"([^a-z0-9]|$)")});
+    function mine(t){
+      return String(t||"").split(/[.;|\n]+/).filter(function(cl){var c=cl.toLowerCase();return !res.some(function(re){return re.test(c)})}).join("; ");
+    }
+    var mp=mine(rec.pctRaw),mu=mine(rec.usdtRaw),ms=mine(rec.status);
+    rec.reference=/reference only/i.test(mu)||/reference only/i.test(ms);
+    rec.selfReported=/self-?\s?reported/i.test(mp+" "+mu+" "+ms);
+    rec.pending=!rec.paid&&(/pending/i.test(ms)||/^\s*pending/i.test(rec.usdtRaw));
+    rec.textSup=/row superseded/i.test(ms);
+    rec.payStatus=rec.paid?"paid":rec.reference?"reference":rec.pending?"pending":"logged";
   });
   var last={};
   recs.forEach(function(r){last[r.date+"|"+r.person+"|"+r.kind]=r.n});
@@ -330,7 +463,7 @@ function inFilter(r){
   if(state.range!=="all"){var l=latestDay(),d=dayNum(r.date);if(l!=null&&d!=null&&d<l-(+state.range-1)) return false}
   return true;
 }
-function colorFor(p){return COLORS[peopleList().indexOf(p)%COLORS.length]}
+function colorFor(p){var i=peopleList().indexOf(p);if(i<COLORS.length) return COLORS[i];return "hsl("+Math.round((i*137.508)%360)+",55%,42%)"}
 
 /* ---------- rendering ---------- */
 function setNotice(kind,msg){var n=$("notice");if(!msg){n.hidden=true;return}n.className="notice "+kind;n.textContent=msg;n.hidden=false}
@@ -346,8 +479,9 @@ function latestBy(pred,sortKey){
   return best;
 }
 function kpiCard(title,big,lines,sub){
+  if(lines.length>6) sub=(sub||"")+" "+lines.length+" accounts: scroll the list.";
   return '<div class="kpi"><h3>'+esc(title)+'</h3>'+(big?'<div class="big'+(big.na?' na':'')+'">'+big.html+'</div>':'')+
-    (lines.length?'<ul>'+lines.map(function(l){return '<li><span title="'+esc(l[0])+'">'+esc(String(l[0]).split(' ')[0])+'</span><span>'+l[1]+'</span></li>'}).join("")+'</ul>':'')+
+    (lines.length?'<ul>'+lines.map(function(l){return '<li><span title="'+esc(l[0])+'">'+esc(String(l[0]))+'</span><span>'+l[1]+'</span></li>'}).join("")+'</ul>':'')+
     (sub?'<div class="sub">'+sub+'</div>':'')+'</div>';
 }
 function renderKpis(){
@@ -401,6 +535,16 @@ var BASE={responsive:true,maintainAspectRatio:false,interaction:{mode:"nearest",
   scales:{x:{grid:{display:false},ticks:{font:{family:"Roboto Flex",size:11},color:"#7A7A7A"}},y:{beginAtZero:true,grid:{color:"#EFEBE3"},ticks:{font:{family:"Roboto Flex",size:11},color:"#7A7A7A"}}}};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 
+function sizeBars(boxId,n,horiz){$(boxId).style.height=horiz?(Math.max(250,90+n*46))+"px":"250px"}
+function toHoriz(o){
+  o.indexAxis="y";
+  var vx=o.scales.y; o.scales.y={grid:{display:false},ticks:{font:{family:"Roboto Flex",size:11},color:"#54595F",autoSkip:false}};
+  o.scales.x={beginAtZero:true,grid:vx.grid,ticks:vx.ticks};
+  if(vx.suggestedMax) o.scales.x.suggestedMax=vx.suggestedMax;
+  if(vx.ticks&&vx.ticks.callback) o.scales.x.ticks=vx.ticks;
+  // tooltip callbacks read parsed.y; horizontal bars put the value on x
+  if(o.plugins.tooltip.callbacks&&o.plugins.tooltip.callbacks.label){var f=o.plugins.tooltip.callbacks.label;o.plugins.tooltip.callbacks.label=function(c){return f({dataset:c.dataset,parsed:{y:c.parsed.x}})}}
+}
 function renderCharts(){
   var ppl=state.person==="__all"?peopleList():[state.person];
   var recs=state.recs.filter(function(r){return inFilter(r)&&!r.sup&&r.kind!=="other"});
@@ -419,6 +563,8 @@ function renderCharts(){
   ds.push({label:"100% weekly cap",data:dates.map(function(){return 100}),borderColor:"#54595F",borderDash:[2,4],borderWidth:1.5,pointRadius:0,fill:false});
   var o1=clone(BASE);o1.scales.y.suggestedMax=110;o1.scales.y.ticks.callback=function(v){return v+"%"};
   o1.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+": "+c.parsed.y+"%"}};
+  var perRow=window.innerWidth<640?1.5:3, legRows=Math.ceil(ds.length/perRow);
+  $("box1").style.height=(280+Math.max(0,legRows-2)*20)+"px";
   setNoData("box1",!any); mkChart("c1",{type:"line",data:{labels:labels,datasets:ds},options:o1});
   // chart 2
   var ds2=[],missing=[];
@@ -442,6 +588,7 @@ function renderCharts(){
   var o3=clone(BASE);o3.scales.y.suggestedMax=110;o3.scales.y.ticks.callback=function(v){return v+"%"};
   o3.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+": "+(c.parsed.y==null?"not available":c.parsed.y+"%")}};
   setNoData("box3",!(avg.concat(latest).some(function(v){return v!=null})));
+  var horiz=ppl.length>5; sizeBars("box3",ppl.length,horiz); if(horiz) toHoriz(o3);
   mkChart("c3",{type:"bar",data:{labels:ppl,datasets:[{label:"Avg daily share %",data:avg,backgroundColor:"#6EC1E4"},{label:"Latest weekly meter %",data:latest,backgroundColor:"#163A5F"}]},options:o3});
   // chart 4: per person USD + USDT
   var usdSum=[],usdt=[];
@@ -454,6 +601,7 @@ function renderCharts(){
   var o4=clone(BASE);
   o4.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+": "+(c.parsed.y==null?"not available":c.parsed.y.toFixed(2))}};
   setNoData("box4",!(usdSum.concat(usdt).some(function(v){return v!=null})));
+  sizeBars("box4",ppl.length,horiz); if(horiz) toHoriz(o4);
   mkChart("c4",{type:"bar",data:{labels:ppl,datasets:[{label:"Daily USD (sum, est.)",data:usdSum,backgroundColor:"#61CE70"},{label:"Latest weekly USDT",data:usdt,backgroundColor:"#B7791F"}]},options:o4});
 }
 
@@ -499,7 +647,32 @@ function renderDaily(){
       '<td>'+payPill(r)+srcNote(r)+'</td><td>'+pdfCell(r)+'</td></tr>';
   }).join("");
 }
-function renderAll(){renderControls();renderKpis();renderCharts();renderWeekly();renderDaily()}
+function renderWtd(){
+  var ppl=state.person==="__all"?peopleList():[state.person];
+  var newest=latestDay(), refPeople={};
+  state.recs.forEach(function(r){if(r.reference&&!r.sup) refPeople[r.person]=1});
+  var plan={};state.recs.forEach(function(r){if(r.plan) plan[r.person]=r.plan});
+  var rows=ppl.map(function(p){
+    var best=null;state.recs.forEach(function(r){if(r.person===p&&!r.sup&&r.meter!=null&&(!best||r.date>best.date||(r.date===best.date&&r.n>best.n)))best=r});
+    var any=null;state.recs.forEach(function(r){if(r.person===p&&(!any||r.date>any.date||(r.date===any.date&&r.n>any.n)))any=r});
+    return {p:p,best:best,last:any};
+  });
+  $("wtdCount").textContent=rows.length+" account"+(rows.length===1?"":"s");
+  var tb=$("wtdTbl").querySelector("tbody");
+  if(!rows.length){tb.innerHTML='<tr><td colspan="6" class="na">No accounts in the log.</td></tr>';return}
+  tb.innerHTML=rows.map(function(x){
+    var b=x.best,pl=plan[x.p]||(b&&b.plan)||"", ref=refPeople[x.p]?' <span class="chip">reference only</span>':'';
+    var usdt=NA;
+    if(b){
+      if(b.usdtVal!=null) usdt=esc(fmtUsdt(b.usdtVal));
+      else{var rk=planKey(pl);if(rk&&b.meter!=null) usdt=esc(fmtUsdt(Math.round(Math.min(b.meter,100)*RATES[rk])/100))+' <span class="chip">calc</span>'}
+    }
+    var fresh=NA;
+    if(x.last&&newest!=null){var age=newest-dayNum(x.last.date);fresh=age<=0?'<span class="pill paid">Reported '+esc(fmtDate(x.last.date))+'</span>':age===1?'<span class="pill logged">1 day behind</span>':'<span class="pill pending">'+age+' days without a report</span>'}
+    return '<tr><td>'+esc(x.p)+ref+'</td><td>'+(pl?esc(pl):NA)+'</td><td class="num">'+(x.last?esc(fmtDate(x.last.date)):NA)+'</td><td class="num">'+(b?esc(fmtPct(b.meter)):NA)+'</td><td class="num">'+usdt+'</td><td>'+fresh+'</td></tr>';
+  }).join("");
+}
+function renderAll(){renderControls();renderKpis();renderCharts();renderWtd();renderWeekly();renderDaily()}
 
 /* ---------- sync ---------- */
 function setSync(kind,txt){$("dot").className="dot "+kind;$("syncTxt").textContent=txt}
@@ -538,10 +711,37 @@ function setMenu(o){mn.hidden=!o;mb.setAttribute("aria-expanded",String(o))}
 mb.addEventListener("click",function(e){e.stopPropagation();setMenu(mn.hidden)});
 document.addEventListener("click",function(e){if(!mn.hidden&&!mn.contains(e.target))setMenu(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mn.hidden){setMenu(false);mb.focus()}});
+var copyTimer=null;
+function setCopied(ok){
+  var btn=$("copyPrompt"),lbl=$("copyLbl"),ico=$("copyIcon");
+  if(ok){
+    btn.classList.add("done");lbl.textContent="Copied!";
+    ico.innerHTML='<polyline points="20 6 9 17 4 12"></polyline>';
+    $("copyStatus").textContent="Prompt copied to the clipboard.";
+  } else {
+    lbl.textContent="Copy failed, select the text";$("copyStatus").textContent="Copy failed. Select the prompt text and copy it by hand.";
+  }
+  clearTimeout(copyTimer);
+  copyTimer=setTimeout(function(){btn.classList.remove("done");lbl.textContent="Copy prompt";
+    ico.innerHTML='<rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';$("copyStatus").textContent=""},2400);
+}
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");
+  ta.style.cssText="position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+  document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+  var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+$("copyPrompt").addEventListener("click",function(){
+  var text=$("promptText").textContent;
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){setCopied(true)},function(){setCopied(fallbackCopy(text))});
+  } else setCopied(fallbackCopy(text));
+});
 setInterval(refresh,AUTO_REFRESH_MS);
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&state.fetchedAt&&Date.now()-state.fetchedAt>10*60*1000)refresh()});
 
-function boot(){ if(typeof Chart==="undefined") setNotice("warn","Charts could not load (Chart.js unavailable). Tables and totals still work."); refresh(); }
+function boot(){ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){if(state.recs.length) renderCharts()}); if(typeof Chart==="undefined") setNotice("warn","Charts could not load (Chart.js unavailable). Tables and totals still work."); refresh(); }
 window.__payBossBoot=boot;
 })();
 </script>
