@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Pay Boss Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@300;400;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#6EC1E4; --green:#61CE70; --navy:#163A5F; --navy2:#16275F; --gray:#54595F; --body:#7A7A7A;
+  --cream:#FDF9F4; --dark:#32373c; --line:#E7E2D9; --amber:#B7791F; --red:#B4443A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--gray);font-family:"Roboto Flex",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:"Inria Serif",Georgia,"Times New Roman",serif;color:var(--navy);font-weight:400;margin:0}
+a{color:var(--navy2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+/* header */
+.top{border-bottom:3px solid var(--blue)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:700}
+.brand h1{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.1;margin-top:2px}
+.brand p{margin:4px 0 0;color:var(--body);font-size:.92rem;max-width:46rem}
+.menu-wrap{position:relative;flex:none}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:40px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer}
+.menu-btn:hover{background:var(--cream);border-color:var(--blue)}
+.menu-btn:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,.seg button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bars,.bars::before,.bars::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;content:""}
+.bars{position:relative}.bars::before{position:absolute;top:-6px;left:0}.bars::after{position:absolute;top:6px;left:0}
+.menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:240px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(22,58,95,.16)}
+.menu[hidden]{display:none}
+.menu a{display:flex;flex-direction:column;padding:9px 12px;border-radius:8px;text-decoration:none;color:var(--navy);font-weight:700;font-size:.95rem}
+.menu a small{color:var(--body);font-weight:400;font-size:.78rem}
+.menu a:hover{background:var(--cream)}
+.menu a[aria-current="page"]{background:var(--cream);box-shadow:inset 3px 0 0 var(--green)}
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding:10px 0}
+.ctl{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--gray)}
+.ctl label{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.7rem}
+select,input[type=search]{font:inherit;font-size:.9rem;color:var(--gray);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:.85rem;padding:7px 14px;border:0;background:#fff;color:var(--gray);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.sync{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--body);flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#bbb;display:inline-block}
+.dot.ok{background:var(--green)}.dot.warn{background:#E0A526}.dot.err{background:var(--red)}
+.btn{font:inherit;font-size:.85rem;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+.btn:hover{background:var(--navy2)}.btn[disabled]{opacity:.6;cursor:wait}
+.notice{margin:0 0 14px;padding:10px 14px;border-radius:10px;font-size:.88rem;border:1px solid var(--line);background:var(--cream)}
+.notice.err{border-color:#E8B4AE;background:#FDF1EF;color:#7a2c24}
+.notice.warn{border-color:#EAD39A;background:#FFF8E6;color:#6b4a0c}
+.notice[hidden]{display:none}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.kpi{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:14px 16px;min-width:0}
+.kpi:nth-child(2n){border-top-color:var(--green)}
+.kpi h3{font-family:"Roboto Flex",sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);font-weight:700}
+.kpi .big{font-family:"Inria Serif",Georgia,serif;font-size:1.85rem;color:var(--navy);line-height:1.15;margin:6px 0 2px}
+.kpi .big.na{font-size:1.15rem;color:var(--body)}
+.kpi ul{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem;color:var(--gray)}
+.kpi li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-top:1px dashed var(--line)}
+.kpi li span:first-child{flex:none}.kpi li span:last-child{text-align:right;color:var(--navy);font-weight:500}
+.kpi .sub{font-size:.76rem;color:var(--body);margin-top:4px}
+/* sections */
+section{margin-top:34px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sec-h h2{font-size:1.5rem}
+.sec-h p{margin:0;font-size:.85rem;color:var(--body)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;min-width:0}
+.panel h3{font-size:1.1rem;margin-bottom:2px}
+.panel .hint{font-size:.78rem;color:var(--body);margin:0 0 8px}
+.chartbox{position:relative;height:280px}
+.chartbox.sm{height:250px}
+.empty{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;color:var(--body);font-size:.9rem;padding:20px}
+.chartbox.noData .empty{display:flex}.chartbox.noData canvas{visibility:hidden}
+/* rules */
+.rules{background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.rules h3{font-size:1.15rem;margin-bottom:6px}
+.rules ul{margin:6px 0 0;padding-left:18px;font-size:.88rem}
+.rules code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.84rem;color:var(--navy)}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:860px}
+th{position:sticky;top:0;text-align:left;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;background:var(--cream);color:var(--gray);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #F0ECE4;vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.sup td{color:var(--body)}
+tr.sup td:not(:last-child){opacity:.75}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.na{color:var(--body);font-style:italic}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.pill.paid{background:#E6F7E9;color:#1C6B2B;border-color:#B7E3BF}
+.pill.pending{background:#FFF3D6;color:#7A5410;border-color:#EAD39A}
+.pill.reference{background:#EAF5FB;color:#1D5C7C;border-color:#BCDDEE}
+.pill.self{background:#F1EEF8;color:#4A3C7A;border-color:#D5CDEA}
+.pill.logged{background:#F1F2F3;color:var(--gray);border-color:#DADCDE}
+.pill.sup{background:#fff;color:var(--body);border-color:#D0D0D0}
+.chip{display:inline-block;margin-left:6px;font-size:.66rem;color:var(--body);border:1px solid var(--line);border-radius:6px;padding:0 5px;vertical-align:middle;white-space:nowrap}
+.pdf{font-weight:700;text-decoration:none;white-space:nowrap;color:var(--navy2);border:1px solid var(--blue);border-radius:8px;padding:3px 10px;display:inline-block}
+.pdf:hover{background:var(--blue);color:#fff}
+details.src summary{cursor:pointer;font-size:.72rem;color:var(--body);margin-top:4px}
+details.src div{font-size:.74rem;color:var(--gray);margin-top:4px;max-width:360px;word-break:break-word}
+details.src b{color:var(--navy)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tools input{width:240px}
+footer{margin:40px 0 50px;padding-top:16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--body)}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:first-child{grid-column:1/-1}
+  .sync{margin-left:0;width:100%}
+  .chartbox{height:250px}
+  .tools input{width:100%}
+}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="eyebrow">LongevityExplorer · Private</div>
+      <h1>Pay Boss Dashboard</h1>
+      <p>Usage, estimated cost and USDT payout status per account, read live from the Pay Boss log.</p>
+    </div>
+    <div class="menu-wrap">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" aria-controls="siteMenu"><span class="bars" aria-hidden="true"></span></button>
+      <ul class="menu" id="siteMenu" hidden>
+        <li><a href="https://intelipark-net.github.io/si-agents/project-hub/">Project Hub<small>All projects and documents</small></a></li>
+        <li><a href="./" aria-current="page">Pay Boss Dashboard<small>You are here</small></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="controls" role="group" aria-label="Filters">
+    <div class="ctl"><label for="person">Person</label><select id="person"><option value="__all">All</option></select></div>
+    <div class="ctl"><label id="rangeLbl">Range</label>
+      <div class="seg" role="group" aria-labelledby="rangeLbl">
+        <button type="button" data-range="7" aria-pressed="false">7d</button>
+        <button type="button" data-range="30" aria-pressed="false">30d</button>
+        <button type="button" data-range="all" aria-pressed="true">All</button>
+      </div>
+    </div>
+    <div class="sync"><span class="dot" id="dot"></span><span id="syncTxt">Loading…</span><button type="button" class="btn" id="refresh">Refresh now</button></div>
+  </div>
+  <div id="notice" class="notice" hidden role="status"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section aria-labelledby="chartsH">
+    <div class="sec-h"><h2 id="chartsH">Trends</h2><p id="rangeNote"></p></div>
+    <div class="grid2">
+      <div class="panel"><h3>Usage % over time</h3><p class="hint">Solid: daily share of the plan (derived). Dashed: weekly meter reading. Dotted line: 100% weekly cap.</p><div class="chartbox" id="box1"><canvas id="c1" role="img" aria-label="Usage percent over time"></canvas><div class="empty">No usage data in this range.</div></div></div>
+      <div class="panel"><h3>Daily USD cost over time</h3><p class="hint" id="usdHint">Estimated USD per daily report.</p><div class="chartbox" id="box2"><canvas id="c2" role="img" aria-label="Daily USD cost over time"></canvas><div class="empty">No daily USD figures in this range.</div></div></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="panel"><h3>Per person: usage %</h3><p class="hint">Average daily share and latest weekly meter reading.</p><div class="chartbox sm" id="box3"><canvas id="c3" role="img" aria-label="Usage percent per person"></canvas><div class="empty">No usage data in this range.</div></div></div>
+      <div class="panel"><h3>Per person: USD and USDT</h3><p class="hint">Daily USD summed over the range, and latest weekly USDT figure (Carlos is reference only).</p><div class="chartbox sm" id="box4"><canvas id="c4" role="img" aria-label="USD and USDT per person"></canvas><div class="empty">No cost or USDT data in this range.</div></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="weeklyH" id="weekly">
+    <div class="sec-h"><h2 id="weeklyH">Weekly reports and USDT payouts</h2><p id="weeklyCount"></p></div>
+    <div class="rules">
+      <h3>Pay rules</h3>
+      <p style="margin:0;font-size:.9rem">Straight line: <code>min(weekly %, 100%) × rate</code>. Rates for 100% of the week: Premium 50 USDT, Super 150 USDT, Ultra 250 USDT.</p>
+      <ul>
+        <li>ParkingCorp managers: plan reimbursement, <code>plan × 12/52</code> for 100% weekly.</li>
+        <li>Carlos Ayala: reference only (own account, not paid out).</li>
+        <li>Victor Ustariz: self-reported and unverified until team billing is active.</li>
+        <li>This page only displays. It never triggers or approves a payment.</li>
+      </ul>
+    </div>
+    <div class="tw"><table id="weeklyTbl"><thead><tr><th>Date</th><th>Person</th><th>Plan</th><th>Weekly %</th><th>USD (est.)</th><th>USDT due</th><th>Payout status</th><th>PDF</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section aria-labelledby="dailyH" id="daily">
+    <div class="sec-h"><h2 id="dailyH">Daily reports</h2>
+      <div class="tools"><input type="search" id="q" placeholder="Search person, date, status…" aria-label="Search daily reports"><span id="dailyCount" style="font-size:.85rem;color:var(--body)"></span></div>
+    </div>
+    <div class="tw"><table id="dailyTbl"><thead><tr><th>Date</th><th>Person</th><th>Plan</th><th>% used</th><th>USD (est.)</th><th>USDT</th><th>Status</th><th>PDF</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <footer>Source: Pay Boss Google Sheet, tab “Log”, read live in your browser. All times shown in Cancún (UTC-5). Values marked “Not available” are missing in the log and are never estimated here. Private page, not indexed.</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var SHEET_ID="1bResIl1Yk_Njy7WxfAQH8T23JJ_Yt3EPRSCDDztofi8";
+var GVIZ="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq";
+var CACHE_KEY="payboss-dashboard-cache-v1";
+var AUTO_REFRESH_MS=30*60*1000;
+var COLORS=["#163A5F","#61CE70","#6EC1E4","#B7791F","#54595F","#8A5FBF","#C2574B"];
+var NA='<span class="na">Not available</span>';
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(s){var v=parseFloat(s);return isFinite(v)?v:null}
+function fmtPct(v){return v==null?null:(Math.round(v*100)/100)+"%"}
+function fmtUsd(v){return v==null?null:"$"+v.toFixed(2)}
+function fmtUsdt(v){return v==null?null:v.toFixed(2).replace(/\.00$/,"")+" USDT"}
+var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtDate(d){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||"");return m?MONTHS[+m[2]-1]+" "+(+m[3]):(d||"")}
+function dayNum(d){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||"");return m?Date.UTC(+m[1],+m[2]-1,+m[3])/864e5:null}
+function normDate(v){
+  v=String(v==null?"":v).trim();
+  var m=/^Date\((\d+),(\d+),(\d+)/.exec(v); if(m) return m[1]+"-"+("0"+(+m[2]+1)).slice(-2)+"-"+("0"+m[3]).slice(-2);
+  m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(v); if(m) return m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2);
+  m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(v); if(m) return m[3]+"-"+("0"+m[1]).slice(-2)+"-"+("0"+m[2]).slice(-2);
+  return v;
+}
+function cancunNow(ts){
+  try{return new Intl.DateTimeFormat("en-US",{timeZone:"America/Cancun",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(ts))}catch(e){return new Date(ts).toISOString()}
+}
+
+/* ---------- fetching ---------- */
+function parseGviz(text){
+  var m=/setResponse\(([\s\S]*)\);?\s*$/.exec(text); if(!m) throw new Error("Unexpected sheet response");
+  return gvizToRows(JSON.parse(m[1]));
+}
+function gvizToRows(resp){
+  if(!resp||resp.status!=="ok") throw new Error("Sheet returned status "+(resp&&resp.status));
+  var rows=resp.table.rows.map(function(r){
+    return (r.c||[]).map(function(c){ if(c==null||c.v==null) return ""; if(typeof c.v==="string") return c.v; return c.f!=null?c.f:String(c.v); });
+  });
+  var labels=resp.table.cols.map(function(c){return c.label||""});
+  if(labels.some(function(l){return l})) rows.unshift(labels);
+  return rows;
+}
+function parseCsv(t){
+  var rows=[],r=[],f="",q=false,i,ch;
+  for(i=0;i<t.length;i++){ch=t[i];
+    if(q){ if(ch==='"'){ if(t[i+1]==='"'){f+='"';i++} else q=false } else f+=ch }
+    else if(ch==='"') q=true; else if(ch===","){r.push(f);f=""} else if(ch==="\n"){r.push(f);rows.push(r);r=[];f=""} else if(ch!=="\r") f+=ch;
+  }
+  if(f!==""||r.length){r.push(f);rows.push(r)}
+  return rows;
+}
+function viaFetchJson(){
+  return fetch(GVIZ+"?tqx=out:json&sheet=Log",{cache:"no-store"}).then(function(r){if(!r.ok) throw new Error("HTTP "+r.status);return r.text()}).then(parseGviz);
+}
+function viaJsonp(){
+  return new Promise(function(resolve,reject){
+    var prev=window.google, s=document.createElement("script"), done=false;
+    window.google={visualization:{Query:{setResponse:function(resp){done=true;try{resolve(gvizToRows(resp))}catch(e){reject(e)}}}}};
+    s.src=GVIZ+"?tqx=out:json&sheet=Log&_="+Date.now();
+    s.onerror=function(){if(!done)reject(new Error("JSONP load failed"))};
+    s.onload=function(){setTimeout(function(){if(!done)reject(new Error("JSONP gave no data"))},0)};
+    document.head.appendChild(s);
+    setTimeout(function(){if(!done)reject(new Error("JSONP timeout"))},15000);
+  }).then(function(r){return r},function(e){throw e});
+}
+function viaCsv(){
+  return fetch(GVIZ+"?tqx=out:csv&sheet=Log",{cache:"no-store"}).then(function(r){if(!r.ok) throw new Error("HTTP "+r.status);return r.text()}).then(parseCsv);
+}
+function loadRows(){
+  var errs=[];
+  return viaFetchJson().catch(function(e){errs.push("fetch: "+e.message);return viaJsonp()})
+    .catch(function(e){errs.push("jsonp: "+e.message);return viaCsv()})
+    .catch(function(e){errs.push("csv: "+e.message);var x=new Error(errs.join("; "));throw x});
+}
+
+/* ---------- parsing the free-text log ---------- */
+var COLS=["date","period","person","plan","% used","usd","usdt due","pdf link","status"];
+function isNA(t){return !t||/^\s*(daily\s+(%|usd)\s+)?(not available|n\/a)/i.test(t)||/^\s*pending\b/i.test(t)}
+function firstNum(t,re){if(isNA(t)) return null;var m=re.exec(t);return m?num(m[1]):null}
+function toRecords(rows){
+  var start=0, header=rows[0]||[];
+  var names=header.map(function(h){return String(h).trim().toLowerCase()});
+  var idx={};
+  if(names.indexOf("date")>-1&&names.indexOf("person")>-1){start=1;COLS.forEach(function(c,i){var k=names.indexOf(c);idx[c]=k>-1?k:i})}
+  else COLS.forEach(function(c,i){idx[c]=i});
+  var recs=[];
+  rows.slice(start).forEach(function(r,n){
+    if(!r||r.every(function(c){return !String(c).trim()})) return;
+    var g=function(c){return String(r[idx[c]]==null?"":r[idx[c]]).trim()};
+    var period=g("period"), kind=/^weekly/i.test(period)?"weekly":/^daily/i.test(period)?"daily":"other";
+    var pct=g("% used"), usd=g("usd"), usdt=g("usdt due"), status=g("status");
+    var person=g("person").replace(/\s*\(.*$/,"").trim()||"Unknown";
+    var rec={n:n,date:normDate(g("date")),period:period,kind:kind,personRaw:g("person"),person:person,plan:g("plan"),pctRaw:pct,usdRaw:usd,usdtRaw:usdt,pdf:g("pdf link"),status:status};
+    var derived=/derived/i.test(pct);
+    rec.pct=firstNum(pct,/(\d+(?:\.\d+)?)\s*%/);
+    var wtd=/WTD\s*(\d+(?:\.\d+)?)\s*%/i.exec(pct)||/week-end\s*(\d+(?:\.\d+)?)\s*%/i.exec(pct);
+    if(kind==="daily"){
+      rec.share=derived?rec.pct:null;                       // day's share of plan
+      rec.pctNA=isNA(pct);
+      rec.meter=wtd?num(wtd[1]):(derived?null:rec.pct);     // weekly meter reading
+    } else { rec.share=null; rec.meter=rec.pct; }
+    rec.dailyVal=rec.share!=null?rec.share:((kind==="daily"&&!rec.pctNA&&!derived)?rec.pct:null);
+    rec.usd=firstNum(usd,/\$\s*(\d+(?:\.\d+)?)/);
+    rec.usdtVal=firstNum(usdt,/(\d+(?:\.\d+)?)\s*USDT/i);
+    rec.reference=/reference only/i.test(usdt)||/reference only/i.test(status);
+    rec.selfReported=/self-reported/i.test(pct+" "+usdt+" "+status);
+    var paid=/^\s*PAID/i.test(status);
+    var pm=/=\s*(\d+(?:\.\d+)?)\s*USDT/i.exec(status);
+    rec.paid=paid; rec.paidAmt=paid?(pm?num(pm[1]):rec.usdtVal):null;
+    rec.pending=!paid&&(/pending/i.test(status)||/^\s*pending/i.test(usdt));
+    rec.textSup=/row superseded/i.test(status);
+    rec.payStatus=paid?"paid":rec.reference?"reference":rec.pending?"pending":"logged";
+    rec.sup=false;
+    recs.push(rec);
+  });
+  var last={};
+  recs.forEach(function(r){last[r.date+"|"+r.person+"|"+r.kind]=r.n});
+  recs.forEach(function(r){r.sup=last[r.date+"|"+r.person+"|"+r.kind]!==r.n||r.textSup});
+  return recs;
+}
+
+/* ---------- state ---------- */
+var state={recs:[],person:"__all",range:"all",q:"",fetchedAt:null,stale:false};
+var charts={};
+
+function peopleList(){var s={};state.recs.forEach(function(r){s[r.person]=1});return Object.keys(s).sort()}
+function latestDay(){var m=null;state.recs.forEach(function(r){var d=dayNum(r.date);if(d!=null&&(m==null||d>m))m=d});return m}
+function inFilter(r){
+  if(state.person!=="__all"&&r.person!==state.person) return false;
+  if(state.range!=="all"){var l=latestDay(),d=dayNum(r.date);if(l!=null&&d!=null&&d<l-(+state.range-1)) return false}
+  return true;
+}
+function colorFor(p){return COLORS[peopleList().indexOf(p)%COLORS.length]}
+
+/* ---------- rendering ---------- */
+function setNotice(kind,msg){var n=$("notice");if(!msg){n.hidden=true;return}n.className="notice "+kind;n.textContent=msg;n.hidden=false}
+function renderControls(){
+  var sel=$("person"),cur=state.person,ppl=peopleList();
+  sel.innerHTML='<option value="__all">All ('+ppl.length+')</option>'+ppl.map(function(p){return '<option value="'+esc(p)+'">'+esc(p)+'</option>'}).join("");
+  sel.value=ppl.indexOf(cur)>-1?cur:"__all"; state.person=sel.value;
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-range")===state.range))});
+}
+function latestBy(pred,sortKey){
+  var best={};
+  state.recs.forEach(function(r){ if(!r.sup&&pred(r)){ var c=best[r.person]; if(!c||r.date>c.date||(r.date===c.date&&r.n>c.n)) best[r.person]=r } });
+  return best;
+}
+function kpiCard(title,big,lines,sub){
+  return '<div class="kpi"><h3>'+esc(title)+'</h3>'+(big?'<div class="big'+(big.na?' na':'')+'">'+big.html+'</div>':'')+
+    (lines.length?'<ul>'+lines.map(function(l){return '<li><span title="'+esc(l[0])+'">'+esc(String(l[0]).split(' ')[0])+'</span><span>'+l[1]+'</span></li>'}).join("")+'</ul>':'')+
+    (sub?'<div class="sub">'+sub+'</div>':'')+'</div>';
+}
+function renderKpis(){
+  var ppl=state.person==="__all"?peopleList():[state.person];
+  var sel=function(r){return ppl.indexOf(r.person)>-1};
+  var cards=[];
+  // latest daily % and USD: latest daily report per person (as stated), with last known value if latest is missing
+  var dailyLatest=latestBy(function(r){return r.kind==="daily"&&sel(r)});
+  function dailyPctTxt(r){ if(!r) return NA; var v=r.dailyVal; if(v==null) return NA; return esc(fmtPct(v))+(r.share==null?' <small title="Weekly meter reading, not a daily share">(weekly meter)</small>':''); }
+  var lines1=[],lines2=[];
+  ppl.forEach(function(p){
+    var r=dailyLatest[p]; if(!r){lines1.push([p,NA]);lines2.push([p,NA]);return}
+    var t=dailyPctTxt(r); var tail=" · "+fmtDate(r.date);
+    var lk=lastKnown(p,function(x){return x.kind==="daily"&&x.dailyVal!=null&&!x.sup});
+    lines1.push([p,(t===NA&&lk&&lk.date!==r.date)?'<span class="na">n/a</span> · last '+esc(fmtPct(lk.dailyVal))+' ('+esc(fmtDate(lk.date))+')':t+esc(tail)]);
+    var u=r.usd==null?NA:esc(fmtUsd(r.usd))+esc(tail);
+    var lu=lastKnown(p,function(x){return x.kind==="daily"&&x.usd!=null&&!x.sup});
+    if(r.usd==null&&lu) u='<span class="na">n/a</span> · last '+esc(fmtUsd(lu.usd))+' ('+esc(fmtDate(lu.date))+')';
+    lines2.push([p,u]);
+  });
+  var single=ppl.length===1;
+  cards.push(kpiCard("Latest daily % used",null,lines1,"From each person’s newest daily report."));
+  cards.push(kpiCard("Latest daily USD cost",null,lines2,"Estimated. Shown as not available when the log has none."));
+  // weekly meter
+  var meter={};state.recs.forEach(function(r){ if(sel(r)&&!r.sup&&r.meter!=null){var c=meter[r.person]; if(!c||r.date>c.date||(r.date===c.date&&r.kind==="daily")) meter[r.person]=r }});
+  cards.push(kpiCard("Latest weekly % used",null,ppl.map(function(p){var r=meter[p];return [p,r?esc(fmtPct(r.meter))+' · '+esc(fmtDate(r.date)):NA]}),"Newest weekly meter reading in the log."));
+  // weekly usdt
+  var pend=0,paid=0,ref=0,pendN=0,pendMissing=0;
+  state.recs.forEach(function(r){ if(r.kind!=="weekly"||!sel(r)) return;
+    if(r.paid&&r.paidAmt!=null) paid+=r.paidAmt;
+    else if(!r.sup&&r.reference&&r.usdtVal!=null) ref+=r.usdtVal;
+    else if(!r.sup&&r.pending){ if(r.usdtVal!=null){pend+=r.usdtVal;pendN++} else pendMissing++ }
+  });
+  var bigU=pendN?{html:esc(fmtUsdt(pend)),na:false}:{html:'None pending',na:true};
+  var l3=[["Pending",esc(fmtUsdt(pend)||"0 USDT")],["Paid",esc(fmtUsdt(paid)||"0 USDT")],["Total (pending + paid)",esc(fmtUsdt(pend+paid))]];
+  if(ref) l3.push(["Reference only (not paid)",esc(fmtUsdt(ref))]);
+  cards.push(kpiCard("Weekly USDT due",bigU,l3,pendMissing?pendMissing+" pending weekly row(s) have no amount yet.":"Pending = weekly rows awaiting approval."));
+  cards.push(kpiCard("Tracked accounts",{html:String(peopleList().length),na:false},peopleList().map(function(p){var r=null;state.recs.forEach(function(x){if(x.person===p&&x.plan)r=x});return [p,esc(r?r.plan:"Not available")]}),"Everyone found in the log."));
+  $("kpis").innerHTML=cards.join("");
+}
+function lastKnown(p,pred){var b=null;state.recs.forEach(function(r){if(r.person===p&&pred(r)&&(!b||r.date>b.date||(r.date===b.date&&r.n>b.n)))b=r});return b}
+
+function mkChart(id,cfg){
+  if(charts[id]){charts[id].destroy();delete charts[id]}
+  if(typeof Chart==="undefined") return;
+  charts[id]=new Chart($(id).getContext("2d"),cfg);
+}
+function setNoData(boxId,none){$(boxId).classList.toggle("noData",none)}
+var BASE={responsive:true,maintainAspectRatio:false,interaction:{mode:"nearest",intersect:false},
+  plugins:{legend:{position:"bottom",labels:{boxWidth:14,boxHeight:3,usePointStyle:false,font:{family:"Roboto Flex",size:11},color:"#54595F"}},tooltip:{}},
+  scales:{x:{grid:{display:false},ticks:{font:{family:"Roboto Flex",size:11},color:"#7A7A7A"}},y:{beginAtZero:true,grid:{color:"#EFEBE3"},ticks:{font:{family:"Roboto Flex",size:11},color:"#7A7A7A"}}}};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+
+function renderCharts(){
+  var ppl=state.person==="__all"?peopleList():[state.person];
+  var recs=state.recs.filter(function(r){return inFilter(r)&&!r.sup&&r.kind!=="other"});
+  var dates=[];recs.forEach(function(r){if(dates.indexOf(r.date)<0)dates.push(r.date)});dates.sort();
+  var labels=dates.map(fmtDate);
+  $("rangeNote").textContent=dates.length?("Showing "+fmtDate(dates[0])+" – "+fmtDate(dates[dates.length-1])+" · range counts back from the newest log date"):"";
+  // chart 1
+  var ds=[],any=false;
+  ppl.forEach(function(p){
+    var share=dates.map(function(d){var v=null;recs.forEach(function(r){if(r.person===p&&r.date===d&&r.kind==="daily"&&r.share!=null)v=r.share});return v});
+    var meter=dates.map(function(d){var v=null,w=null;recs.forEach(function(r){if(r.person!==p||r.date!==d||r.meter==null)return;if(r.kind==="daily")v=r.meter;else w=r.meter});return v!=null?v:w});
+    var c=colorFor(p);
+    if(share.some(function(v){return v!=null})){any=true;ds.push({label:p+" · daily share",data:share,borderColor:c,backgroundColor:c,tension:0,spanGaps:true,pointRadius:4,borderWidth:2.5})}
+    if(meter.some(function(v){return v!=null})){any=true;ds.push({label:p+" · weekly meter",data:meter,borderColor:c,backgroundColor:"#fff",borderDash:[7,4],tension:0,spanGaps:true,pointRadius:4,borderWidth:2,pointBorderWidth:2})}
+  });
+  ds.push({label:"100% weekly cap",data:dates.map(function(){return 100}),borderColor:"#54595F",borderDash:[2,4],borderWidth:1.5,pointRadius:0,fill:false});
+  var o1=clone(BASE);o1.scales.y.suggestedMax=110;o1.scales.y.ticks.callback=function(v){return v+"%"};
+  o1.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+": "+c.parsed.y+"%"}};
+  setNoData("box1",!any); mkChart("c1",{type:"line",data:{labels:labels,datasets:ds},options:o1});
+  // chart 2
+  var ds2=[],missing=[];
+  ppl.forEach(function(p){
+    var d2=dates.map(function(d){var v=null;recs.forEach(function(r){if(r.person===p&&r.date===d&&r.kind==="daily"&&r.usd!=null)v=r.usd});return v});
+    if(d2.some(function(v){return v!=null})){var c=colorFor(p);ds2.push({label:p,data:d2,borderColor:c,backgroundColor:c,tension:0,spanGaps:true,pointRadius:4,borderWidth:2.5})}
+    else missing.push(p);
+  });
+  var o2=clone(BASE);o2.scales.y.ticks.callback=function(v){return "$"+v};
+  o2.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+": $"+c.parsed.y.toFixed(2)}};
+  $("usdHint").textContent="Estimated USD per daily report."+(missing.length?" No daily USD in the log for: "+missing.join(", ")+".":"");
+  setNoData("box2",!ds2.length); mkChart("c2",{type:"line",data:{labels:labels,datasets:ds2},options:o2});
+  // chart 3: per person usage
+  var avg=[],latest=[];
+  ppl.forEach(function(p){
+    var s=recs.filter(function(r){return r.person===p&&r.kind==="daily"&&r.share!=null}).map(function(r){return r.share});
+    avg.push(s.length?Math.round(s.reduce(function(a,b){return a+b},0)/s.length*100)/100:null);
+    var m=null;recs.forEach(function(r){if(r.person===p&&r.meter!=null&&(!m||r.date>=m.date))m=r});
+    latest.push(m?m.meter:null);
+  });
+  var o3=clone(BASE);o3.scales.y.suggestedMax=110;o3.scales.y.ticks.callback=function(v){return v+"%"};
+  o3.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+": "+(c.parsed.y==null?"not available":c.parsed.y+"%")}};
+  setNoData("box3",!(avg.concat(latest).some(function(v){return v!=null})));
+  mkChart("c3",{type:"bar",data:{labels:ppl,datasets:[{label:"Avg daily share %",data:avg,backgroundColor:"#6EC1E4"},{label:"Latest weekly meter %",data:latest,backgroundColor:"#163A5F"}]},options:o3});
+  // chart 4: per person USD + USDT
+  var usdSum=[],usdt=[];
+  ppl.forEach(function(p){
+    var u=recs.filter(function(r){return r.person===p&&r.kind==="daily"&&r.usd!=null});
+    usdSum.push(u.length?Math.round(u.reduce(function(a,r){return a+r.usd},0)*100)/100:null);
+    var w=null;state.recs.forEach(function(r){if(r.person===p&&r.kind==="weekly"&&inFilter(r)&&!r.sup&&r.usdtVal!=null&&(!w||r.date>=w.date))w=r});
+    usdt.push(w?w.usdtVal:null);
+  });
+  var o4=clone(BASE);
+  o4.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+": "+(c.parsed.y==null?"not available":c.parsed.y.toFixed(2))}};
+  setNoData("box4",!(usdSum.concat(usdt).some(function(v){return v!=null})));
+  mkChart("c4",{type:"bar",data:{labels:ppl,datasets:[{label:"Daily USD (sum, est.)",data:usdSum,backgroundColor:"#61CE70"},{label:"Latest weekly USDT",data:usdt,backgroundColor:"#B7791F"}]},options:o4});
+}
+
+function pdfCell(r){
+  if(!/^https:\/\//i.test(r.pdf)) return NA;
+  return '<a class="pdf" href="'+esc(r.pdf)+'" target="_blank" rel="noopener noreferrer">Open PDF</a>';
+}
+function payPill(r){
+  var map={paid:["paid","Paid"],pending:["pending","Pending"],reference:["reference","Reference only"],logged:["logged","Logged"]};
+  var m=map[r.payStatus],h='<span class="pill '+m[0]+'">'+m[1]+'</span>';
+  if(r.selfReported) h+=' <span class="pill self">Self-reported</span>';
+  if(r.sup) h+=' <span class="pill sup" title="A later row for the same date and person replaces this one">Superseded</span>';
+  return h;
+}
+function srcNote(r){
+  var parts=[["Period",r.period],["% used",r.pctRaw],["USD",r.usdRaw],["USDT",r.usdtRaw],["Status",r.status]].filter(function(x){return x[1]});
+  return '<details class="src"><summary>Source note</summary><div>'+parts.map(function(x){return '<b>'+esc(x[0])+':</b> '+esc(x[1])}).join("<br>")+'</div></details>';
+}
+function sortNewest(a,b){return a.date<b.date?1:a.date>b.date?-1:b.n-a.n}
+function renderWeekly(){
+  var rows=state.recs.filter(function(r){return r.kind==="weekly"&&inFilter(r)}).sort(sortNewest);
+  $("weeklyCount").textContent=rows.length+" weekly row"+(rows.length===1?"":"s");
+  var tb=$("weeklyTbl").querySelector("tbody");
+  if(!rows.length){tb.innerHTML='<tr><td colspan="8" class="na">No weekly reports in this range.</td></tr>';return}
+  tb.innerHTML=rows.map(function(r){
+    var usdt=r.paid&&r.paidAmt!=null?esc(fmtUsdt(r.paidAmt))+' <span class="chip">paid</span>':(r.usdtVal!=null?esc(fmtUsdt(r.usdtVal)):NA);
+    return '<tr class="'+(r.sup?"sup":"")+'"><td class="num">'+esc(fmtDate(r.date))+'</td><td>'+esc(r.person)+'</td><td>'+(r.plan?esc(r.plan):NA)+'</td>'+
+      '<td class="num">'+(r.meter!=null?esc(fmtPct(r.meter)):NA)+'</td><td class="num">'+(r.usd!=null?esc(fmtUsd(r.usd)):NA)+'</td><td class="num">'+usdt+'</td>'+
+      '<td>'+payPill(r)+srcNote(r)+'</td><td>'+pdfCell(r)+'</td></tr>';
+  }).join("");
+}
+function renderDaily(){
+  var q=state.q.trim().toLowerCase();
+  var rows=state.recs.filter(function(r){return r.kind!=="weekly"&&inFilter(r)}).sort(sortNewest).filter(function(r){
+    return !q||(r.date+" "+fmtDate(r.date)+" "+r.person+" "+r.plan+" "+r.status+" "+r.period+" "+r.pctRaw).toLowerCase().indexOf(q)>-1});
+  $("dailyCount").textContent=rows.length+" report"+(rows.length===1?"":"s");
+  var tb=$("dailyTbl").querySelector("tbody");
+  if(!rows.length){tb.innerHTML='<tr><td colspan="8" class="na">No daily reports match.</td></tr>';return}
+  tb.innerHTML=rows.map(function(r){
+    var pc=r.share!=null?esc(fmtPct(r.share))+'<span class="chip">daily share</span>':(r.dailyVal!=null?esc(fmtPct(r.dailyVal))+'<span class="chip">weekly meter</span>':NA+(r.meter!=null?'<span class="chip">WTD '+esc(fmtPct(r.meter))+'</span>':''));
+    return '<tr class="'+(r.sup?"sup":"")+'"><td class="num">'+esc(fmtDate(r.date))+'</td><td>'+esc(r.person)+'</td><td>'+(r.plan?esc(r.plan):NA)+'</td>'+
+      '<td class="num">'+pc+'</td><td class="num">'+(r.usd!=null?esc(fmtUsd(r.usd)):NA)+'</td><td class="num">'+(r.usdtVal!=null?esc(fmtUsdt(r.usdtVal)):NA)+(r.reference?'<span class="chip">reference</span>':'')+'</td>'+
+      '<td>'+payPill(r)+srcNote(r)+'</td><td>'+pdfCell(r)+'</td></tr>';
+  }).join("");
+}
+function renderAll(){renderControls();renderKpis();renderCharts();renderWeekly();renderDaily()}
+
+/* ---------- sync ---------- */
+function setSync(kind,txt){$("dot").className="dot "+kind;$("syncTxt").textContent=txt}
+function refresh(){
+  var b=$("refresh");b.disabled=true;setSync("warn","Syncing…");
+  return loadRows().then(function(rows){
+    var recs=toRecords(rows);
+    if(!recs.length) throw new Error("The Log tab returned no rows");
+    state.recs=recs;state.fetchedAt=Date.now();state.stale=false;
+    try{localStorage.setItem(CACHE_KEY,JSON.stringify({t:state.fetchedAt,rows:rows}))}catch(e){}
+    setNotice("",null);
+    setSync("ok","Last synced (Cancún, UTC-5): "+cancunNow(state.fetchedAt)+" · "+recs.length+" rows");
+    renderAll();
+  }).catch(function(e){
+    var cached=null;try{cached=JSON.parse(localStorage.getItem(CACHE_KEY)||"null")}catch(x){}
+    if(cached&&cached.rows){
+      state.recs=toRecords(cached.rows);state.stale=true;
+      setNotice("warn","Could not reach the Pay Boss sheet ("+e.message+"). Showing the last saved copy from "+cancunNow(cached.t)+" (Cancún, UTC-5). It may be out of date.");
+      setSync("err","Offline · showing saved copy from "+cancunNow(cached.t)+" (Cancún, UTC-5)");
+      renderAll();
+    } else {
+      setNotice("err","Could not load the Pay Boss sheet ("+e.message+"). No saved copy exists, so nothing is shown. Check your connection and press Refresh now.");
+      setSync("err","Sync failed · no data");
+      state.recs=[];renderAll();
+    }
+  }).then(function(){b.disabled=false});
+}
+
+/* ---------- wiring ---------- */
+$("person").addEventListener("change",function(){state.person=this.value;renderAll()});
+Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(b){b.addEventListener("click",function(){state.range=b.getAttribute("data-range");renderAll()})});
+$("q").addEventListener("input",function(){state.q=this.value;renderDaily()});
+$("refresh").addEventListener("click",refresh);
+var mb=$("menuBtn"),mn=$("siteMenu");
+function setMenu(o){mn.hidden=!o;mb.setAttribute("aria-expanded",String(o))}
+mb.addEventListener("click",function(e){e.stopPropagation();setMenu(mn.hidden)});
+document.addEventListener("click",function(e){if(!mn.hidden&&!mn.contains(e.target))setMenu(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mn.hidden){setMenu(false);mb.focus()}});
+setInterval(refresh,AUTO_REFRESH_MS);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&state.fetchedAt&&Date.now()-state.fetchedAt>10*60*1000)refresh()});
+
+function boot(){ if(typeof Chart==="undefined") setNotice("warn","Charts could not load (Chart.js unavailable). Tables and totals still work."); refresh(); }
+window.__payBossBoot=boot;
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='vendor/chart.umd.min.js';s.onload=function(){window.__payBossBoot&&window.__payBossBoot()};s.onerror=function(){window.__payBossBoot&&window.__payBossBoot()};document.head.appendChild(s)" onload="window.__payBossBoot&&window.__payBossBoot()"></script>
+</body>
+</html>

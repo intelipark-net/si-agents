@@ -342,6 +342,39 @@
     @media (max-width: 520px) {
       .grid { grid-template-columns: 1fr; }
     }
+
+    /* --- Preview: 3-bar menu (links to Pay Boss) --- */
+    .mast-actions { flex: none; display: flex; align-items: center; gap: 10px; position: relative; }
+    .menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 36px; margin-top: 2px; padding: 0;
+      border: 1px solid var(--line); border-radius: 10px;
+      background: var(--card); color: var(--ink); cursor: pointer;
+    }
+    .menu-btn:hover { border-color: var(--doc-line-hover); background: var(--doc-hover); }
+    .menu-btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    .menu-btn .bars, .menu-btn .bars::before, .menu-btn .bars::after {
+      display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; content: "";
+    }
+    .menu-btn .bars { position: relative; }
+    .menu-btn .bars::before { position: absolute; top: -6px; left: 0; }
+    .menu-btn .bars::after { position: absolute; top: 6px; left: 0; }
+    .site-menu {
+      position: absolute; top: calc(100% + 8px); right: 0; z-index: 20;
+      min-width: 230px; padding: 6px; margin: 0; list-style: none;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+    }
+    .site-menu[hidden] { display: none; }
+    .site-menu a {
+      display: flex; flex-direction: column; gap: 1px; padding: 9px 12px; border-radius: 8px;
+      color: var(--ink); text-decoration: none; font-weight: 650; font-size: 0.94rem;
+    }
+    .site-menu a small { color: var(--muted); font-weight: 500; font-size: 0.76rem; }
+    .site-menu a:hover { background: var(--doc-hover); }
+    .site-menu a:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+    .site-menu a[aria-current="page"] { background: var(--doc); color: var(--link); }
+    @media (max-width: 520px) { .theme-toggle .lbl-light, .theme-toggle .lbl-dark { display: none !important; } }
   </style>
 </head>
 <body>
@@ -351,11 +384,18 @@
         <h1>Project Hub</h1>
         <p class="summary">Every active project, grouped by company. Each card opens that project's list of documents, with websites first.</p>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Switch to dark background">
-        <span class="switch" aria-hidden="true"><span class="knob"></span></span>
-        <span class="lbl-light">Light</span>
-        <span class="lbl-dark">Dark</span>
-      </button>
+      <div class="mast-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Switch to dark background">
+          <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+          <span class="lbl-light">Light</span>
+          <span class="lbl-dark">Dark</span>
+        </button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" aria-controls="siteMenu"><span class="bars" aria-hidden="true"></span></button>
+        <ul class="site-menu" id="siteMenu" hidden>
+          <li><a href="https://intelipark-net.github.io/si-agents/project-hub/" aria-current="page">Project Hub<small>You are here</small></a></li>
+          <li><a href="https://intelipark-net.github.io/si-agents/pay-boss/" id="menuPayBoss">Pay Boss Dashboard<small>Usage, cost and USDT payouts</small></a></li>
+        </ul>
+      </div>
     </header>
     <details id="intelipark" class="company" open>
       <summary><h2><img class="logo-boost" src="assets/badge_intelipark.png" width="504" height="200" alt="Intelipark"></h2></summary>
@@ -686,5 +726,21 @@
       </div>
     </details>
   </main>
+
+  <script>
+    (function () {
+      var PAY_BOSS_URL = "https://intelipark-net.github.io/si-agents/pay-boss/";
+      var btn = document.getElementById("menuBtn"), menu = document.getElementById("siteMenu");
+      if (!btn || !menu) return;
+      document.getElementById("menuPayBoss").setAttribute("href", PAY_BOSS_URL);
+      function setOpen(open) {
+        menu.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(menu.hidden); });
+      document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) setOpen(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setOpen(false); btn.focus(); } });
+    })();
+  </script>
 </body>
 </html>
