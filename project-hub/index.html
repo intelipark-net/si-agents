@@ -313,6 +313,21 @@
       border-radius: 10px;
       padding: 8px 10px;
     }
+    .doc + .doc, .doc + .more-sites, .more-sites + .doc { margin-top: 0; }
+    .doc.web { min-width: 0; }
+    .doc.web .site { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .more-sites {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--doc);
+      padding: 6px 10px;
+      font-size: 0.84rem;
+    }
+    .more-sites summary { cursor: pointer; color: var(--link); font-weight: 650; }
+    .more-sites summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    .more-sites ul { margin: 6px 0 2px; padding-left: 18px; display: grid; gap: 4px; }
+    .more-sites a { color: var(--link); text-decoration: none; }
+    .more-sites a:hover { text-decoration: underline; }
     .doc:hover {
       border-color: var(--doc-line-hover);
       background: var(--doc-hover);
@@ -420,6 +435,10 @@
             <h3>2. GoValidation Pay APIs</h3>
             <p class="outputs">Website + 2 documents</p>
           </div>
+          <a class="doc web" href="https://mispidi.com/home">
+            <span class="label">MisPidi (SPIDI)</span>
+            <span class="site">mispidi.com/home</span>
+          </a>
           <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=368815813">
             <span class="label">GoValidation Pay APIs: all documents</span>
             <span class="site">Google Sheets</span>
@@ -433,6 +452,14 @@
             <h3>3. GoValidation Vision</h3>
             <p class="outputs">Websites + 3 documents</p>
           </div>
+          <a class="doc web" href="https://onvalidation.com/govalidator/">
+            <span class="label">GoValidator proposal</span>
+            <span class="site">onvalidation.com/govalidator</span>
+          </a>
+          <a class="doc web" href="https://onvalidation.com/">
+            <span class="label">OnValidation</span>
+            <span class="site">onvalidation.com</span>
+          </a>
           <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=259415517">
             <span class="label">GoValidation Vision: all documents</span>
             <span class="site">Google Sheets</span>
@@ -446,6 +473,21 @@
             <h3>4. Tesla V Ticket</h3>
             <p class="outputs">Website + 9 more</p>
           </div>
+          <a class="doc web" href="https://onvalidation.com/vticket/">
+            <span class="label">V Ticket (in-car)</span>
+            <span class="site">onvalidation.com/vticket</span>
+          </a>
+          <a class="doc web" href="https://onvalidation.com/p/vticket-incar/">
+            <span class="label">V Ticket car-screen demo</span>
+            <span class="site">onvalidation.com/p/vticket-incar</span>
+          </a>
+          <details class="more-sites">
+            <summary>+2 more websites</summary>
+            <ul>
+              <li><a href="https://onvalidation.com/p/vticket-micro/">V Ticket micro-location simulator</a></li>
+              <li><a href="https://onvalidation.com/tesla-test/">Tesla geolocation test</a></li>
+            </ul>
+          </details>
           <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=9346974">
             <span class="label">Tesla V Ticket: all documents</span>
             <span class="site">Google Sheets</span>
@@ -465,6 +507,29 @@
             <p class="outputs">12 websites + 58 documents</p>
           </div>
         <p class="note">Includes the Kaabin dirt roads. Geocell option A is with Quote Boss as SBQ-2026-010.</p>
+          <a class="doc web" href="https://onvalidation.com/p/kaabin-a1-lkex58gsao60/comps-map/">
+            <span class="label">Tulúm Ranking · Kaabin A1 comps map</span>
+            <span class="site">onvalidation.com/p/kaabin-a1-lkex58gsao60/comps-map</span>
+          </a>
+          <a class="doc web" href="https://onvalidation.com/p/kaabin-gallery-hub/">
+            <span class="label">Kaabin Gallery Hub</span>
+            <span class="site">onvalidation.com/p/kaabin-gallery-hub</span>
+          </a>
+          <details class="more-sites">
+            <summary>+10 more websites</summary>
+            <ul>
+              <li><a href="https://onvalidation.com/p/kaabin-experience-hub/">Kaabin Experience Hub</a></li>
+              <li><a href="https://onvalidation.com/p/kaabin-longterm-gallery/">Kaabin Long-term Rental gallery</a></li>
+              <li><a href="https://onvalidation.com/p/kaabin-tower-c/">Kaabin Tower C long-term rental</a></li>
+              <li><a href="https://onvalidation.com/p/kaabin-a1-lkex58gsao60/ranking/">Tulúm Ranking hub</a></li>
+              <li><a href="https://onvalidation.com/p/kaabin-a1-lkex58gsao60/ranking/land/">Tulúm Ranking · Land for sale</a></li>
+              <li><a href="https://onvalidation.com/p/kaabin-a1-lkex58gsao60/basecamp/marketing/a1-gallery/">Kaabin A1 gallery</a></li>
+              <li><a href="https://onvalidation.com/p/kaabin-a1-lkex58gsao60/basecamp/marketing/a1-amenities-perks/">Kaabin A1 amenities &amp; perks</a></li>
+              <li><a href="https://onvalidation.com/p/kaabin-a1-lkex58gsao60/perks-v2/">Kaabin A1 perks v2</a></li>
+              <li><a href="https://onvalidation.com/p/kaabin-4/">Kaabin 4-unit package</a></li>
+              <li><a href="https://onvalidation.com/p/kaabin-design-ideas/">Kaabin design ideas</a></li>
+            </ul>
+          </details>
           <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=851142668">
             <span class="label">Kaabin Hotel: all documents</span>
             <span class="site">Google Sheets</span>
@@ -518,6 +583,18 @@
             <h3>9. GymBoss/PaceSetter</h3>
             <p class="outputs">Website + 15 more</p>
           </div>
+          <a class="doc web" href="https://onvalidation.com/p/gymboss/pacesetter/">
+            <span class="label">PaceSetter</span>
+            <span class="site">onvalidation.com/p/gymboss/pacesetter</span>
+          </a>
+          <a class="doc web" href="https://onvalidation.com/p/gymboss/">
+            <span class="label">GymBoss app + dashboard</span>
+            <span class="site">onvalidation.com/p/gymboss</span>
+          </a>
+          <a class="doc web" href="https://onvalidation.com/p/gymboss/about.html">
+            <span class="label">GymBoss About</span>
+            <span class="site">onvalidation.com/p/gymboss/about.html</span>
+          </a>
           <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=1932710757">
             <span class="label">GymBoss/PaceSetter: all documents</span>
             <span class="site">Google Sheets</span>
@@ -531,6 +608,18 @@
             <h3>10. LE Roadmap</h3>
             <p class="outputs">3 websites + 3 documents</p>
           </div>
+          <a class="doc web" href="https://onvalidation.com/p/marketing-boss/">
+            <span class="label">Marketing Boss</span>
+            <span class="site">onvalidation.com/p/marketing-boss</span>
+          </a>
+          <a class="doc web" href="https://onvalidation.com/p/yoga-with-dani/">
+            <span class="label">Yoga with Dani</span>
+            <span class="site">onvalidation.com/p/yoga-with-dani</span>
+          </a>
+          <a class="doc web" href="https://onvalidation.com/p/concierge-bot/">
+            <span class="label">Concierge Bot</span>
+            <span class="site">onvalidation.com/p/concierge-bot</span>
+          </a>
           <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=159956387">
             <span class="label">LE Roadmap: all documents</span>
             <span class="site">Google Sheets</span>
@@ -560,8 +649,12 @@
         <div class="body">
           <div class="row">
             <h3>12. Pay Boss</h3>
-            <p class="outputs">13 documents</p>
+            <p class="outputs">Website + 13 documents</p>
           </div>
+          <a class="doc web" href="https://intelipark-net.github.io/si-agents/pay-boss/">
+            <span class="label">Pay Boss Dashboard</span>
+            <span class="site">Live dashboard</span>
+          </a>
           <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=536112779">
             <span class="label">Pay Boss: all documents</span>
             <span class="site">Google Sheets</span>
@@ -601,6 +694,18 @@
             <h3>15. Sambil Traffic</h3>
             <p class="outputs">Websites + 21 more</p>
           </div>
+          <a class="doc web" href="https://intelipark-net.github.io/si-agents/sambil-barcelona/">
+            <span class="label">Sambil Barcelona traffic study</span>
+            <span class="site">intelipark-net.github.io/si-agents/sambil-barcelona</span>
+          </a>
+          <a class="doc web" href="https://intelipark-net.github.io/si-agents/sambil-barcelona/sim.html">
+            <span class="label">Sambil Barcelona simulation</span>
+            <span class="site">intelipark-net.github.io/si-agents/sambil-barcelona/sim.html</span>
+          </a>
+          <a class="doc web" href="https://intelipark-net.github.io/si-agents/sambil-valencia-2/">
+            <span class="label">Sambil Valencia 2 traffic study</span>
+            <span class="site">intelipark-net.github.io/si-agents/sambil-valencia-2</span>
+          </a>
           <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=1089759557">
             <span class="label">Sambil Traffic: all documents</span>
             <span class="site">Google Sheets</span>
@@ -698,6 +803,18 @@
             <h3>22. Bill to Bill</h3>
             <p class="outputs">Website + 9 more</p>
           </div>
+          <a class="doc web" href="https://onvalidation.com/b2b/front-loader">
+            <span class="label">Front Loader order page</span>
+            <span class="site">onvalidation.com/b2b/front-loader</span>
+          </a>
+          <a class="doc web" href="https://onvalidation.com/b2b">
+            <span class="label">B2B service programs hub</span>
+            <span class="site">onvalidation.com/b2b</span>
+          </a>
+          <a class="doc web" href="https://onvalidation.com/b2b/bill-to-bill">
+            <span class="label">Bill to Bill order page</span>
+            <span class="site">onvalidation.com/b2b/bill-to-bill</span>
+          </a>
           <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=1877412809">
             <span class="label">Bill to Bill: all documents</span>
             <span class="site">Google Sheets</span>
@@ -719,6 +836,23 @@
         <p class="note">NDAs, contracts, actas, a power of attorney and policies drafted here in 2026, plus a signed copy of one lease. Most files are private, so only their names show to others.</p>
           <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=512979934">
             <span class="label">Legal Boss: all documents</span>
+            <span class="site">Google Sheets</span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="shot" src="assets/24.jpg" width="1152" height="864" alt="Project Hub page with project cards grouped by company">
+        <div class="body">
+          <div class="row">
+            <h3>24. Project Hub</h3>
+            <p class="outputs">Website + 4 outputs</p>
+          </div>
+          <a class="doc web" href="https://intelipark-net.github.io/si-agents/project-hub/">
+            <span class="label">Project Hub</span>
+            <span class="site">Website</span>
+          </a>
+          <a class="doc" href="https://docs.google.com/spreadsheets/d/1hyO8QKnduEkgE7pgH6Ml5xL0eL8v7OvTOF8GDUiPTkA/edit#gid=814636050">
+            <span class="label">Project Hub: all documents</span>
             <span class="site">Google Sheets</span>
           </a>
         </div>
